@@ -141,6 +141,14 @@ class Custom_Css {
 	 * @return \WP_Error|\WP_HTTP_Response|\WP_REST_Response
 	 */
 	public function update_option( $request ) {
+		// 入力したCSSをそのまま出力するため、WordPress本体の追加CSSと同じく、CSSを編集できる権限がない場合は保存しない.
+		// マルチサイトのサイト管理者や、DISALLOW_UNFILTERED_HTMLを設定したサイトが対象になる.
+		if ( ! current_user_can( 'edit_css' ) ) {
+			return Api::create_response(
+				false,
+				__( 'CSSを編集できる権限（edit_css）がないため、保存できません。', 'ystandard-toolbox' )
+			);
+		}
 		$data   = $request->get_json_params();
 		$result = [];
 		unset( $data['hasWPCustomCss'] );

@@ -118,8 +118,10 @@ class Blocks {
 	 */
 	private function create_block_option() {
 		$options = [
-			'isEnableSga'       => function_exists( 'sga_ranking_get_date' ),
-			'defaultAttributes' => $this->get_block_default_attributes(),
+			'isEnableSga'               => function_exists( 'sga_ranking_get_date' ),
+			'defaultAttributes'         => $this->get_block_default_attributes(),
+			// WordPress 7.2以降はInnerBlocksのテンプレートをブロックタイプ側で指定するため、切り替えの判定に使う.
+			'supportsBlockTypeTemplate' => Version::wordpress_version_compare( '7.2-alpha-1' ),
 		];
 
 		return apply_filters( 'ystdtb_block_editor_option', $options );

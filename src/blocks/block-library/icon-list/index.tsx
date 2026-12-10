@@ -18,6 +18,7 @@ import { CATEGORY } from '@aktk/blocks/config';
 import metadata from './block.json';
 import edit from './edit';
 import save from './save';
+import { TEMPLATE } from './config';
 import transforms from './transforms';
 import './style.scss';
 
@@ -46,6 +47,9 @@ export function registerIconListBlock() {
 			transforms,
 			edit,
 			save,
+			// WordPress 7.2以降はここで指定したテンプレートと挿入時の選択設定が使われる。7.2未満では無視される.
+			template: TEMPLATE,
+			templateInsertUpdatesSelection: true,
 		},
 	} );
 }
