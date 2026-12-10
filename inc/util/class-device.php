@@ -9,6 +9,8 @@
 
 namespace ystandard_toolbox\Util;
 
+defined( 'ABSPATH' ) || die();
+
 class Device {
 
 	/**

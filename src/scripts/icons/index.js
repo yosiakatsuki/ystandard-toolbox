@@ -69,8 +69,11 @@ for ( const icon of snsIcons ) {
 /**
  * JSONファイルの作成
  */
+// 直接アクセスされた場合に処理を止めるため、ABSPATHの確認を先頭に入れる.
 const content =
-	"<?php return json_decode('" + JSON.stringify( icons ) + "',true);";
+	"<?php\ndefined( 'ABSPATH' ) || die();\nreturn json_decode('" +
+	JSON.stringify( icons ) +
+	"',true);";
 fs.writeFile( outputPath, content, ( err ) => {
 	/* eslint-disable no-console */
 	if ( err ) {
