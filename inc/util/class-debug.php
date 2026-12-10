@@ -9,6 +9,8 @@
 
 namespace ystandard_toolbox\Util;
 
+defined( 'ABSPATH' ) || die();
+
 class Debug {
 	/**
 	 * 変数の内容をファイルに出力（開発用）

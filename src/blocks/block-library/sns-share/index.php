@@ -169,7 +169,7 @@ class Sns_Share_Block {
 			<ul class="ystdtb-sns-share__container">
 				<?php foreach ( $share_button['sns'] as $sns => $url ) : ?>
 					<li class="ystdtb-sns-share__button <?php echo esc_attr( $button_color_type ) . esc_attr( $sns ); ?> is-<?php echo esc_attr( $sns ); ?>">
-						<a class="ystdtb-sns-share__link" href="<?php echo esc_url_raw( $url ); ?>" target="_blank">
+						<a class="ystdtb-sns-share__link" href="<?php echo esc_url( $url ); ?>" target="_blank">
 							<?php echo self::get_sns_icon( $sns ); ?>
 						</a>
 					</li>
@@ -223,12 +223,12 @@ class Sns_Share_Block {
 			<ul class="ystdtb-sns-share__container">
 				<?php if ( isset( $share_button['sns']['twitter'] ) || isset( $share_button['sns']['x'] ) ) : ?>
 					<li class="ystdtb-sns-share__button is-twitter">
-						<a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-text="<?php echo esc_attr( $title ); ?>" data-url="<?php echo esc_url_raw( $url ); ?>"<?php echo $twitter_attr; ?> data-show-count="false">Tweet</a>
+						<a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-text="<?php echo esc_attr( $title ); ?>" data-url="<?php echo esc_url( $url ); ?>"<?php echo $twitter_attr; ?> data-show-count="false">Tweet</a>
 					</li>
 				<?php endif; ?>
 				<?php if ( isset( $share_button['sns']['facebook'] ) ) : ?>
 					<li class="ystdtb-sns-share__button is-facebook">
-						<div class="fb-share-button" data-href="<?php echo esc_url_raw( $url ); ?>" data-width="" data-layout="button" data-action="like"></div>
+						<div class="fb-share-button" data-href="<?php echo esc_url( $url ); ?>" data-width="" data-layout="button" data-action="like"></div>
 					</li>
 				<?php endif; ?>
 				<?php if ( isset( $share_button['sns']['hatenabookmark'] ) ) : ?>
@@ -238,7 +238,7 @@ class Sns_Share_Block {
 				<?php endif; ?>
 				<?php if ( isset( $share_button['sns']['line'] ) ) : ?>
 					<li class="ystdtb-sns-share__button is-line">
-						<div class="line-it-button" data-lang="ja" data-type="share-a" data-ver="3" data-url="<?php echo esc_url_raw( $url ); ?>" data-color="default" data-size="small" data-count="false" style="display: none;"></div>
+						<div class="line-it-button" data-lang="ja" data-type="share-a" data-ver="3" data-url="<?php echo esc_url( $url ); ?>" data-color="default" data-size="small" data-count="false" style="display: none;"></div>
 					</li>
 				<?php endif; ?>
 			</ul>

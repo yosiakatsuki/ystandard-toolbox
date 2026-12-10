@@ -128,7 +128,7 @@ class Admin_Utility {
 			$current = $item['name'] === $slug ? 'is-current' : '';
 			?>
 			<li class="ystdtb-menu__nav-item <?php echo $current; ?>">
-				<a href="<?php echo Admin_Utility::get_menu_page_url( $item['name'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
+				<a href="<?php echo esc_url( Admin_Utility::get_menu_page_url( $item['name'] ) ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
 			</li>
 			<?php
 		}
