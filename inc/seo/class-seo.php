@@ -124,9 +124,10 @@ class SEO {
 	public function term_seo_save( $term_id ) {
 		/**
 		 * タイトルの上書き
+		 * 出力時にエスケープされるため、保存時は文字参照に変換せずテキストとして整える.
 		 */
 		if ( isset( $_POST['ystdtb-seo-title'] ) && ! empty( $_POST['ystdtb-seo-title'] ) ) {
-			update_term_meta( $term_id, 'ystdtb-seo-title', esc_attr( $_POST['ystdtb-seo-title'] ) );
+			update_term_meta( $term_id, 'ystdtb-seo-title', sanitize_text_field( wp_unslash( $_POST['ystdtb-seo-title'] ) ) );
 		} else {
 			delete_term_meta( $term_id, 'ystdtb-seo-title' );
 		}
@@ -134,7 +135,7 @@ class SEO {
 		 * 説明の上書き
 		 */
 		if ( isset( $_POST['ystdtb-seo-description'] ) && ! empty( $_POST['ystdtb-seo-description'] ) ) {
-			update_term_meta( $term_id, 'ystdtb-seo-description', esc_attr( $_POST['ystdtb-seo-description'] ) );
+			update_term_meta( $term_id, 'ystdtb-seo-description', sanitize_textarea_field( wp_unslash( $_POST['ystdtb-seo-description'] ) ) );
 		} else {
 			delete_term_meta( $term_id, 'ystdtb-seo-description' );
 		}

@@ -325,6 +325,14 @@ class Font {
 	 * @return \WP_Error|\WP_HTTP_Response|\WP_REST_Response
 	 */
 	public function update_option( $request ) {
+		// 設定したHTMLをそのまま出力するため、HTMLを制限なく扱える権限がない場合は保存しない.
+		// マルチサイトのサイト管理者や、DISALLOW_UNFILTERED_HTMLを設定したサイトが対象になる.
+		if ( ! current_user_can( 'unfiltered_html' ) ) {
+			return Api::create_response(
+				false,
+				__( 'HTMLを制限なく扱える権限（unfiltered_html）がないため、保存できません。', 'ystandard-toolbox' )
+			);
+		}
 		$data = $request->get_json_params();
 		unset( $data['themeFontSetting'] );
 		$result = Option::update_plugin_option( self::OPTION_NAME, $data );

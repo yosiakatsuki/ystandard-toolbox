@@ -34,6 +34,7 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 
 	public function tear_down() {
 		delete_option( \ystandard_toolbox\Code::OPTION_NAME );
+		wp_set_current_user( 0 );
 		parent::tear_down();
 	}
 
@@ -230,6 +231,9 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 			)
 		);
 
+		// 保存には権限が必要なため、管理者として実行する.
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+
 		$instance = new \ystandard_toolbox\Code();
 		$instance->update_option( $request );
 
@@ -262,5 +266,38 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 		$this->assertSame( 'bar', $result['foo'] );
 		$this->assertIsArray( $result['code'] );
 		$this->assertSame( '<meta />', $result['code']['head'] );
+	}
+
+	/**
+	 * unfiltered_html の権限がないユーザー（マルチサイトのサイト管理者など）からの保存は
+	 * エラーを返し、保存済みの値を変更しないことを確認。
+	 */
+	public function test_update_option_rejects_user_without_unfiltered_html() {
+		update_option( \ystandard_toolbox\Code::OPTION_NAME, [ 'head' => '<meta name="before" />' ] );
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		// マルチサイトや DISALLOW_UNFILTERED_HTML の環境と同じく、管理者でも権限がない状態にする.
+		add_filter(
+			'map_meta_cap',
+			function ( $caps, $cap ) {
+				// 確認対象の権限だけを拒否し、ほかの権限には影響させない.
+				if ( 'unfiltered_html' === $cap ) {
+					return [ 'do_not_allow' ];
+				}
+				return $caps;
+			},
+			10,
+			2
+		);
+
+		$request = new \WP_REST_Request( 'POST', '/ystdtb/v1/update_code' );
+		$request->set_header( 'Content-Type', 'application/json' );
+		$request->set_body( wp_json_encode( [ 'head' => '<script>alert(1)</script>' ] ) );
+
+		$instance = new \ystandard_toolbox\Code();
+		$response = $instance->update_option( $request );
+
+		$this->assertSame( \ystandard_toolbox\Api::STATUS_ERROR, $response->get_data()['status'] );
+		$saved = get_option( \ystandard_toolbox\Code::OPTION_NAME );
+		$this->assertSame( '<meta name="before" />', $saved['head'] );
 	}
 }
