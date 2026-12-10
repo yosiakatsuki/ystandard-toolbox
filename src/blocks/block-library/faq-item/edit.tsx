@@ -7,11 +7,10 @@ import {
 	useInnerBlocksProps,
 	__experimentalUseColorProps as useColorProps,
 } from '@wordpress/block-editor';
-import { __ } from '@wordpress/i18n';
-
 /*
  * Plugin Dependencies
  */
+import { getBlockEditorConfig } from '@aktk/utils/config';
 import {
 	getLabelClasses,
 	getLabelStyles,
@@ -25,18 +24,9 @@ import {
 import { InspectorControls } from './inspector-controls';
 import { FaqItemBlockControls } from './block-controls';
 import type { FaqItemEditProps } from './types';
+import { TEMPLATE } from './config';
 
 import './style-editor.scss';
-
-/**
- * FAQアイテムの初期テンプレート
- */
-const template: [ string, Record< string, any > ][] = [
-	[
-		'core/paragraph',
-		{ placeholder: __( 'Q&A項目…', 'ystandard-toolbox' ) },
-	],
-];
 
 /**
  * FAQアイテムブロック編集コンポーネント
@@ -63,6 +53,13 @@ function FaqItemEdit( props: FaqItemEditProps ) {
 		style: getLabelStyles( attributes ),
 	};
 
+	// WordPress 7.2以降は、ブロックタイプに登録したテンプレートが使われる.
+	// 7.2未満はブロックタイプ側のテンプレートを読まないため、従来どおり直接渡す.
+	// 動作要件が7.2以上になったら、直接渡す処理と supportsBlockTypeTemplate の設定は削除できる.
+	const supportsBlockTypeTemplate = !! getBlockEditorConfig(
+		'supportsBlockTypeTemplate',
+		false
+	);
 	// FAQコンテンツのInnerBlocksProps
 	const innerBlocksProps = useInnerBlocksProps(
 		{
@@ -74,7 +71,7 @@ function FaqItemEdit( props: FaqItemEditProps ) {
 		},
 		{
 			templateLock: false,
-			template,
+			...( supportsBlockTypeTemplate ? {} : { template: TEMPLATE } ),
 		}
 	);
 

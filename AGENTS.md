@@ -11,7 +11,7 @@ Codex、Claude Code などのエージェントはこのファイルを優先し
 yStandard Toolbox は、無料 WordPress テーマ「yStandard」を拡張する商用プラグイン。
 Gutenberg ブロック、デザイン設定、管理画面、ユーティリティ機能を提供する。
 
-- WordPress: 6.1+
+- WordPress: 6.5+
 - PHP: 7.4+
 - yStandard テーマ: 4.36.0+
 - namespace: `ystandard_toolbox`
@@ -54,7 +54,6 @@ wp-env は `.wp-env.json` で port `10020` を使用する。
 - `src/aktk-block-components/`: 共有コンポーネントライブラリ
 - `src/plugin-settings/`: React 管理画面
 - `src/sass/`: SCSS
-- `blocks/posts/`: 残存レガシーブロック
 - `build/`: ビルド済みアセット
 - `test/`: Jest unit / integration
 - `phpunit/`: WordPress PHPUnit
@@ -62,9 +61,8 @@ wp-env は `.wp-env.json` で port `10020` を使用する。
 ## 開発コマンド
 
 ```bash
-npm run start                # wp-env 開始、DB/import、ブラウザ open
-npm run start:env            # wp-env 開始、ブラウザ open
-npm run stop                 # wp-env 停止
+npm run env:start            # wp-env 開始、DB/import、ブラウザ open
+npm run env:stop             # wp-env 停止
 npm run watch                # 開発 watch
 npm run build                # production build
 npm run build:blocks:v2      # v2 ブロックのみ build

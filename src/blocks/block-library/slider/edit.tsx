@@ -11,6 +11,7 @@ import { useEffect } from '@wordpress/element';
 /**
  * Block dependencies.
  */
+import { getBlockEditorConfig } from '@aktk/utils/config';
 import { InspectorControls } from './inspector-controls';
 import { BlockControls } from './block-controls';
 import {
@@ -20,6 +21,7 @@ import {
 	getSliderWrapClasses,
 } from './utils';
 import type { SliderEditProps } from './types';
+import { TEMPLATE } from './config';
 import './style-editor.css';
 
 const ALLOWED_BLOCKS = [
@@ -68,6 +70,13 @@ export default function Edit( props: SliderEditProps ): JSX.Element {
 		// 角丸は保存時と同じく、スライダー本体に付ける
 		style: getSliderWrapBorderStyles( attributes ),
 	};
+	// WordPress 7.2以降は、ブロックタイプに登録したテンプレートが使われる.
+	// 7.2未満はブロックタイプ側のテンプレートを読まないため、従来どおり直接渡す.
+	// 動作要件が7.2以上になったら、直接渡す処理と supportsBlockTypeTemplate の設定は削除できる.
+	const supportsBlockTypeTemplate = !! getBlockEditorConfig(
+		'supportsBlockTypeTemplate',
+		false
+	);
 	// インナーブロックス
 	const innerBlocksProps = useInnerBlocksProps(
 		{
@@ -75,7 +84,7 @@ export default function Edit( props: SliderEditProps ): JSX.Element {
 		},
 		{
 			allowedBlocks: ALLOWED_BLOCKS,
-			template: [ [ 'core/image' ] ],
+			...( supportsBlockTypeTemplate ? {} : { template: TEMPLATE } ),
 			orientation: 'horizontal',
 			renderAppender: InnerBlocks.ButtonBlockAppender,
 		}

@@ -297,7 +297,7 @@ args = ["@playwright/mcp@latest"]
 
 #### Claude Code
 
-プロジェクト直下の `.mcp.json` に追加する。`.mcp.json` は Git 管理対象のため、リポジトリ全体で共有される。
+プロジェクト直下の `.mcp.json` に追加する。`.mcp.json` は Git 管理外（`.gitignore` 対象）のため、各開発環境で個別に設定する。
 
 ```json
 {

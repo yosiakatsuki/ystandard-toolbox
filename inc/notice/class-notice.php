@@ -9,6 +9,8 @@
 
 namespace ystandard_toolbox;
 
+defined( 'ABSPATH' ) || die();
+
 /**
  * Class Notice
  *

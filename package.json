@@ -52,7 +52,6 @@
 		"fast-glob": "^3.3.3",
 		"feather-icons": "^4.29.2",
 		"hex-rgb": "^5.0.0",
-		"husky": "^9.1.7",
 		"identity-obj-proxy": "^3.0.0",
 		"jest": "^30.5.0",
 		"jest-environment-jsdom": "^30.5.0",
@@ -117,7 +116,7 @@
 		"build:icons": "node src/scripts/icons/index.js",
 		"build": "npm run clean:build && NODE_ENV=production run-s build:*",
 		"test:unit:php": "run-s build test:unit:php:run",
-		"test:unit:php:run": "wp-playground-cli php --auto-mount --wp=7.1 --php=8.3 -- /wordpress/wp-content/plugins/ystandard-toolbox/vendor/bin/phpunit -c /wordpress/wp-content/plugins/ystandard-toolbox/phpunit.xml.dist",
+		"test:unit:php:run": "wp-playground-cli php --auto-mount --wp=7.2 --php=8.3 -- /wordpress/wp-content/plugins/ystandard-toolbox/vendor/bin/phpunit -c /wordpress/wp-content/plugins/ystandard-toolbox/phpunit.xml.dist",
 		"wpenv:test:unit:php": "run-s build wpenv:test:unit:php:run",
 		"wpenv:test:unit:php:run": "PLUGIN_DIR=\"${WP_ENV_PLUGIN_DIR:-$(basename \"$PWD\")}\" && wp-env start && wp-env run cli --env-cwd=\"wp-content/plugins/${PLUGIN_DIR}\" -- vendor/bin/phpunit -c phpunit.xml.dist",
 		"test:unit:component": "wp-scripts test-unit-jest --config test/unit/component.config.js",
@@ -164,8 +163,7 @@
 		"theme:mkdir": "mkdir -p .wp-content/themes",
 		"theme:copy": "rsync -a --exclude='.*' --exclude='node_modules' --exclude='vendor' ../ystandard .wp-content/themes",
 		"theme:import": "npm run cli 'cp -rf .wp-content/themes/ystandard wp-content/themes'",
-		"theme": "run-s theme:clean theme:mkdir theme:copy theme:import theme:clean",
-		"prepare": "husky install"
+		"theme": "run-s theme:clean theme:mkdir theme:copy theme:import theme:clean"
 	},
 	"author": "yosiakatsuki",
 	"license": "GPL-2.0+",
