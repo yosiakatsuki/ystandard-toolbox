@@ -1,17 +1,18 @@
 /**
  * WordPress
  */
-import { __ } from '@wordpress/i18n';
 import { useInnerBlocksProps, useBlockProps } from '@wordpress/block-editor';
 /**
  * Aktk Dependencies.
  */
 import { SvgIcon } from '@aktk/block-components/components/svg-icon';
+import { getBlockEditorConfig } from '@aktk/utils/config';
 /**
  * Block dependencies.
  */
 import { InspectorControls } from './inspector-controls';
 import type { TimeLineItemProps } from './types';
+import { TEMPLATE } from './config';
 import './style-editor.scss';
 import {
 	getLabelClasses,
@@ -22,13 +23,6 @@ import {
 	getTimelineItemClasses,
 	getTimelineItemStyles,
 } from '@aktk/blocks/block-library/timeline-item/utils';
-
-const TEMPLATE = [
-	[
-		'core/paragraph',
-		{ placeholder: __( 'タイムラインコンテンツ…', 'ystandard-toolbox' ) },
-	],
-];
 
 export default function Edit( props: TimeLineItemProps ) {
 	const { attributes } = props;
@@ -50,6 +44,13 @@ export default function Edit( props: TimeLineItemProps ) {
 	const contentsClass = getTimelineContentClasses( attributes );
 	const contentsStyle = getTimelineContentStyles( attributes );
 
+	// WordPress 7.2以降は、ブロックタイプに登録したテンプレートが使われる.
+	// 7.2未満はブロックタイプ側のテンプレートを読まないため、従来どおり直接渡す.
+	// 動作要件が7.2以上になったら、直接渡す処理と supportsBlockTypeTemplate の設定は削除できる.
+	const supportsBlockTypeTemplate = !! getBlockEditorConfig(
+		'supportsBlockTypeTemplate',
+		false
+	);
 	// InnerBlocks Props.
 	const innerBlocksProps = useInnerBlocksProps(
 		{
@@ -58,7 +59,7 @@ export default function Edit( props: TimeLineItemProps ) {
 		},
 		{
 			// @ts-ignore
-			template: TEMPLATE,
+			...( supportsBlockTypeTemplate ? {} : { template: TEMPLATE } ),
 		}
 	);
 

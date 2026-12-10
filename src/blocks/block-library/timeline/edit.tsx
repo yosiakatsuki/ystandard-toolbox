@@ -7,17 +7,14 @@ import { useDispatch, useSelect } from '@wordpress/data';
 /**
  * Block Dependencies.
  */
+import { getBlockEditorConfig } from '@aktk/utils/config';
 import type { TimeLineProps } from './types';
 import { getTimelineClasses } from './utils';
 import { InspectorControls } from './inspector-controls';
+import { TEMPLATE } from './config';
 import './style-editor.scss';
 
 const ALLOWED_BLOCKS = [ 'ystdtb/timeline-item' ];
-
-const TEMPLATE = [
-	[ 'ystdtb/timeline-item', {} ],
-	[ 'ystdtb/timeline-item', {} ],
-];
 
 export default function Edit( props: TimeLineProps ) {
 	const { clientId } = props;
@@ -62,10 +59,17 @@ export default function Edit( props: TimeLineProps ) {
 	const blockProps = useBlockProps( {
 		className: getTimelineClasses(),
 	} );
+	// WordPress 7.2以降は、ブロックタイプに登録したテンプレートが使われる.
+	// 7.2未満はブロックタイプ側のテンプレートを読まないため、従来どおり直接渡す.
+	// 動作要件が7.2以上になったら、直接渡す処理と supportsBlockTypeTemplate の設定は削除できる.
+	const supportsBlockTypeTemplate = !! getBlockEditorConfig(
+		'supportsBlockTypeTemplate',
+		false
+	);
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		allowedBlocks: ALLOWED_BLOCKS,
 		// @ts-ignore
-		template: TEMPLATE,
+		...( supportsBlockTypeTemplate ? {} : { template: TEMPLATE } ),
 	} );
 
 	const inspectorControlsProps = {
