@@ -316,7 +316,7 @@ class Sns_Share_Block {
 
 		//「Bluesky」の情報.
 		if ( Types::to_bool( $attributes['useBluesky'] ) ) {
-			$result['sns']['bluesky'] = "https://bsky.app/intent/compose?text\"={$share_url} {$share_title}\"";
+			$result['sns']['bluesky'] = "https://bsky.app/intent/compose?text={$share_url}%20{$share_title}";
 		}
 
 		// 「はてなブックマーク」の情報.
