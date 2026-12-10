@@ -8,18 +8,15 @@ import {
 import { useSelect } from '@wordpress/data';
 
 /* Plugin Dependencies */
+import { getBlockEditorConfig } from '@aktk/utils/config';
 import { getLayoutKey, getEditorContainerCSS } from './layout';
 import { getColumnWidthVariables } from './widths';
 import { getGapVariables } from './gap';
 import { InspectorControls } from './inspector-controls';
+import { TEMPLATE } from './config';
 import { getStickyColumnsClasses, getStickyOffsetStyle } from './utils';
 import type { StickyColumnsEditProps } from './types';
 import './style-editor.scss';
-
-const template: [ string, Record< string, unknown > ][] = [
-	[ 'ystdtb/sticky-columns-item', {} ],
-	[ 'ystdtb/sticky-columns-item', {} ],
-];
 
 /**
  * 直下のカラム2個を固定し、同じ要素をレイアウトの親にする。
@@ -53,9 +50,16 @@ export default function StickyColumnsEdit( props: StickyColumnsEditProps ) {
 		},
 		className: getStickyColumnsClasses( props.attributes ),
 	} );
+	// WordPress 7.2以降は、ブロックタイプに登録したテンプレートが使われる.
+	// 7.2未満はブロックタイプ側のテンプレートを読まないため、従来どおり直接渡す.
+	// 動作要件が7.2以上になったら、直接渡す処理と supportsBlockTypeTemplate の設定は削除できる.
+	const supportsBlockTypeTemplate = !! getBlockEditorConfig(
+		'supportsBlockTypeTemplate',
+		false
+	);
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		allowedBlocks: [ 'ystdtb/sticky-columns-item' ],
-		template,
+		...( supportsBlockTypeTemplate ? {} : { template: TEMPLATE } ),
 		templateLock: 'all',
 		renderAppender: false,
 	} );
