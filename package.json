@@ -52,7 +52,6 @@
 		"fast-glob": "^3.3.3",
 		"feather-icons": "^4.29.2",
 		"hex-rgb": "^5.0.0",
-		"husky": "^9.1.7",
 		"identity-obj-proxy": "^3.0.0",
 		"jest": "^30.5.0",
 		"jest-environment-jsdom": "^30.5.0",
@@ -162,8 +161,7 @@
 		"theme:mkdir": "mkdir -p .wp-content/themes",
 		"theme:copy": "rsync -a --exclude='.*' --exclude='node_modules' --exclude='vendor' ../ystandard .wp-content/themes",
 		"theme:import": "npm run cli 'cp -rf .wp-content/themes/ystandard wp-content/themes'",
-		"theme": "run-s theme:clean theme:mkdir theme:copy theme:import theme:clean",
-		"prepare": "husky install"
+		"theme": "run-s theme:clean theme:mkdir theme:copy theme:import theme:clean"
 	},
 	"author": "yosiakatsuki",
 	"license": "GPL-2.0+",
