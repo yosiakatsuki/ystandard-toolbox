@@ -28,7 +28,8 @@ interface ButtonOption {
  * WordPress本体のブロックパターンの表示・非表示を制御する
  */
 export default function DisableCorePattern(): JSX.Element {
-	const { settings, setSettings, getSetting } = useContext( BlockPatternsContext );
+	const { settings, setSettings, getSetting } =
+		useContext( BlockPatternsContext );
 
 	/**
 	 * 設定変更時のハンドラー
@@ -61,7 +62,10 @@ export default function DisableCorePattern(): JSX.Element {
 	return (
 		<PluginSettingsBaseControl
 			id="disable_core_pattern"
-			label={ __( 'WordPress本体のブロックパターンの有効・無効', 'ystandard-toolbox' ) }
+			label={ __(
+				'WordPress本体のブロックパターンの有効・無効',
+				'ystandard-toolbox'
+			) }
 		>
 			<HorizonButtonSelect
 				value={ currentValue }

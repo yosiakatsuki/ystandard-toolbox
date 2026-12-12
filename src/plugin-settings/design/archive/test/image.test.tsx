@@ -46,10 +46,9 @@ describe( 'Archive Image — handleOnChangeRatioDesktop', () => {
 	it( '「4:3」を選択 → updateSection({ archiveImageRatio: "4-3" })', () => {
 		const { updateSection } = renderPanel();
 		// デスクトップ用は label="デスクトップ・タブレット" 付き
-		fireEvent.change(
-			screen.getByLabelText( 'デスクトップ・タブレット' ),
-			{ target: { value: '4-3' } }
-		);
+		fireEvent.change( screen.getByLabelText( 'デスクトップ・タブレット' ), {
+			target: { value: '4-3' },
+		} );
 		expect( updateSection ).toHaveBeenCalledWith( {
 			archiveImageRatio: '4-3',
 		} );

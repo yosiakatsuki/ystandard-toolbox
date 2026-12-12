@@ -55,10 +55,7 @@ export default function SubHeader( {
 	const handleOnChangeAlign = ( newValue: string | number | boolean ) => {
 		updateSection( {
 			subHeaderAlignDesktop: ( newValue || undefined ) as
-				| 'left'
-				| 'center'
-				| 'right'
-				| undefined,
+				'left' | 'center' | 'right' | undefined,
 		} );
 	};
 	return (

@@ -13,11 +13,10 @@ import { render, screen, fireEvent } from '@testing-library/react';
 /* ColorPalette / UnitControl は実体不要なので軽量モックに置き換える */
 vi.mock( '@aktk/block-components/components/color-pallet-control', () => ( {
 	ColorPalette: ( {
-		// eslint-disable-next-line react/prop-types
 		label,
-		// eslint-disable-next-line react/prop-types
+
 		value,
-		// eslint-disable-next-line react/prop-types
+
 		onChange,
 	}: {
 		label: string;
@@ -35,9 +34,8 @@ vi.mock( '@aktk/block-components/components/color-pallet-control', () => ( {
 vi.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	__esModule: true,
 	default: ( {
-		// eslint-disable-next-line react/prop-types
 		value,
-		// eslint-disable-next-line react/prop-types
+
 		onChange,
 	}: {
 		value: string;

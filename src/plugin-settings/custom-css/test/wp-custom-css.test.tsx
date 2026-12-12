@@ -14,7 +14,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 /* CustomCssContext を上書きするため、親モジュールから export されているコンテキストをモック。
    factory 内で createContext を呼ぶことでホイスト時の外部参照エラーを回避する。 */
 vi.mock( '../index', () => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const { createContext } = require( '@wordpress/element' );
 	return {
 		__esModule: true,

@@ -6,8 +6,8 @@ import { isObject } from '@aktk/block-components/utils/object';
 /**
  * 設定取得.
  *
- * @param {string} section セクション名.
- * @param {any} defaultValue 初期値.
+ * @param {string} section      セクション名.
+ * @param {any}    defaultValue 初期値.
  * @return {object | Array | string | number | undefined | any} 設定.
  */
 export function getPluginSetting(
@@ -15,8 +15,7 @@ export function getPluginSetting(
 	defaultValue: any = undefined
 ) {
 	const settings = getPluginSettings( 'settings' ) as
-		| Record< string, any >
-		| undefined;
+		Record< string, any > | undefined;
 
 	if ( ! settings ) {
 		return defaultValue;
@@ -53,7 +52,7 @@ export function getPluginSettings( name: string ) {
 /**
  * コード追加の設定取得.
  *
- * @returns object
+ * @return object
  */
 export function getCodeSetting() {
 	//TODO:移動させる.
@@ -67,4 +66,3 @@ export function getCodeSetting() {
 	};
 	return window?.ystdtbPluginSettings?.code || defaultSetting;
 }
-

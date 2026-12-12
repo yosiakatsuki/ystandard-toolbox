@@ -91,7 +91,7 @@ export default function Overlay( {
 			? {
 					id: sectionSettings?.overlayImageId,
 					url: sectionSettings?.overlayImage,
-			  }
+				}
 			: undefined;
 
 	const handleOnChangeEnable = ( newValue: string | number | boolean ) => {

@@ -33,7 +33,7 @@ import {
 	FontStyle,
 	LineHeight,
 	LetterSpacing,
-	FontFamily
+	FontFamily,
 } from '@aktk/plugin-settings/heading/app/options/typography';
 import {
 	BackgroundColor,
@@ -104,8 +104,8 @@ export function StylePanel() {
 
 	const isInitialOpen = useCallback(
 		( panelOptions: HeadingStyle | undefined, names: string[] ) => {
-			return names.some(
-				( name ) => panelOptions?.hasOwnProperty( name )
+			return names.some( ( name ) =>
+				panelOptions?.hasOwnProperty( name )
 			);
 		},
 		[]

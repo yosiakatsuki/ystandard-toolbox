@@ -16,9 +16,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 /* CodeInput は CodeMirror 依存で重いので軽量モック（textarea で代替） */
 vi.mock( '@aktk/components/code-input', () => ( {
 	CodeInput: ( {
-		// eslint-disable-next-line react/prop-types
 		value,
-		// eslint-disable-next-line react/prop-types
+
 		onChange,
 	}: {
 		value: string;
@@ -35,7 +34,6 @@ vi.mock( '@aktk/components/code-input', () => ( {
 /* CustomCssContext を上書きするため、親モジュールから export されているコンテキストをモック。
    factory 内で createContext を呼ぶことでホイスト時の外部参照エラーを回避する。 */
 vi.mock( '../index', () => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const { createContext } = require( '@wordpress/element' );
 	return {
 		__esModule: true,

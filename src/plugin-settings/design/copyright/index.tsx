@@ -8,8 +8,10 @@ import { __ } from '@wordpress/i18n';
  * Aktk Dependencies
  */
 import { NoticeSecondaryText } from '@aktk/block-components/components/notice';
-import { HorizonButtonSelect } from '@aktk/block-components/components/buttons';
-import { DestructiveButton } from '@aktk/block-components/components/buttons';
+import {
+	HorizonButtonSelect,
+	DestructiveButton,
+} from '@aktk/block-components/components/buttons';
 import { toBool } from '@aktk/block-components/utils/boolean';
 
 /**
@@ -66,6 +68,8 @@ interface CopyrightProps {
 
 /**
  * コピーライト設定コンポーネント
+ * @param root0
+ * @param root0.tab
  */
 export default function Copyright( { tab }: CopyrightProps ): JSX.Element {
 	const [ sectionSettings, setSectionSettings ] =
@@ -93,6 +97,7 @@ export default function Copyright( { tab }: CopyrightProps ): JSX.Element {
 	}
 	/**
 	 * 設定更新
+	 * @param value
 	 */
 	const updateSection = ( value: CopyrightSettings ): void => {
 		updateSettings( SECTION_NAME, {
@@ -103,6 +108,7 @@ export default function Copyright( { tab }: CopyrightProps ): JSX.Element {
 
 	/**
 	 * コピーライト変更時の処理
+	 * @param value
 	 */
 	const handleCopyrightOnChange = ( value: string ): void => {
 		updateSection( { copyright: value } );
@@ -110,6 +116,7 @@ export default function Copyright( { tab }: CopyrightProps ): JSX.Element {
 
 	/**
 	 * Powered by変更時の処理
+	 * @param value
 	 */
 	const handlePoweredByOnChange = (
 		value: string | number | boolean

@@ -108,22 +108,14 @@ describe( 'RichDrawerMenu — 条件付き表示の分岐ロジック', () => {
 	it( 'mobileMenuEnable が未設定（false 相当）時はグローバルメニュー / 検索の操作 UI が出ない', () => {
 		renderPanel();
 		// 「表示」「非表示」ボタンは追加 UI 内のみに存在する
-		expect(
-			screen.queryByRole( 'button', { name: '表示' } )
-		).toBeNull();
-		expect(
-			screen.queryByRole( 'button', { name: '非表示' } )
-		).toBeNull();
+		expect( screen.queryByRole( 'button', { name: '表示' } ) ).toBeNull();
+		expect( screen.queryByRole( 'button', { name: '非表示' } ) ).toBeNull();
 	} );
 
 	it( 'mobileMenuEnable=false 明示時もグローバルメニュー / 検索の操作 UI が出ない', () => {
 		renderPanel( { sectionSettings: { mobileMenuEnable: false } } );
-		expect(
-			screen.queryByRole( 'button', { name: '表示' } )
-		).toBeNull();
-		expect(
-			screen.queryByRole( 'button', { name: '非表示' } )
-		).toBeNull();
+		expect( screen.queryByRole( 'button', { name: '表示' } ) ).toBeNull();
+		expect( screen.queryByRole( 'button', { name: '非表示' } ) ).toBeNull();
 	} );
 
 	it( 'mobileMenuEnable=true 時はグローバルメニュー / 検索の操作 UI が出る（各「表示」「非表示」が 2 つずつ）', () => {

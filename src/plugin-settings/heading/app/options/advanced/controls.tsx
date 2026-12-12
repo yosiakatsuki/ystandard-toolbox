@@ -19,7 +19,6 @@ import { IconSelectControl } from '@aktk/block-components/components/icon-contro
 import PluginSettingsBaseControl from '@aktk/plugin-settings/components/base-control';
 import ClearButton from '@aktk/plugin-settings/components/clear-button';
 
-
 interface AdvancedResponsiveSelectControlProps {
 	id: string;
 	label: string;

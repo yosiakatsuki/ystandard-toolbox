@@ -15,7 +15,9 @@ import DisableCorePattern from './disable-core-pattern';
  */
 export default function CorePattern(): JSX.Element {
 	return (
-		<PluginSettingsPanel title={ __( 'WordPress標準パターン', 'ystandard-toolbox' ) }>
+		<PluginSettingsPanel
+			title={ __( 'WordPress標準パターン', 'ystandard-toolbox' ) }
+		>
 			<DisableCorePattern />
 		</PluginSettingsPanel>
 	);

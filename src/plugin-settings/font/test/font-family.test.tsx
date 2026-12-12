@@ -17,25 +17,22 @@ import { render, screen, fireEvent } from '@testing-library/react';
 
 /* InputControl ラッパーは @wordpress/components の __experimentalInputControl 依存で、
    グローバルな setup-tests.js には同コンポーネントのモックが無いためテスト側で軽量モックする。 */
-vi.mock(
-	'@aktk/block-components/wp-controls/input-control',
-	() => ( {
-		__esModule: true,
-		default: ( props: {
-			id?: string;
-			value: string;
-			placeholder?: string;
-			onChange: ( v: string | undefined ) => void;
-		} ) => (
-			<input
-				id={ props.id }
-				placeholder={ props.placeholder }
-				value={ props.value ?? '' }
-				onChange={ ( e ) => props.onChange( e.target.value ) }
-			/>
-		),
-	} )
-);
+vi.mock( '@aktk/block-components/wp-controls/input-control', () => ( {
+	__esModule: true,
+	default: ( props: {
+		id?: string;
+		value: string;
+		placeholder?: string;
+		onChange: ( v: string | undefined ) => void;
+	} ) => (
+		<input
+			id={ props.id }
+			placeholder={ props.placeholder }
+			value={ props.value ?? '' }
+			onChange={ ( e ) => props.onChange( e.target.value ) }
+		/>
+	),
+} ) );
 
 /* getAdminConfig は isYStandard を切り替えたいので変数経由でモック。
    `mock` プレフィックス変数は vi.mock のホイスト後にも参照可能。 */
@@ -54,7 +51,6 @@ vi.mock( '@aktk/plugin-settings/utils/config', () => ( {
 /* FontContext を上書きするため、親モジュールから export されているコンテキストをモック。
    factory 内で createContext を呼ぶことでホイスト時の外部参照エラーを回避する。 */
 vi.mock( '../index', () => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const { createContext } = require( '@wordpress/element' );
 	return {
 		__esModule: true,
@@ -129,7 +125,10 @@ describe( 'FontFamily — handleOnChange', () => {
 describe( 'FontFamily — handleOnClickCopyFontFamily', () => {
 	it( '「現在のフォント設定をコピーする」 → updateSettings({ family: themeFontSetting })', () => {
 		const { updateSettings } = renderPanel( {
-			settings: { family: '', themeFontSetting: '"Hiragino Sans", sans-serif' },
+			settings: {
+				family: '',
+				themeFontSetting: '"Hiragino Sans", sans-serif',
+			},
 		} );
 		fireEvent.click(
 			screen.getByRole( 'button', {

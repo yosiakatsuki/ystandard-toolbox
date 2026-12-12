@@ -14,9 +14,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 /* CodeInput は CodeMirror 依存で重いので軽量モック（textarea で代替） */
 vi.mock( '@aktk/components/code-input', () => ( {
 	CodeInput: ( {
-		// eslint-disable-next-line react/prop-types
 		value,
-		// eslint-disable-next-line react/prop-types
+
 		onChange,
 	}: {
 		value: string;
@@ -44,7 +43,6 @@ vi.mock( '@aktk/plugin-settings/utils/config', () => ( {
 /* DesignContext を上書きするため、親モジュールから export されているコンテキストをモック。
    factory 内で createContext を呼ぶことで vi.mock のホイストによる外部変数参照エラーを回避する */
 vi.mock( '../../index', () => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const { createContext } = require( '@wordpress/element' );
 	return {
 		__esModule: true,
@@ -136,8 +134,7 @@ describe( 'Copyright — handleClearSettings', () => {
 			screen.getByRole( 'button', { name: '設定をデフォルトに戻す' } )
 		);
 		expect( updateSettings ).toHaveBeenCalledWith( 'copyright', {
-			copyright:
-				'&copy; {year} <a href="{url}" rel="home">{site}</a>',
+			copyright: '&copy; {year} <a href="{url}" rel="home">{site}</a>',
 			// disable_theme_info はクリア対象外（既存値が維持される）。
 			disable_theme_info: true,
 		} );
@@ -147,9 +144,7 @@ describe( 'Copyright — handleClearSettings', () => {
 describe( 'Copyright — タブ条件付きレンダリング', () => {
 	it( 'tab.name !== "copyright" のとき UI 要素がレンダリングされない', () => {
 		renderPanel( { tabName: 'header' } );
-		expect(
-			screen.queryByLabelText( 'copyright-input' )
-		).toBeNull();
+		expect( screen.queryByLabelText( 'copyright-input' ) ).toBeNull();
 		expect(
 			screen.queryByRole( 'button', { name: '削除する' } )
 		).toBeNull();

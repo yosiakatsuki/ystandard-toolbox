@@ -61,7 +61,7 @@
 	"scripts": {
 		"lint:js:post-settings": "wp-scripts lint-js 'src/post-settings/**/*.{ts,tsx}' 'src/aktk-block-components/wp-controls/editor-pinned-button/**/*.{ts,tsx}' 'src/aktk-block-components/wp-controls/plugin-more-menu-item/**/*.{ts,tsx}' 'src/aktk-block-components/wp-controls/text-control/**/*.{ts,tsx}' 'src/aktk-block-components/wp-controls/textarea-control/**/*.{ts,tsx}' --fix",
 		"lint:js:src": "wp-scripts lint-js src/js/**/*.js ./src/js --fix",
-		"lint:js:settings": "wp-scripts lint-js src/plugin-settings/**/*.{js,tsx} ./src/js --fix",
+		"lint:js:settings": "wp-scripts lint-js 'src/plugin-settings/**/*.{js,jsx,ts,tsx}' --fix",
 		"lint:js": "run-p lint:js:*",
 		"lint:css:src": "wp-scripts lint-style 'src/**/*.scss' --fix",
 		"lint:css": "run-s lint:css:*",
@@ -116,8 +116,7 @@
 		"copy:plugin": "cp ystandard-toolbox.zip upload/ystandard-toolbox.zip",
 		"copy:production": "run-s mkdir:upload copy:json:production copy:plugin",
 		"copy:develop": "run-s mkdir:upload copy:json:develop copy:plugin",
-		"packages-update": "wp-scripts packages-update",
-		"update": "run-p update:*"
+		"packages-update": "wp-scripts packages-update"
 	},
 	"author": "yosiakatsuki",
 	"license": "GPL-2.0+",
