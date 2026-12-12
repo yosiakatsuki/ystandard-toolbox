@@ -602,11 +602,6 @@ License: CC BY 4.0
 Source : <https://www.heropatterns.com/>
 
 
-### React-Toastify
-
-License: MIT
-Source : <https://github.com/fkhadra/react-toastify>
-
 ### @hello-pangea/dnd
 
 License: Apache License, Version 2.0
