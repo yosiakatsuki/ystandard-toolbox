@@ -1,24 +1,29 @@
-import '@testing-library/jest-dom';
+import { afterEach, vi } from 'vitest';
+import { cleanup } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+
+// globals を無効にしているため、Testing Library の後片付けを明示的に登録する.
+afterEach( cleanup );
 
 // @ts-ignore
-global.fetch = jest.fn( () =>
+global.fetch = vi.fn( () =>
 	Promise.resolve( {
 		json: () => Promise.resolve( {} ),
 	} )
 );
 
 // __() のモック.
-jest.mock( '@wordpress/i18n', () => ( {
+vi.mock( '@wordpress/i18n', () => ( {
 	// @ts-ignore
 	__: ( str ) => str,
 } ) );
 
-jest.mock( '@wordpress/element', () => ( {
-	...jest.requireActual( 'react' ),
+vi.mock( '@wordpress/element', async () => ( {
+	...( await vi.importActual( 'react' ) ),
 } ) );
 
-jest.mock( '@wordpress/data', () => ( {
-	useSelect: jest.fn( ( callback ) =>
+vi.mock( '@wordpress/data', () => ( {
+	useSelect: vi.fn( ( callback ) =>
 		callback( () => ( {
 			getSettings: () => ( {
 				imageSizes: [
@@ -30,10 +35,10 @@ jest.mock( '@wordpress/data', () => ( {
 			} ),
 		} ) )
 	),
-	useDispatch: jest.fn( () => ( {} ) ),
+	useDispatch: vi.fn( () => ( {} ) ),
 } ) );
 
-jest.mock( '@wordpress/block-editor', () => ( {
+vi.mock( '@wordpress/block-editor', () => ( {
 	// @ts-ignore
 	getFontSizeClass: ( fontSize ) => fontSize,
 	// @ts-ignore
@@ -46,7 +51,7 @@ jest.mock( '@wordpress/block-editor', () => ( {
 	store: 'core/block-editor',
 } ) );
 
-jest.mock( '@wordpress/components', () => ( {
+vi.mock( '@wordpress/components', () => ( {
 	// @ts-ignore
 	FontSizePicker: ( { value, onChange, fontSizes } ) => (
 		<select

@@ -30,7 +30,7 @@
 
 除外対象の一覧は`index.tsx`で管理し、既存の`isEnableHook`の除外判定を`editor.BlockEdit`の表示判定でのみ利用する。既存コンテンツとの互換性を保つため、JavaScriptとPHPの属性登録、保存済み属性、非表示用CSSは維持する。
 
-設定欄の表示可否、既存のブロック編集UIの維持、対応ブロックのトグル操作、除外対象の属性定義の維持を`test/index.test.tsx`で確認する。このunitテストはJestとjsdomで実行し、ブラウザや実DBは使用しない。
+設定欄の表示可否、既存のブロック編集UIの維持、対応ブロックのトグル操作、除外対象の属性定義の維持を`test/index.test.tsx`で確認する。このunitテストはVitestとjsdomで実行し、ブラウザや実DBは使用しない。
 
 ### 属性定義
 - `ystdtbIsHiddenMobile: boolean` - モバイルで非表示

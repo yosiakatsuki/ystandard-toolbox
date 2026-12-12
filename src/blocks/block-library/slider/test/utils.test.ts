@@ -1,5 +1,6 @@
 // slider ブロックの utils.ts 純関数テスト
-// spec.md「L0 Jest unit テストパターン」に対応
+// spec.md「L0 Vitest unit テストパターン」に対応
+import { describe, expect, it } from 'vitest';
 import {
 	getSliderBlockClasses,
 	getSliderWrapClasses,

@@ -1,6 +1,7 @@
 /**
  * External dependencies.
  */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import type { ReactNode } from 'react';
 
 /**
@@ -21,7 +22,7 @@ type Spacing = {
 	left?: string;
 };
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( {
 		children,
 		label,
@@ -59,7 +60,7 @@ jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/spacing-size-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/spacing-size-control', () => ( {
 	__esModule: true,
 	default: ( {
 		label,
@@ -105,9 +106,9 @@ const createProps = (
 		isAccordion: true,
 		...attributes,
 	},
-	setAttributes: jest.fn(),
+	setAttributes: vi.fn(),
 	clientId: 'test-client-id',
-	updateChildAttributes: jest.fn(),
+	updateChildAttributes: vi.fn(),
 } );
 
 describe( 'AccordionArrowSpacing', () => {
@@ -176,7 +177,7 @@ describe( 'AccordionArrowSpacing', () => {
 		} );
 
 		expect( props.updateChildAttributes ).toHaveBeenCalledTimes( 1 );
-		const updateChild = ( props.updateChildAttributes as jest.Mock ).mock
+		const updateChild = ( props.updateChildAttributes as Mock ).mock
 			.calls[ 0 ][ 0 ];
 		expect(
 			updateChild( {

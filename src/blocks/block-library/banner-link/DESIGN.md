@@ -241,7 +241,7 @@ controls/link.tsxにおいて、LinkControlを`@aktk/block-components/components
 - [x] BaseControl id属性すべて追加（2ファイル修正済み）
 
 ### 推奨要件
-- [ ] Jest単体テスト追加
+- [ ] Vitest単体テスト追加
 - [ ] TypeScript型定義強化
 - [ ] CSS分離完了
 

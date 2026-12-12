@@ -1,6 +1,7 @@
 /**
  * External dependencies.
  */
+import { describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 
 /**
@@ -13,7 +14,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
  */
 import { ResponsiveSpacingControl } from '../index';
 
-jest.mock( '@aktk/block-components/wp-controls/base-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/base-control', () => ( {
 	__esModule: true,
 	default: ( {
 		children,
@@ -29,7 +30,7 @@ jest.mock( '@aktk/block-components/wp-controls/base-control', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/spacing-size-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/spacing-size-control', () => ( {
 	__esModule: true,
 	default: ( {
 		minimumCustomValue,
@@ -59,7 +60,7 @@ describe( 'ResponsiveSpacingControl', () => {
 				value={ {
 					desktop: { top: '1rem' },
 				} }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 				allowedSides={ [ 'top', 'bottom' ] }
 				minimumCustomValue={ -9999 }
 			/>
@@ -85,7 +86,7 @@ describe( 'ResponsiveSpacingControl', () => {
 	} );
 
 	it( '変更した端末の値だけを更新する', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render(
 			<ResponsiveSpacingControl
 				label="マージン"

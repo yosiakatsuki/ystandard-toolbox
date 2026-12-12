@@ -1,4 +1,5 @@
 /* WordPress Dependencies */
+import { describe, expect, it } from 'vitest';
 import { createBlock, getBlockType, parse, serialize } from '@wordpress/blocks';
 
 /* Block Dependencies */

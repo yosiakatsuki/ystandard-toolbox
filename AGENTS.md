@@ -54,7 +54,7 @@ git status --short
 - `src/plugin-settings/`: React 管理画面
 - `src/sass/`: SCSS
 - `build/`: ビルド済みアセット
-- `test/`: Jest unit / integration
+- `test/`: Vitest unit / integration
 - `phpunit/`: WordPress PHPUnit
 
 ## 開発コマンド

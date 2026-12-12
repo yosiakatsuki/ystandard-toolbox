@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { migrateDeprecated1341Faq } from '../deprecated/1.34.1';
 import {
 	migrateFaqAttributes,

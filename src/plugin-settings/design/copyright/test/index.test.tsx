@@ -8,10 +8,11 @@
  */
 
 /* WordPress Dependencies */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* CodeInput は CodeMirror 依存で重いので軽量モック（textarea で代替） */
-jest.mock( '@aktk/components/code-input', () => ( {
+vi.mock( '@aktk/components/code-input', () => ( {
 	CodeInput: ( {
 		// eslint-disable-next-line react/prop-types
 		value,
@@ -30,7 +31,7 @@ jest.mock( '@aktk/components/code-input', () => ( {
 } ) );
 
 /* getAdminConfig はテスト用の固定値を返すモック */
-jest.mock( '@aktk/plugin-settings/utils/config', () => ( {
+vi.mock( '@aktk/plugin-settings/utils/config', () => ( {
 	getAdminConfig: ( name?: string ) => {
 		if ( 'copyrightDefault' === name ) {
 			return '&copy; {year} <a href="{url}" rel="home">{site}</a>';
@@ -41,8 +42,8 @@ jest.mock( '@aktk/plugin-settings/utils/config', () => ( {
 } ) );
 
 /* DesignContext を上書きするため、親モジュールから export されているコンテキストをモック。
-   factory 内で createContext を呼ぶことで jest.mock のホイストによる外部変数参照エラーを回避する */
-jest.mock( '../../index', () => {
+   factory 内で createContext を呼ぶことで vi.mock のホイストによる外部変数参照エラーを回避する */
+vi.mock( '../../index', () => {
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const { createContext } = require( '@wordpress/element' );
 	return {
@@ -58,17 +59,17 @@ import { DesignContext } from '../../index';
 type ContextValue = {
 	settings: Record< string, unknown >;
 	getSettings: ( section: string ) => Record< string, unknown >;
-	updateSettings: jest.Mock;
+	updateSettings: Mock;
 };
 
 const renderPanel = ( {
 	tabName = 'copyright',
 	sectionSettings = {},
-	updateSettings = jest.fn(),
+	updateSettings = vi.fn(),
 }: {
 	tabName?: string;
 	sectionSettings?: Record< string, unknown >;
-	updateSettings?: jest.Mock;
+	updateSettings?: Mock;
 } = {} ) => {
 	const value: ContextValue = {
 		settings: { copyright: sectionSettings },

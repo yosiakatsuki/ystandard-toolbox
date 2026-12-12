@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { isResponsiveValue, parseResponsiveValue, getFlatValue } from './index';
 
 describe( 'isResponsiveValue', () => {

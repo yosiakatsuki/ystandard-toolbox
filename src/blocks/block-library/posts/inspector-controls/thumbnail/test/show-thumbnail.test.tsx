@@ -1,6 +1,7 @@
 /**
  * WordPress Dependencies
  */
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /**
@@ -29,7 +30,7 @@ const createProps = (
 		showExcerpt: false,
 		postType: 'post',
 	},
-	setAttributes: jest.fn(),
+	setAttributes: vi.fn(),
 	clientId: 'test-client-id',
 	isSelected: true,
 	...overrides,

@@ -1,6 +1,7 @@
 /**
  * External dependencies.
  */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import type { ReactNode } from 'react';
 
 /**
@@ -22,7 +23,7 @@ type ColorSetting = {
 	isShownByDefault?: boolean;
 };
 
-jest.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
+vi.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
 	__esModule: true,
 	default: () => [
 		{
@@ -38,7 +39,7 @@ jest.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
 	],
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( {
 		children,
 		label,
@@ -48,7 +49,7 @@ jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	} ) => <section aria-label={ label }>{ children }</section>,
 } ) );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/wp-controls/color-gradient-settings-dropdown',
 	() => ( {
 		__esModule: true,
@@ -93,9 +94,9 @@ const createProps = (
 		isAccordion: true,
 		...attributes,
 	},
-	setAttributes: jest.fn(),
+	setAttributes: vi.fn(),
 	clientId: 'test-client-id',
-	updateChildAttributes: jest.fn(),
+	updateChildAttributes: vi.fn(),
 } );
 
 describe( 'AccordionArrowColor', () => {
@@ -141,14 +142,14 @@ describe( 'AccordionArrowColor', () => {
 			'#ff0000'
 		);
 		fireEvent.click( screen.getByRole( 'button', { name: button } ) );
-		const updated = ( props.setAttributes as jest.Mock ).mock
+		const updated = ( props.setAttributes as Mock ).mock
 			.calls[ 0 ][ 0 ];
 		expect( updated.style.color.background ).toBe( '#eeeeee' );
 		expect( updated.style.ystdtb.faq.arrow.color?.text ).toBe( text );
 		expect( updated.style.ystdtb.faq.arrow.spacing.margin.top ).toBe(
 			'8px'
 		);
-		const sync = ( props.updateChildAttributes as jest.Mock ).mock
+		const sync = ( props.updateChildAttributes as Mock ).mock
 			.calls[ 0 ][ 0 ];
 		const childStyle = {
 			color: { text: '#333333' },

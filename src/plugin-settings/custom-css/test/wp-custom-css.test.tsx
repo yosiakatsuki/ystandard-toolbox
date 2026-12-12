@@ -8,11 +8,12 @@
  */
 
 /* WordPress Dependencies */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* CustomCssContext を上書きするため、親モジュールから export されているコンテキストをモック。
    factory 内で createContext を呼ぶことでホイスト時の外部参照エラーを回避する。 */
-jest.mock( '../index', () => {
+vi.mock( '../index', () => {
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const { createContext } = require( '@wordpress/element' );
 	return {
@@ -27,24 +28,24 @@ import { CustomCssContext } from '../index';
 
 type ContextValue = {
 	settings: Record< string, unknown >;
-	setSettings: jest.Mock;
+	setSettings: Mock;
 	isLoading: boolean;
-	setIsLoading: jest.Mock;
-	updateSettings: jest.Mock;
+	setIsLoading: Mock;
+	updateSettings: Mock;
 };
 
 const renderPanel = ( {
 	settings = {},
-	updateSettings = jest.fn(),
+	updateSettings = vi.fn(),
 }: {
 	settings?: Record< string, unknown >;
-	updateSettings?: jest.Mock;
+	updateSettings?: Mock;
 } = {} ) => {
 	const value: ContextValue = {
 		settings,
-		setSettings: jest.fn(),
+		setSettings: vi.fn(),
 		isLoading: false,
-		setIsLoading: jest.fn(),
+		setIsLoading: vi.fn(),
 		updateSettings,
 	};
 	render(

@@ -1,3 +1,12 @@
+import {
+	afterEach,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	vi,
+	type Mock,
+} from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 /**
@@ -26,11 +35,11 @@ import {
 	type PostSettingsProviderConfig,
 } from '../types';
 
-jest.mock( '@wordpress/core-data', () => ( {
-	useEntityProp: jest.fn(),
+vi.mock( '@wordpress/core-data', () => ( {
+	useEntityProp: vi.fn(),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/base-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/base-control', () => ( {
 	__esModule: true,
 	default: ( {
 		children,
@@ -48,7 +57,7 @@ jest.mock( '@aktk/block-components/wp-controls/base-control', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/text-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/text-control', () => ( {
 	__esModule: true,
 	default: ( {
 		label,
@@ -73,7 +82,7 @@ jest.mock( '@aktk/block-components/wp-controls/text-control', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/textarea-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/textarea-control', () => ( {
 	__esModule: true,
 	default: ( {
 		label,
@@ -98,7 +107,7 @@ jest.mock( '@aktk/block-components/wp-controls/textarea-control', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/components/toggle-group', () => ( {
+vi.mock( '@aktk/block-components/components/toggle-group', () => ( {
 	ToggleGroup: ( {
 		label,
 		value,
@@ -126,7 +135,7 @@ jest.mock( '@aktk/block-components/components/toggle-group', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/components/custom-select-control', () => ( {
+vi.mock( '@aktk/block-components/components/custom-select-control', () => ( {
 	CustomSelectControl: ( {
 		label,
 		value,
@@ -176,7 +185,7 @@ const context = {
 	postId: 10,
 };
 
-const mockUseEntityProp = useEntityProp as jest.Mock;
+const mockUseEntityProp = useEntityProp as Mock;
 
 describe( 'Toolbox投稿設定プロバイダー', () => {
 	beforeEach( () => {
@@ -185,7 +194,7 @@ describe( 'Toolbox投稿設定プロバイダー', () => {
 
 	afterEach( () => {
 		delete window.ystdtbPostSettingsProvider;
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 		removeFilter( SECTION_FILTER, 'ystandard-toolbox/design' );
 		removeFilter( SECTION_FILTER, 'ystandard-toolbox/navigation' );
 		removeFilter( ITEM_FILTER, 'ystandard-toolbox/seo-title' );
@@ -202,7 +211,7 @@ describe( 'Toolbox投稿設定プロバイダー', () => {
 	} );
 
 	it( 'オーバーレイ設定を独立したTSXから投稿メタへ反映する', () => {
-		const setMeta = jest.fn();
+		const setMeta = vi.fn();
 		mockUseEntityProp.mockReturnValue( [
 			{ [ OVERLAY_META_KEY ]: 'none', untouched: 'keep' },
 			setMeta,
@@ -235,7 +244,7 @@ describe( 'Toolbox投稿設定プロバイダー', () => {
 	} );
 
 	it( 'SEOタイトルを独立したTSXから投稿メタへ反映する', () => {
-		const setMeta = jest.fn();
+		const setMeta = vi.fn();
 		mockUseEntityProp.mockReturnValue( [
 			{ [ SEO_TITLE_META_KEY ]: '変更前', untouched: 'keep' },
 			setMeta,
@@ -253,7 +262,7 @@ describe( 'Toolbox投稿設定プロバイダー', () => {
 	} );
 
 	it( 'meta descriptionを独立したTSXから投稿メタへ反映する', () => {
-		const setMeta = jest.fn();
+		const setMeta = vi.fn();
 		mockUseEntityProp.mockReturnValue( [
 			{
 				[ SEO_DESCRIPTION_META_KEY ]: '変更前',
@@ -274,7 +283,7 @@ describe( 'Toolbox投稿設定プロバイダー', () => {
 	} );
 
 	it( '対象位置だけを更新してほかのメニュー設定を保持する', () => {
-		const setMeta = jest.fn();
+		const setMeta = vi.fn();
 		mockUseEntityProp.mockReturnValue( [
 			{
 				[ MENU_REPLACE_META_KEY ]: { footer: '30' },

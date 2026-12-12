@@ -7,11 +7,12 @@
  */
 
 /* WordPress Dependencies */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* useSelect は postTypes を返すよう本ファイル専用にモック */
-jest.mock( '@wordpress/data', () => ( {
-	useSelect: jest.fn( () => ( {
+vi.mock( '@wordpress/data', () => ( {
+	useSelect: vi.fn( () => ( {
 		postTypes: [
 			{
 				name: '投稿',
@@ -27,10 +28,10 @@ jest.mock( '@wordpress/data', () => ( {
 			},
 		],
 	} ) ),
-	useDispatch: jest.fn( () => ( {} ) ),
+	useDispatch: vi.fn( () => ( {} ) ),
 } ) );
 
-jest.mock(
+vi.mock(
 	'@wordpress/core-data',
 	() => ( {
 		store: 'core',
@@ -39,7 +40,7 @@ jest.mock(
 );
 
 /* MediaUpload / ColorPalette は実体不要なので空モック */
-jest.mock( '@aktk/block-components/components/media-upload', () => ( {
+vi.mock( '@aktk/block-components/components/media-upload', () => ( {
 	MediaUpload: ( props: { previewClassName?: string } ) => (
 		<div
 			data-testid="media-upload"
@@ -49,7 +50,7 @@ jest.mock( '@aktk/block-components/components/media-upload', () => ( {
 	MediaObject: undefined,
 } ) );
 
-jest.mock( '@aktk/block-components/components/color-pallet-control', () => ( {
+vi.mock( '@aktk/block-components/components/color-pallet-control', () => ( {
 	ColorPalette: () => <div data-testid="color-palette" />,
 } ) );
 
@@ -58,13 +59,13 @@ import Overlay from '../overlay';
 
 type SectionSettings = Record< string, unknown >;
 type RenderProps = {
-	updateSection: jest.Mock;
+	updateSection: Mock;
 	sectionSettings: SectionSettings;
 };
 
 const renderPanel = ( overrides: Partial< RenderProps > = {} ) => {
 	const props: RenderProps = {
-		updateSection: jest.fn(),
+		updateSection: vi.fn(),
 		sectionSettings: {},
 		...overrides,
 	};

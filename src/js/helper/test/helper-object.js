@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { object2Array, getObjectValue, parseObject } from '../object.js';
 
 describe( 'object2Array', () => {

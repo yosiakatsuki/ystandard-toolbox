@@ -1,6 +1,7 @@
 /**
  * Internal dependencies.
  */
+import { describe, expect, it } from 'vitest';
 import { hasResponsiveSpacingValue, updateResponsiveSpacing } from '../utils';
 
 describe( 'responsive-spacing-control utils', () => {

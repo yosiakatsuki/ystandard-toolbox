@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import metadata from '../block.json';
 
 describe( 'FAQ Block Supports', () => {

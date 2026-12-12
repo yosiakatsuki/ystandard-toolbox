@@ -1,7 +1,8 @@
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { getComputedFluidTypographyValue } from '@wordpress/block-editor';
 
-jest.mock( '@wordpress/block-editor', () => ( {
-	getComputedFluidTypographyValue: jest.fn(),
+vi.mock( '@wordpress/block-editor', () => ( {
+	getComputedFluidTypographyValue: vi.fn(),
 } ) );
 
 import {
@@ -11,7 +12,7 @@ import {
 } from '../utils';
 
 const mockedGetComputedFluidTypographyValue =
-	getComputedFluidTypographyValue as jest.Mock;
+	getComputedFluidTypographyValue as Mock;
 
 describe( 'fontSizeValueToCssValue', () => {
 	beforeEach( () => {

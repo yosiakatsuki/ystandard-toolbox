@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { toBool } from '../index';
 
 describe('toBool', () => {

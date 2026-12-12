@@ -257,7 +257,7 @@ over_desktop  → .ystdtb-br--desktop > br { display: inline; }
 - レスポンシブ改行だけを削除したときに前後のテキストが残ること
 
 `test/unit/setup-tests.js` が `@wordpress/data` を全体でモックしているため、
-rich-text のストアを実際に動かすテストでは先頭で `jest.unmock( '@wordpress/data' )` が必要。
+rich-text のストアを実際に動かすテストでは先頭で `vi.unmock( '@wordpress/data' )` が必要。
 
 ### 実機確認
 

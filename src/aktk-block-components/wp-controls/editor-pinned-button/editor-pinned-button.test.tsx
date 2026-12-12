@@ -1,3 +1,4 @@
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 /**
@@ -5,7 +6,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
  */
 import EditorPinnedButton from './index';
 
-jest.mock( '@wordpress/components', () => ( {
+vi.mock( '@wordpress/components', () => ( {
 	Fill: ( {
 		children,
 		name,
@@ -15,7 +16,7 @@ jest.mock( '@wordpress/components', () => ( {
 	} ) => <div data-fill-name={ name }>{ children }</div>,
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/button', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/button', () => ( {
 	__esModule: true,
 	default: ( {
 		children,
@@ -34,7 +35,7 @@ jest.mock( '@aktk/block-components/wp-controls/button', () => ( {
 
 describe( 'EditorPinnedButton', () => {
 	it( 'エディターヘッダーの固定領域にボタンを追加する', () => {
-		const onClick = jest.fn();
+		const onClick = vi.fn();
 
 		render(
 			<EditorPinnedButton

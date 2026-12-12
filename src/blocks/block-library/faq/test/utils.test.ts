@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import type { FaqBlockAttributes } from '../types';
 import {
 	getAccordionArrowMargin,

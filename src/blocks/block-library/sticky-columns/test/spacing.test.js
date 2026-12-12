@@ -1,11 +1,12 @@
 /* Test Dependencies */
+import { expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 /* Plugin Dependencies */
 import { ResponsiveSpacing } from '../inspector-controls/styles/responsive-spacing';
 import { getGapVariables } from '../gap';
 
-jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	__esModule: true,
 	default: ( { 'aria-label': label, value, onChange } ) => (
 		<input
@@ -15,7 +16,7 @@ jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 		/>
 	),
 } ) );
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( { children, label, resetAll } ) => (
 		<section>
 			{ children }
@@ -45,7 +46,7 @@ it( '入力と解除を対象の間隔に限り、通常値と追従位置を保
 			stickyColumns: { stickyOffset: '2em', responsive: { blockGap } },
 		},
 	};
-	const setAttributes = jest.fn();
+	const setAttributes = vi.fn();
 	render(
 		<ResponsiveSpacing
 			attributes={ { style } }

@@ -1,5 +1,4 @@
 const wordpressPlugin = require( '@wordpress/eslint-plugin' );
-const jestPlugin = require( 'eslint-plugin-jest' );
 const globals = require( 'globals' );
 
 module.exports = [
@@ -13,14 +12,6 @@ module.exports = [
 	},
 	{ files: [ '**/*.jsx', '**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts' ] },
 	...wordpressPlugin.configs.recommended,
-	// WordPressのVitest用設定を取り込まず、既存のJestテストを検証する。
-	{
-		...jestPlugin.configs[ 'flat/recommended' ],
-		files: [
-			'**/@(test|__tests__)/**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}',
-			'**/*.@(test|spec).{js,jsx,ts,tsx,mjs,cjs,mts,cts}',
-		],
-	},
 	{
 		languageOptions: {
 			globals: {

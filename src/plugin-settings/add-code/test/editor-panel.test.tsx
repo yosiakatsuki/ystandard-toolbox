@@ -13,10 +13,11 @@
  */
 
 /* WordPress Dependencies */
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* CodeInput は CodeMirror 依存で重いので軽量モック（textarea で代替） */
-jest.mock( '@aktk/components/code-input', () => ( {
+vi.mock( '@aktk/components/code-input', () => ( {
 	CodeInput: ( {
 		// eslint-disable-next-line react/prop-types
 		value,
@@ -35,14 +36,14 @@ jest.mock( '@aktk/components/code-input', () => ( {
 } ) );
 
 /* getAdminConfig をモック（AMP 分岐切り替え用） */
-jest.mock( '@aktk/plugin-settings/utils/config', () => ( {
-	getAdminConfig: jest.fn(),
+vi.mock( '@aktk/plugin-settings/utils/config', () => ( {
+	getAdminConfig: vi.fn(),
 } ) );
 
 /* AddCodeContext を上書きするため、親モジュール（index.tsx）から
    export されているコンテキストを再生成する。
    factory 内で createContext を呼ぶことでホイスト時の外部参照エラーを回避。 */
-jest.mock( '../index', () => {
+vi.mock( '../index', () => {
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const { createContext } = require( '@wordpress/element' );
 	return {
@@ -56,13 +57,13 @@ import EditorPanel from '../editor-panel';
 import { AddCodeContext } from '../index';
 import { getAdminConfig } from '@aktk/plugin-settings/utils/config';
 
-const mockedGetAdminConfig = getAdminConfig as jest.Mock;
+const mockedGetAdminConfig = getAdminConfig as Mock;
 
 type ContextValue = {
 	settings: Record< string, unknown >;
-	setSettings: jest.Mock;
+	setSettings: Mock;
 	isLoading: boolean;
-	setIsLoading: jest.Mock;
+	setIsLoading: Mock;
 };
 
 type TabName = 'head' | 'body_open' | 'body_close';
@@ -70,12 +71,12 @@ type TabName = 'head' | 'body_open' | 'body_close';
 const renderPanel = ( {
 	tabName,
 	settings = {},
-	setSettings = jest.fn(),
+	setSettings = vi.fn(),
 	isAmpEnable = false,
 }: {
 	tabName: TabName;
 	settings?: Record< string, unknown >;
-	setSettings?: jest.Mock;
+	setSettings?: Mock;
 	isAmpEnable?: boolean;
 } ) => {
 	mockedGetAdminConfig.mockImplementation(
@@ -90,7 +91,7 @@ const renderPanel = ( {
 		settings,
 		setSettings,
 		isLoading: false,
-		setIsLoading: jest.fn(),
+		setIsLoading: vi.fn(),
 	};
 	render(
 		// @ts-ignore
