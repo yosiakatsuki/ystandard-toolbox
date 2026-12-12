@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import {
 	type FontWeightStyleControlProps,
@@ -9,7 +9,9 @@ import {
  */
 import { DesktopControl, TabletControl, MobileControl } from './wrapper';
 
-const WRAPPER_CLASS = clsx( 'aktk-component__responsive-font-weight-control' );
+const WRAPPER_CLASS = classnames(
+	'aktk-component__responsive-font-weight-control'
+);
 
 function IconFontWeightControlBase( props: FontWeightStyleControlProps ) {
 	return <FontWeightControl { ...props } />;
