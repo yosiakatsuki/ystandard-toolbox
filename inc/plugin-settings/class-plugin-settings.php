@@ -71,6 +71,11 @@ class Plugin_Settings {
 			'ystdtb_update_plugin_settings_all_data',
 			$request->get_json_params()
 		);
+		// フォント設定は入力したHTMLをそのまま出力するため、HTMLを制限なく扱える権限がない場合は保存の対象から外す.
+		// サイトデザイン拡張の画面は設定全体を送るため、エラーにはせず取り除き、ほかの設定は保存できるようにする.
+		if ( is_array( $data ) && ! current_user_can( 'unfiltered_html' ) ) {
+			unset( $data[ Font::OPTION_NAME ] );
+		}
 		if ( is_array( $data ) ) {
 			$result = [];
 			foreach ( $data as $section => $value ) {

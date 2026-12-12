@@ -21,6 +21,13 @@ defined( 'ABSPATH' ) || die();
 class Option {
 
 	/**
+	 * プラグイン設定から保存できるテーマ設定.
+	 */
+	const ALLOWED_THEME_OPTIONS = [
+		'ys_archive_type',
+	];
+
+	/**
 	 * 設定取得
 	 *
 	 * @return array
@@ -111,9 +118,13 @@ class Option {
 			 * テーマ設定は別保存
 			 */
 			foreach ( $value as $key => $option_value ) {
+				// 「theme_」で始まる項目は、プラグイン設定には残さない.
 				if ( 0 === strpos( $key, 'theme_' ) ) {
-					$theme_option = str_replace( 'theme_', '', $key );
-					update_option( $theme_option, $option_value );
+					$theme_option = substr( $key, strlen( 'theme_' ) );
+					// 任意のオプションを書き換えられないように、許可したテーマ設定だけを保存する.
+					if ( in_array( $theme_option, self::ALLOWED_THEME_OPTIONS, true ) ) {
+						update_option( $theme_option, $option_value );
+					}
 					unset( $value[ $key ] );
 				}
 			}
