@@ -261,7 +261,7 @@ rich-text のストアを実際に動かすテストでは先頭で `jest.unmock
 
 ### 実機確認
 
-`npm run start`（wp-env port 10020）で `docs/block-operation-test-guideline.md` に沿って確認する。
+ローカルのWordPress環境で `docs/block-operation-test-guideline.md` に沿って確認する。
 
 - フォーマットツールバーに yStandard Toolbox のボタンが**1つだけ**表示される
 - ボタンの幅・左右の余白が B / I / リンクと揃っている（48px / 左右 12px）

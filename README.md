@@ -581,11 +581,6 @@ Source : <https://github.com/shakee93/vue-toasted>
 License: MIT
 Source : <https://github.com/SortableJS/Vue.Draggable>
 
-### hex-rgb
-
-License: MIT
-Source : <https://github.com/sindresorhus/hex-rgb>
-
 ### axios
 
 License: MIT
