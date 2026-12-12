@@ -1,6 +1,7 @@
 /**
  * Block dependencies.
  */
+import { describe, expect, it } from 'vitest';
 import type { FaqItemBlockAttributes } from '../types';
 import {
 	getItemClasses,

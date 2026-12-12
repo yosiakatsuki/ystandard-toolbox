@@ -39,27 +39,30 @@ const DISPLAY_DATE: DateOption[] = [
 
 /**
  * 日付設定コンポーネント
+ * @param root0
+ * @param root0.updateSection
+ * @param root0.sectionSettings
  */
-export default function Date({
+export default function Date( {
 	updateSection,
 	sectionSettings,
-}: PanelProps): JSX.Element {
-	const handleOnChangeDisplayDate = (newValue: string): void => {
-		updateSection({
+}: PanelProps ): JSX.Element {
+	const handleOnChangeDisplayDate = ( newValue: string ): void => {
+		updateSection( {
 			archiveDisplayDate: newValue,
-		});
+		} );
 	};
 	return (
-		<PluginSettingsPanel title={__('日付情報', 'ystandard-toolbox')}>
+		<PluginSettingsPanel title={ __( '日付情報', 'ystandard-toolbox' ) }>
 			<PanelInner>
 				<PluginSettingsBaseControl
-					label={__('日付表示', 'ystandard-toolbox')}
+					label={ __( '日付表示', 'ystandard-toolbox' ) }
 				>
 					<CustomSelectControl
-						options={DISPLAY_DATE}
-						value={sectionSettings?.archiveDisplayDate || ''}
-						onChange={handleOnChangeDisplayDate}
-						useEmptyValue={false}
+						options={ DISPLAY_DATE }
+						value={ sectionSettings?.archiveDisplayDate || '' }
+						onChange={ handleOnChangeDisplayDate }
+						useEmptyValue={ false }
 					/>
 				</PluginSettingsBaseControl>
 			</PanelInner>

@@ -6,11 +6,13 @@ yStandard Toolbox のテスト全般のドキュメント。
 
 ```
 test/
+├── vitest.shared.mjs    # unit / integration 共通の Vitest 設定（別名・React 変換）
+├── setup-console.js     # 想定外の console 出力を検出する共通セットアップ
 ├── unit/                # コンポーネント・pure function 単体テスト用
-│   ├── component.config.js
+│   ├── vitest.config.mjs
 │   └── setup-tests.js
 └── integration/         # Gutenberg fixture-based テスト用
-    ├── integration.config.js
+    ├── vitest.config.mjs
     ├── setup-tests.js
     ├── blocks/            # ブロック固有の integration テスト
     │   └── {block-family}/
@@ -29,11 +31,11 @@ unit テスト本体は `src/` 配下に `*.test.[jt]s(x)` として配置する
 
 ## 実行環境
 
-- CIではNode.js 22.22.2を使用する。ローカルも`@wordpress/scripts`のNode.js要件を満たす版を使用する。
+- CIではNode.js 24.23.0を使用する。ローカルも`@wordpress/scripts`とPlayground CLIのNode.js要件を満たす版（24.18以上）を使用する。
 - 依存関係は`npm ci --no-audit --no-fund`で`package-lock.json`に揃える。古い`node_modules/`のまま検証しない。
-- JavaScriptのテストはJest30を使い、`wp-scripts test-unit-jest`から既存のunit・integration設定を実行する。`@wordpress/scripts`37系の`test-unit-js`はVitest用のため使用しない。
-- Jest、jsdom環境、WordPressのJestプリセット、Babel変換、Jest用Lintプラグインはプロジェクトの開発依存として明示する。
-- StylelintのWordPress設定が参照するデザイントークンは、対応する`@wordpress/theme`を開発依存に明示して解決する。
+- JavaScriptのテストはVitestを使い、`wp-scripts test-unit-js`からunit・integrationの設定を実行する。
+- `describe`・`expect`・`vi`などはグローバルに公開していないため、各テストで`vitest`からimportする。
+- テスト中に想定外の`console`出力があると、`test/setup-console.js`がそのテストを失敗させる。想定どおりの出力は、テスト内で検証してから`mockClear()`を呼ぶ。
 - unit・integrationテストはjsdom上で実行し、ブラウザや実DBは使用しない。
 
 ## 実行コマンド
@@ -43,7 +45,6 @@ npm run test                  # すべてのテスト（unit + integration）
 npm run test:unit             # unit テストのみ（JS unit + PHP unit）
 npm run test:unit:component   # コンポーネント単体テスト
 npm run test:unit:php         # PHPUnit（Playground CLI 経由）
-npm run wpenv:test:unit:php   # PHPUnit（wp-env 経由、Docker 環境確認用）
 npm run test:integration      # integration テスト（fixture-based）
 npm run fixtures:generate     # 期待値ファイル未生成のものを自動生成
 npm run fixtures:regenerate   # 期待値ファイルを全削除して再生成
@@ -60,7 +61,7 @@ npm run fixtures:regenerate   # 期待値ファイルを全削除して再生成
 
 ## unit テスト
 
-`test/unit/component.config.js` を Jest 設定として使う。
+`test/unit/vitest.config.mjs` を Vitest 設定として使う。
 
 - **対象**: pure function の単体テスト、React コンポーネントのレンダリング・動作テスト
 - **書き方**: テストファイルは該当ファイルと同階層に `test/` ディレクトリを作成し、`*.test.ts(x)` で配置する
@@ -96,9 +97,7 @@ src/aktk-block-components/utils/number/
 npm run test:unit:php     # Playground CLI 経由で PHPUnit 実行
 ```
 
-ローカル実行ではDockerや事前の`wp-env start`は不要。初回実行時はPlayground用ランタイムのダウンロードを伴う場合がある。
-
-Docker上のwp-env経路を確認する場合は、`npm run wpenv:test:unit:php`を実行する。
+ローカル実行ではDockerや事前の環境起動は不要。初回実行時はPlayground用ランタイムのダウンロードを伴う場合がある。
 
 ### テスト方針
 
@@ -129,8 +128,6 @@ phpunit/
 PHPUnit テストを追加するブロックは、`test-results/spec.md` に「L0: PHPUnit テスト」セクションを設けて、テスト対象メソッド・ケース一覧・出力検証ポイントを記述する。spec.md を読めば PHPUnit テストの意図が把握できる状態にする。
 
 ## integration テスト（fixture-based test）
-
-`block.json`はBabelで読み込み元のコードに埋め込まれるため、JSONだけを変更すると古い変換結果が再利用されることがある。現行のブロック仕様で検証するため、integrationテストではJestの変換キャッシュを無効にしている。
 
 Gutenberg コアの [`test/integration/full-content`](https://github.com/WordPress/gutenberg/tree/trunk/test/integration/full-content) を参考にした、ブロックの parse / serialize / validate / migrate の往復検証テスト。
 
@@ -212,8 +209,6 @@ deprecated 変換のテストは basename に `__deprecated-` を含めること
 
    registerOnce( metadata, { save, deprecated } );
    ```
-
-   注意: `block.json` の import は `babel-plugin-inline-json-import` の制約のため、エイリアスでなく相対パスで書く。
 
 3. **期待値ファイルを自動生成**
 

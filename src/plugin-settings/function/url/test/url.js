@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { getSettingPageUrl } from '../index';
 
 const config = {

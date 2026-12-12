@@ -12,35 +12,33 @@
  */
 
 /* WordPress Dependencies */
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* InputControl ラッパーは @wordpress/components の __experimentalInputControl 依存で、
    グローバルな setup-tests.js には同コンポーネントのモックが無いためテスト側で軽量モックする。 */
-jest.mock(
-	'@aktk/block-components/wp-controls/input-control',
-	() => ( {
-		__esModule: true,
-		default: ( props: {
-			id?: string;
-			value: string;
-			placeholder?: string;
-			onChange: ( v: string | undefined ) => void;
-		} ) => (
-			<input
-				id={ props.id }
-				placeholder={ props.placeholder }
-				value={ props.value ?? '' }
-				onChange={ ( e ) => props.onChange( e.target.value ) }
-			/>
-		),
-	} )
-);
+vi.mock( '@aktk/block-components/wp-controls/input-control', () => ( {
+	__esModule: true,
+	default: ( props: {
+		id?: string;
+		value: string;
+		placeholder?: string;
+		onChange: ( v: string | undefined ) => void;
+	} ) => (
+		<input
+			id={ props.id }
+			placeholder={ props.placeholder }
+			value={ props.value ?? '' }
+			onChange={ ( e ) => props.onChange( e.target.value ) }
+		/>
+	),
+} ) );
 
 /* getAdminConfig は isYStandard を切り替えたいので変数経由でモック。
-   `mock` プレフィックス変数は jest.mock のホイスト後にも参照可能。 */
+   `mock` プレフィックス変数は vi.mock のホイスト後にも参照可能。 */
 let mockIsYStandard = true;
 
-jest.mock( '@aktk/plugin-settings/utils/config', () => ( {
+vi.mock( '@aktk/plugin-settings/utils/config', () => ( {
 	getAdminConfig: ( name?: string, defaultValue?: unknown ) => {
 		if ( 'isYStandard' === name ) {
 			return mockIsYStandard;
@@ -52,8 +50,7 @@ jest.mock( '@aktk/plugin-settings/utils/config', () => ( {
 
 /* FontContext を上書きするため、親モジュールから export されているコンテキストをモック。
    factory 内で createContext を呼ぶことでホイスト時の外部参照エラーを回避する。 */
-jest.mock( '../index', () => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
+vi.mock( '../index', () => {
 	const { createContext } = require( '@wordpress/element' );
 	return {
 		__esModule: true,
@@ -67,24 +64,24 @@ import { FontContext } from '../index';
 
 type ContextValue = {
 	settings: Record< string, unknown >;
-	setSettings: jest.Mock;
+	setSettings: Mock;
 	isLoading: boolean;
-	setIsLoading: jest.Mock;
-	updateSettings: jest.Mock;
+	setIsLoading: Mock;
+	updateSettings: Mock;
 };
 
 const renderPanel = ( {
 	settings = {},
-	updateSettings = jest.fn(),
+	updateSettings = vi.fn(),
 }: {
 	settings?: Record< string, unknown >;
-	updateSettings?: jest.Mock;
+	updateSettings?: Mock;
 } = {} ) => {
 	const value: ContextValue = {
 		settings,
-		setSettings: jest.fn(),
+		setSettings: vi.fn(),
 		isLoading: false,
-		setIsLoading: jest.fn(),
+		setIsLoading: vi.fn(),
 		updateSettings,
 	};
 	render(
@@ -128,7 +125,10 @@ describe( 'FontFamily — handleOnChange', () => {
 describe( 'FontFamily — handleOnClickCopyFontFamily', () => {
 	it( '「現在のフォント設定をコピーする」 → updateSettings({ family: themeFontSetting })', () => {
 		const { updateSettings } = renderPanel( {
-			settings: { family: '', themeFontSetting: '"Hiragino Sans", sans-serif' },
+			settings: {
+				family: '',
+				themeFontSetting: '"Hiragino Sans", sans-serif',
+			},
 		} );
 		fireEvent.click(
 			screen.getByRole( 'button', {

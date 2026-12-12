@@ -1,4 +1,4 @@
-import { FiBook } from 'react-icons/fi';
+import { Book } from 'react-feather';
 /**
  * WordPress dependencies
  */
@@ -23,7 +23,7 @@ export function ManualLink( props: ManualLinkProps ) {
 			href={ url }
 			target={ target }
 		>
-			<FiBook size={ 12 } />
+			<Book size={ 12 } />
 			<span>{ text }</span>
 		</a>
 	);

@@ -1,6 +1,7 @@
 /**
  * External dependencies.
  */
+import { describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 
 /**
@@ -14,7 +15,7 @@ import { render, screen } from '@testing-library/react';
 import type { FaqEditProps } from '../../../../types';
 import { ResponsiveTypography } from '..';
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( {
 		children,
 		icon,
@@ -34,14 +35,14 @@ jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	),
 } ) );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/responsive-font-size-control',
 	() => ( {
 		ResponsiveFontSizeControl: () => <div />,
 	} )
 );
 
-jest.mock( '@aktk/components/ystandard-icon', () => ( {
+vi.mock( '@aktk/components/ystandard-icon', () => ( {
 	PanelIcon: () => <span data-testid="ys-panel-icon" />,
 } ) );
 
@@ -49,9 +50,9 @@ const createProps = (): FaqEditProps => ( {
 	attributes: {
 		isAccordion: false,
 	},
-	setAttributes: jest.fn(),
+	setAttributes: vi.fn(),
 	clientId: 'test-client-id',
-	updateChildAttributes: jest.fn(),
+	updateChildAttributes: vi.fn(),
 } );
 
 describe( 'ResponsiveTypography', () => {

@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { getResponsiveWidthStyle, getResponsiveHeightStyle } from '../index';
 describe( 'getResponsiveWidthStyle', () => {
 	test( 'getResponsiveWidthStyle - only desktop', () => {

@@ -1,9 +1,10 @@
 // rich-text のストアを実際に動かす必要があるため、共通設定のモックを解除する.
-jest.unmock( '@wordpress/data' );
+vi.unmock( '@wordpress/data' );
 
 /**
  * WordPress Dependencies
  */
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
 	create,
 	registerFormatType,

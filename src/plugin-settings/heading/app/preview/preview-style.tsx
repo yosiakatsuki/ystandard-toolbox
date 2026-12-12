@@ -98,7 +98,7 @@ export function parseStyles(
 		const key =
 			originalKey.startsWith( 'responsive' ) && originalKey.length > 10
 				? originalKey.charAt( 10 ).toLowerCase() +
-				  originalKey.slice( 11 )
+					originalKey.slice( 11 )
 				: originalKey;
 		// キーをケバブケースに変換.
 		const property = kebabCase( key );

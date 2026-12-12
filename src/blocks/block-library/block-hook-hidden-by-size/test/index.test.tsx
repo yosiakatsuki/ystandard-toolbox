@@ -1,4 +1,5 @@
 /* External Dependencies */
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentType, PropsWithChildren } from 'react';
 
@@ -15,12 +16,12 @@ import type {
 import '../index';
 
 // ブロック登録やデータストアを起動せず、設定欄の表示条件を検証する。
-jest.mock( '@wordpress/blocks', () => ( {
-	getBlockType: jest.fn(),
-	hasBlockSupport: jest.fn(),
+vi.mock( '@wordpress/blocks', () => ( {
+	getBlockType: vi.fn(),
+	hasBlockSupport: vi.fn(),
 } ) );
 
-jest.mock( '@wordpress/compose', () => ( {
+vi.mock( '@wordpress/compose', () => ( {
 	createHigherOrderComponent: (
 		enhance: (
 			component: ComponentType< BlockEditProps >
@@ -29,11 +30,11 @@ jest.mock( '@wordpress/compose', () => ( {
 } ) );
 
 // InspectorControlsの出力を通常のDOMに配置して、パネルの有無を確認する。
-jest.mock( '@wordpress/block-editor', () => ( {
+vi.mock( '@wordpress/block-editor', () => ( {
 	InspectorControls: ( { children }: PropsWithChildren ) => <>{ children }</>,
 } ) );
 
-jest.mock( '@aktk/components/block-hook-panel', () => ( {
+vi.mock( '@aktk/components/block-hook-panel', () => ( {
 	BlockHookPanel: ( {
 		title,
 		children,
@@ -42,14 +43,14 @@ jest.mock( '@aktk/components/block-hook-panel', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/components/manual-link', () => ( {
+vi.mock( '@aktk/block-components/components/manual-link', () => ( {
 	ManualLink: () => null,
 } ) );
 
 const PANEL_TITLE = '非表示設定(画面サイズ)';
 
 /** 元のブロック編集UIと、受け取ったプロパティを確認する。 */
-const OriginalBlockEdit = jest.fn( ( { name }: BlockEditProps ) => (
+const OriginalBlockEdit = vi.fn( ( { name }: BlockEditProps ) => (
 	<div data-testid="original-block-edit">{ name }</div>
 ) );
 
@@ -66,11 +67,11 @@ function renderBlock(
 	supports: Record< string, boolean > = {},
 	attributes: Partial< HiddenBySizeAttributes > = {}
 ): BlockEditProps {
-	jest.mocked( getBlockType ).mockReturnValue( {
+	vi.mocked( getBlockType ).mockReturnValue( {
 		name,
 		supports,
 	} as ReturnType< typeof getBlockType > );
-	jest.mocked( hasBlockSupport ).mockImplementation(
+	vi.mocked( hasBlockSupport ).mockImplementation(
 		( _blockType, feature, defaultSupports = false ) =>
 			supports[ feature ] ?? defaultSupports
 	);
@@ -83,7 +84,7 @@ function renderBlock(
 			ystdtbIsHiddenDesktop: false,
 			...attributes,
 		},
-		setAttributes: jest.fn(),
+		setAttributes: vi.fn(),
 	};
 	const BlockEdit = applyFilters(
 		'editor.BlockEdit',
@@ -96,7 +97,7 @@ function renderBlock(
 
 describe( '非表示設定パネルの表示判定', () => {
 	afterEach( () => {
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 	} );
 
 	it.each( [ 'core/legacy-widget', 'core/widget-group' ] )(

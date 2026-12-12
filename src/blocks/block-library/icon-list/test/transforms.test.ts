@@ -1,6 +1,7 @@
 /**
  * WordPress Dependencies
  */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createBlock } from '@wordpress/blocks';
 
 /**
@@ -8,8 +9,8 @@ import { createBlock } from '@wordpress/blocks';
  */
 import transforms from '../transforms';
 
-jest.mock( '@wordpress/blocks', () => ( {
-	createBlock: jest.fn( ( name, attributes = {}, innerBlocks = [] ) => ( {
+vi.mock( '@wordpress/blocks', () => ( {
+	createBlock: vi.fn( ( name, attributes = {}, innerBlocks = [] ) => ( {
 		name,
 		attributes,
 		innerBlocks,
@@ -25,7 +26,7 @@ const transformFromCoreList = (
 
 describe( 'icon-list transforms', () => {
 	beforeEach( () => {
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 	} );
 
 	it( 'core/list-item の originalContent からテキストを引き継ぐ', () => {

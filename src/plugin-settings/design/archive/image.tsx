@@ -62,7 +62,7 @@ export default function Image( {
 			? {
 					id: sectionSettings?.archiveDefaultImageId ?? 0,
 					url: sectionSettings?.archiveDefaultImage,
-			  }
+				}
 			: undefined;
 
 	const handleOnSelectImage = ( newValue: MediaObject | undefined ): void => {

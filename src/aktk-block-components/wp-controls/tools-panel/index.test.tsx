@@ -1,6 +1,7 @@
 /**
  * WordPress dependencies.
  */
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 /**
@@ -8,7 +9,7 @@ import { render, screen } from '@testing-library/react';
  */
 import { ToolsPanel } from './index';
 
-jest.mock( '@wordpress/components', () => ( {
+vi.mock( '@wordpress/components', () => ( {
 	__experimentalToolsPanel: ( {
 		children,
 		label,
@@ -19,7 +20,7 @@ jest.mock( '@wordpress/components', () => ( {
 	__experimentalToolsPanelItem: () => <div />,
 } ) );
 
-jest.mock( '@wordpress/compose', () => ( {
+vi.mock( '@wordpress/compose', () => ( {
 	useViewportMatch: () => false,
 } ) );
 

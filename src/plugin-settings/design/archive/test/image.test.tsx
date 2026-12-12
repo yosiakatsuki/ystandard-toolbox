@@ -8,10 +8,11 @@
  */
 
 /* WordPress Dependencies */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* MediaUpload は実体不要なので軽量モック */
-jest.mock( '@aktk/block-components/components/media-upload', () => ( {
+vi.mock( '@aktk/block-components/components/media-upload', () => ( {
 	MediaUpload: () => <div data-testid="media-upload" />,
 	MediaObject: undefined,
 } ) );
@@ -21,13 +22,13 @@ import Image from '../image';
 
 type SectionSettings = Record< string, unknown >;
 type RenderProps = {
-	updateSection: jest.Mock;
+	updateSection: Mock;
 	sectionSettings: SectionSettings;
 };
 
 const renderPanel = ( overrides: Partial< RenderProps > = {} ) => {
 	const props: RenderProps = {
-		updateSection: jest.fn(),
+		updateSection: vi.fn(),
 		sectionSettings: {},
 		...overrides,
 	};
@@ -45,10 +46,9 @@ describe( 'Archive Image — handleOnChangeRatioDesktop', () => {
 	it( '「4:3」を選択 → updateSection({ archiveImageRatio: "4-3" })', () => {
 		const { updateSection } = renderPanel();
 		// デスクトップ用は label="デスクトップ・タブレット" 付き
-		fireEvent.change(
-			screen.getByLabelText( 'デスクトップ・タブレット' ),
-			{ target: { value: '4-3' } }
-		);
+		fireEvent.change( screen.getByLabelText( 'デスクトップ・タブレット' ), {
+			target: { value: '4-3' },
+		} );
 		expect( updateSection ).toHaveBeenCalledWith( {
 			archiveImageRatio: '4-3',
 		} );

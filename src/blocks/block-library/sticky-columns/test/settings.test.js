@@ -1,11 +1,15 @@
 /* Test Dependencies */
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
+
+/* WordPress Dependencies */
+import { BaseControl } from '@wordpress/components';
 
 /* Plugin Dependencies */
 import { InspectorControls } from '../inspector-controls';
 import { getEditorContainerCSS, getLayoutKey } from '../layout';
 
-jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	__esModule: true,
 	default: ( { label, value, onChange } ) => (
 		<input
@@ -16,18 +20,16 @@ jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	),
 } ) );
 // プロジェクト共通のWordPressモックに、標準の表示専用ラベルを補う。
-jest.requireMock( '@wordpress/components' ).BaseControl.VisualLabel = ( {
-	children,
-} ) => <span>{ children }</span>;
+BaseControl.VisualLabel = ( { children } ) => <span>{ children }</span>;
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( { label, children } ) => (
 		<section aria-label={ label }>{ children }</section>
 	),
 	ToolsPanelItem: ( { children } ) => children,
 } ) );
 
-jest.mock( '@wordpress/block-editor', () => ( {
+vi.mock( '@wordpress/block-editor', () => ( {
 	InspectorControls: ( { children, group } ) => (
 		<div data-group={ group }>{ children }</div>
 	),
@@ -44,7 +46,7 @@ function renderSettings( initial = {} ) {
 		style: { color: { text: '#123456' } },
 		...initial,
 	};
-	const setAttributes = jest.fn( ( change ) =>
+	const setAttributes = vi.fn( ( change ) =>
 		Object.assign( attributes, change )
 	);
 	const result = render(

@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { getSpacingProps } from '../spacing';
 
 describe( 'getSpacingProps', () => {

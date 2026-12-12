@@ -15,7 +15,7 @@ type MergePresetProp = HeadingStyle | HeadingPseudoElementsStyle | undefined;
  *
  * @param presetStyle
  * @param userStyle
- * @returns
+ * @return
  */
 export function mergePreset(
 	presetStyle: MergePresetProp,

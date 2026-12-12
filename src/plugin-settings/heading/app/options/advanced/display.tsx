@@ -70,8 +70,7 @@ export function ResponsiveDisplay( props: ResponsiveDisplayProps ) {
 	const { value, responsiveValue, onChange } = props;
 	// 単一値モード: 単一値を更新、レスポンシブは削除.
 	const handleDefaultChange = ( newValue: string | undefined ) => {
-		const isFlex =
-			newValue === 'flex' || newValue === 'inline-flex';
+		const isFlex = newValue === 'flex' || newValue === 'inline-flex';
 		onChange( {
 			display: newValue,
 			responsiveDisplay: undefined,

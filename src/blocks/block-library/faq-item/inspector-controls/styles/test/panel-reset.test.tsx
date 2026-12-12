@@ -1,4 +1,5 @@
 /* WordPress Dependencies */
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 /* Block Dependencies */
 import { ResponsiveSpacing } from '../responsive-spacing';
@@ -12,7 +13,7 @@ import { LabelSizePanel } from '../label-size';
 import { LabelBorder } from '../label-border';
 import { LabelBackground } from '../label-background';
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( { children, resetAll } ) => (
 		<section>
 			{ children }
@@ -26,11 +27,11 @@ jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 		</div>
 	),
 } ) );
-jest.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
+vi.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
 	__esModule: true,
 	default: () => [],
 } ) );
-jest.mock( '@aktk/block-components/wp-controls/border-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/border-control', () => ( {
 	__esModule: true,
 	default: ( { value, onChange } ) => (
 		<button onClick={ () => onChange( { ...value, width: '4px' } ) }>
@@ -38,7 +39,7 @@ jest.mock( '@aktk/block-components/wp-controls/border-control', () => ( {
 		</button>
 	),
 } ) );
-jest.mock(
+vi.mock(
 	'@aktk/block-components/wp-controls/color-gradient-settings-dropdown',
 	() => ( {
 		__esModule: true,
@@ -49,7 +50,7 @@ jest.mock(
 		),
 	} )
 );
-jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	__esModule: true,
 	default: ( { label, value, onChange, ...props } ) => (
 		<input
@@ -61,20 +62,20 @@ jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	// リセット範囲の検証では単位の選択肢を使わないため、空の一覧を返す。
 	useCustomUnits: () => [],
 } ) );
-jest.mock( '@aktk/block-components/wp-controls/spacing-size-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/spacing-size-control', () => ( {
 	__esModule: true,
 	default: () => <div />,
 } ) );
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/responsive-spacing-control',
-	() => ( {
-		...jest.requireActual(
-			'@aktk/block-components/components/responsive-spacing-control'
-		),
+	async () => ( {
+		...( await vi.importActual<
+			typeof import('@aktk/block-components/components/responsive-spacing-control')
+		>( '@aktk/block-components/components/responsive-spacing-control' ) ),
 		ResponsiveSpacingControl: () => <div />,
 	} )
 );
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/responsive-font-size-control',
 	() => ( {
 		ResponsiveFontSizeControl: ( { value, onChange } ) => (
@@ -145,7 +146,7 @@ function createProps() {
 				},
 			},
 		},
-		setAttributes: jest.fn(),
+		setAttributes: vi.fn(),
 	};
 }
 

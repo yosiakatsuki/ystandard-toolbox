@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { getCustomSpacingValueFromPreset } from '../util';
 
 describe( 'getCustomSpacingValueFromPreset', () => {

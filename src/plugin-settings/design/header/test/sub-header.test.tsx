@@ -7,16 +7,16 @@
  */
 
 /* WordPress Dependencies */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* ColorPalette / UnitControl は実体不要なので軽量モックに置き換える */
-jest.mock( '@aktk/block-components/components/color-pallet-control', () => ( {
+vi.mock( '@aktk/block-components/components/color-pallet-control', () => ( {
 	ColorPalette: ( {
-		// eslint-disable-next-line react/prop-types
 		label,
-		// eslint-disable-next-line react/prop-types
+
 		value,
-		// eslint-disable-next-line react/prop-types
+
 		onChange,
 	}: {
 		label: string;
@@ -31,12 +31,11 @@ jest.mock( '@aktk/block-components/components/color-pallet-control', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	__esModule: true,
 	default: ( {
-		// eslint-disable-next-line react/prop-types
 		value,
-		// eslint-disable-next-line react/prop-types
+
 		onChange,
 	}: {
 		value: string;
@@ -55,13 +54,13 @@ import SubHeader from '../sub-header';
 
 type SectionSettings = Record< string, unknown >;
 type RenderProps = {
-	updateSection: jest.Mock;
+	updateSection: Mock;
 	sectionSettings: SectionSettings;
 };
 
 const renderPanel = ( overrides: Partial< RenderProps > = {} ) => {
 	const props: RenderProps = {
-		updateSection: jest.fn(),
+		updateSection: vi.fn(),
 		sectionSettings: {},
 		...overrides,
 	};

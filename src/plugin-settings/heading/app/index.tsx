@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import type { Context } from 'react';
 /**
  * WordPress
@@ -279,7 +279,7 @@ function ModeSelect( props: ModeSelectProps ) {
 		onChange( value );
 	};
 
-	const buttonClass = clsx( 'justify-center gap-2 font-bold' );
+	const buttonClass = classnames( 'justify-center gap-2 font-bold' );
 
 	type TabButtonProps = {
 		selected: boolean;

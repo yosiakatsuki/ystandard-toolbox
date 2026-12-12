@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { presetTokenToCssVar } from '../index';
 
 describe( 'presetTokenToCssVar', () => {

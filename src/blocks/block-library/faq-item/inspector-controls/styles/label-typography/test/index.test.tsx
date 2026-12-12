@@ -1,6 +1,7 @@
 /**
  * External dependencies.
  */
+import { describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 
 /**
@@ -22,7 +23,7 @@ type ColorSetting = {
 	isShownByDefault?: boolean;
 };
 
-jest.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
+vi.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
 	__esModule: true,
 	default: () => [
 		{
@@ -32,7 +33,7 @@ jest.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
 	],
 } ) );
 
-jest.mock( '@aktk/block-components/components/font-family-select', () => ( {
+vi.mock( '@aktk/block-components/components/font-family-select', () => ( {
 	useFontFamilies: () => [
 		{
 			name: 'ゴシック',
@@ -42,7 +43,7 @@ jest.mock( '@aktk/block-components/components/font-family-select', () => ( {
 	],
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( {
 		children,
 		label,
@@ -82,7 +83,7 @@ jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	),
 } ) );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/wp-controls/color-gradient-settings-dropdown',
 	() => ( {
 		__esModule: true,
@@ -115,7 +116,7 @@ jest.mock(
 	} )
 );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/custom-font-size-picker',
 	() => ( {
 		CustomFontSizePicker: ( { onChange } ) => (
@@ -133,7 +134,7 @@ jest.mock(
 	} )
 );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/wp-controls/font-appearance-control',
 	() => ( {
 		FontAppearanceControl: ( { onChange } ) => (
@@ -152,7 +153,7 @@ jest.mock(
 	} )
 );
 
-jest.mock( '@aktk/block-components/wp-controls/font-family-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/font-family-control', () => ( {
 	__esModule: true,
 	default: ( { onChange } ) => (
 		<button
@@ -164,7 +165,7 @@ jest.mock( '@aktk/block-components/wp-controls/font-family-control', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/line-height-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/line-height-control', () => ( {
 	__esModule: true,
 	default: ( { onChange } ) => (
 		<button type="button" onClick={ () => onChange( '1.4' ) }>
@@ -173,7 +174,7 @@ jest.mock( '@aktk/block-components/wp-controls/line-height-control', () => ( {
 	),
 } ) );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/wp-controls/text-transform-control',
 	() => ( {
 		__esModule: true,
@@ -198,7 +199,7 @@ const createProps = (): FaqItemEditProps => ( {
 			},
 		},
 	},
-	setAttributes: jest.fn(),
+	setAttributes: vi.fn(),
 } );
 
 describe( 'LabelTypography', () => {

@@ -1,4 +1,5 @@
 /* WordPress Dependencies */
+import { afterEach, describe, expect, it } from 'vitest';
 import { addFilter, removeFilter } from '@wordpress/hooks';
 
 /* Block Dependencies */

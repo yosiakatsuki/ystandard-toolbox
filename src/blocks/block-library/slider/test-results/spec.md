@@ -6,16 +6,16 @@
 - `ystdtb/slider`（親、static save block）
 - `ystdtb/slider-item`（子、static save block）
 
-`save()` を持つ static block かつ、属性 → `data-slider-options` JSON 文字列の組み立てロジック（`getSliderOptions()`）が複雑なため、四層構成（L0 Jest unit / L1 fixture / L2 Playwright UI / L3 手動）で動作を検証する。
+`save()` を持つ static block かつ、属性 → `data-slider-options` JSON 文字列の組み立てロジック（`getSliderOptions()`）が複雑なため、四層構成（L0 Vitest unit / L1 fixture / L2 Playwright UI / L3 手動）で動作を検証する。
 
 ## テスト方針
 
-- **L0 (Jest unit)**: `src/blocks/block-library/slider/utils.test.ts` で、`getSliderOptions` / `getSliderWrapStyles` / `getSliderWrapClasses` / `getNavigationClasses` / `getNavigationStyles` / `getPaginationStyles` / `hasSlidesOption` の純関数を網羅検証
+- **L0 (Vitest unit)**: `src/blocks/block-library/slider/utils.test.ts` で、`getSliderOptions` / `getSliderWrapStyles` / `getSliderWrapClasses` / `getNavigationClasses` / `getNavigationStyles` / `getPaginationStyles` / `hasSlidesOption` の純関数を網羅検証
 - **L1 (fixture-based integration test)**: `save()` の出力 HTML を含む完全な往復検証（parse → migrate → serialize で attributes・HTML がロスなく一致）
 - **L2 (Playwright UI 自動テスト)**: 7 つの Inspector Controls パネルのラベル-値対応・条件付き表示・操作順序をスポット検証
 - **L3 (手動確認)**: フロントエンドでの Swiper 実動作（自動再生・ナビゲーション・ページネーション・各エフェクト）・レスポンシブ挙動・テーマとの相互作用を目視確認
 
-運用ルールは [docs/block-operation-test-guideline.md](../../../../../docs/block-operation-test-guideline.md) を参照。L0 Jest unit は本ブロック固有のオプトイン対応（`utils.ts` のロジック網羅のため）。
+運用ルールは [docs/block-operation-test-guideline.md](../../../../../docs/block-operation-test-guideline.md) を参照。L0 Vitest unit は本ブロック固有のオプトイン対応（`utils.ts` のロジック網羅のため）。
 
 ## ブロック特性
 
@@ -133,7 +133,7 @@
 
 ## 実装上のバグ・修正履歴
 
-L0 Jest unit テスト導入時に Swiper 仕様（[Breakpoints](https://swiperjs.com/swiper-api#param-breakpoints)）と実装出力を突き合わせて以下 3 件のバグを発見し、本テスト導入と同時に修正した。
+L0 Vitest unit テスト導入時に Swiper 仕様（[Breakpoints](https://swiperjs.com/swiper-api#param-breakpoints)）と実装出力を突き合わせて以下 3 件のバグを発見し、本テスト導入と同時に修正した。
 
 | ID | 内容 | 出典・修正 |
 |---|---|---|
@@ -141,11 +141,11 @@ L0 Jest unit テスト導入時に Swiper 仕様（[Breakpoints](https://swiperj
 | B002 | `responsiveSlides` のデスクトップ用設定で `breakpointsOptions[breakpointsDesktop]` のキー名が `desktopSlidesPerView` などになっており Swiper 仕様の `slidesPerView` で受け付けられなかった | `src/blocks/block-library/slider/utils.ts` のデスクトップ用キー名を Swiper 仕様（`slidesPerView` / `spaceBetween` / `slidesPerGroup` / `centeredSlides`）に修正 |
 | B003 | `breakpointsOptions` がトップレベル（`{ "640": {...}, "1024": {...}, ... }`）に展開されていた。Swiper 仕様では `breakpoints: { 640: {...}, 1024: {...} }` のネスト構造が期待される | `src/blocks/block-library/slider/utils.ts` の `...stripUndefined(breakpointsOptions)` を `breakpoints: stripUndefined(breakpointsOptions)` に修正 |
 
-修正後の期待値は L0 Jest unit テスト（`utils.test.ts` の `responsiveSlides` セクション）で固定化されており、リグレッション検出が可能。
+修正後の期待値は L0 Vitest unit テスト（`utils.test.ts` の `responsiveSlides` セクション）で固定化されており、リグレッション検出が可能。
 
 ---
 
-## L0 Jest unit テストパターン（utils.ts ロジック網羅検証）
+## L0 Vitest unit テストパターン（utils.ts ロジック網羅検証）
 
 実装は `src/blocks/block-library/slider/utils.test.ts`。`utils.ts` の純関数を引数 → 戻り値で検証する。
 
@@ -318,7 +318,7 @@ fixture は `test/integration/fixtures/blocks/slider/` 配下に配置（既存�
 
 ## L2 Playwright UI テストパターン（絞り込み）
 
-L1 fixture / L0 Jest unit でカバーできない UI 経由の挙動のみを Playwright MCP で検証する。
+L1 fixture / L0 Vitest unit でカバーできない UI 経由の挙動のみを Playwright MCP で検証する。
 
 ### ラベル-値対応（全選択肢網羅）
 

@@ -581,11 +581,6 @@ Source : <https://github.com/shakee93/vue-toasted>
 License: MIT
 Source : <https://github.com/SortableJS/Vue.Draggable>
 
-### hex-rgb
-
-License: MIT
-Source : <https://github.com/sindresorhus/hex-rgb>
-
 ### axios
 
 License: MIT
@@ -612,7 +607,7 @@ Source : <https://www.heropatterns.com/>
 License: MIT
 Source : <https://github.com/fkhadra/react-toastify>
 
-### react-beautiful-dnd
+### @hello-pangea/dnd
 
 License: Apache License, Version 2.0
-Source : <https://github.com/atlassian/react-beautiful-dnd>
+Source : <https://github.com/hello-pangea/dnd>

@@ -1,4 +1,5 @@
 /* WordPress Dependencies */
+import { describe, expect, it } from 'vitest';
 import { createBlock, parse, serialize } from '@wordpress/blocks';
 
 /* Plugin Dependencies */
@@ -176,12 +177,16 @@ describe( '追従カラムの標準装飾Supports', () => {
 		expect( parent.style.borderStyle ).toBe( 'solid' );
 		expect( parent.style.borderColor ).toBe( 'rgb(68, 85, 102)' );
 		expect( parent.style.borderRadius ).toBe( '8px' );
-		expect( parent.style.boxShadow ).toBe( parentStyle.shadow );
+		expect( parent.style.boxShadow ).toBe(
+			'rgba(0, 0, 0, 0.2) 0px 2px 8px'
+		);
 		expect( first.style.background ).toContain( 'linear-gradient' );
 		expect( first.style.paddingTop ).toBe( '0px' );
 		expect( first.style.marginTop ).toBe( '0px' );
 		expect( first.style.borderStyle ).toBe( 'dashed' );
-		expect( first.style.boxShadow ).toBe( childStyle.shadow );
+		expect( first.style.boxShadow ).toBe(
+			'rgba(0, 0, 0, 0.133) 0px 1px 4px'
+		);
 		expect( second.getAttribute( 'style' ) ).toBeNull();
 		expect( html ).not.toContain( 'wp-block-ystdtb-sticky-columns' );
 		expect( html ).not.toContain( 'sticky-columns-item__content' );

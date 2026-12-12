@@ -30,7 +30,6 @@ git status --short
 変更前に対象ファイルと関連ドキュメントを読み、既存の設計意図・命名規則・ディレクトリ構成を尊重する。
 
 依存関係は通常 `node_modules/` と `vendor/` を使う。存在しない場合は `npm install` / `composer install` が必要。
-wp-env は `.wp-env.json` で port `10020` を使用する。
 
 ## 参照ドキュメント
 
@@ -55,14 +54,12 @@ wp-env は `.wp-env.json` で port `10020` を使用する。
 - `src/plugin-settings/`: React 管理画面
 - `src/sass/`: SCSS
 - `build/`: ビルド済みアセット
-- `test/`: Jest unit / integration
+- `test/`: Vitest unit / integration
 - `phpunit/`: WordPress PHPUnit
 
 ## 開発コマンド
 
 ```bash
-npm run env:start            # wp-env 開始、DB/import、ブラウザ open
-npm run env:stop             # wp-env 停止
 npm run watch                # 開発 watch
 npm run build                # production build
 npm run build:blocks:v2      # v2 ブロックのみ build
@@ -71,13 +68,11 @@ npm run test                 # unit + integration
 npm run test:unit:component  # JS/TS component unit
 npm run test:integration     # Gutenberg fixture-based integration
 npm run test:unit:php        # Playground CLI 経由 PHPUnit
-npm run wpenv:test:unit:php  # wp-env 経由 PHPUnit（Docker 環境確認用）
 npm run fixtures:generate    # 不足 fixture 生成
 npm run fixtures:regenerate  # fixture 全再生成
 npm run zip                  # 配布 zip 作成
 ```
 
-`npm run start` や `npm run wpenv:test:unit:php` は wp-env / Docker とネットワーク取得を伴う場合がある。
 `npm run test:unit:php` は初回実行時にPlayground用ランタイムのダウンロードを伴う場合がある。
 
 ## 実装方針
@@ -264,5 +259,5 @@ fixture を追加した場合は `test/integration/helpers/register-blocks.js` �
 
 - `library/plugin-update-checker/` は vendored library。通常は編集対象にしない。
 - `build/`, `css/`, `js/` はビルド出力を含む。ソース変更時に必要な範囲だけ更新する。
-- `node_modules/`, `vendor/`, `.wp-content/` は作業対象外。
+- `node_modules/`, `vendor/` は作業対象外。
 - 変更箇所に関係ないリファクタリング、コメント追加、型注釈追加はしない。

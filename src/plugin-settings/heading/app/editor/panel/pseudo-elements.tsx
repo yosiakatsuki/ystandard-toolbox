@@ -35,7 +35,7 @@ import {
 	LetterSpacing,
 	LineHeight,
 	TextColor,
-	FontFamily
+	FontFamily,
 } from '@aktk/plugin-settings/heading/app/options/typography';
 import {
 	BackgroundColor,

@@ -5,6 +5,7 @@
  */
 
 /* WordPress Dependencies */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* Plugin Dependencies */
@@ -12,13 +13,13 @@ import Sort from '../sort';
 
 type SectionSettings = Record< string, unknown >;
 type RenderProps = {
-	updateSection: jest.Mock;
+	updateSection: Mock;
 	sectionSettings: SectionSettings;
 };
 
 const renderPanel = ( overrides: Partial< RenderProps > = {} ) => {
 	const props: RenderProps = {
-		updateSection: jest.fn(),
+		updateSection: vi.fn(),
 		sectionSettings: {},
 		...overrides,
 	};

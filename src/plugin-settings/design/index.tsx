@@ -1,4 +1,3 @@
-import queryString from 'query-string';
 import type { Context } from 'react';
 /**
  * WordPress
@@ -97,8 +96,8 @@ const Design = () => {
 		setIsLoading( false );
 	}, [] );
 
-	const parsed = queryString.parse( location.search );
-	const initialTabName = parsed?.tab as string | undefined;
+	const initialTabName =
+		new URLSearchParams( location.search ).get( 'tab' ) ?? undefined;
 
 	const getSettings = (
 		section: DesignSettingsSection | undefined = undefined

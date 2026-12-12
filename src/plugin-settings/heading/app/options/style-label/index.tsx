@@ -36,7 +36,7 @@ export default function StyleLabel() {
 							/* translators: %s: style ID. */
 							__( 'スタイル：%s', 'ystandard-toolbox' ),
 							slug
-					  )
+						)
 					: __( 'スタイル名', 'ystandard-toolbox' )
 			}
 			initialOpen={ true }

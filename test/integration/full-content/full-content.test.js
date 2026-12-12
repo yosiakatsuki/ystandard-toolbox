@@ -20,6 +20,7 @@
 /**
  * External dependencies
  */
+import { describe, expect, it } from 'vitest';
 import { format } from 'util';
 
 /**
@@ -92,7 +93,6 @@ describe( 'full post content fixture', () => {
 	}
 
 	blockBasenames.forEach( ( basename ) => {
-		// eslint-disable-next-line jest/valid-title
 		it( basename, () => {
 			const { filename: htmlFixtureFileName, file: htmlFixtureContent } =
 				getBlockFixtureHTML( basename );

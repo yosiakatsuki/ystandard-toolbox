@@ -1,8 +1,6 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import { Monitor, Tablet, Smartphone } from 'react-feather';
-
-
 
 const ICON_SIZE = 20;
 
@@ -16,9 +14,13 @@ interface IconUnitControlWrapProps {
 function IconUnitControlWrap( props: IconUnitControlWrapProps ) {
 	const { children, className = '', alignToInput = false } = props;
 
-	const classes = clsx( 'aktk-component__icon-unit-control-wrap', className, {
-		'is-align-to-input': alignToInput,
-	} );
+	const classes = classnames(
+		'aktk-component__icon-unit-control-wrap',
+		className,
+		{
+			'is-align-to-input': alignToInput,
+		}
+	);
 
 	return <div className={ classes }>{ children }</div>;
 }

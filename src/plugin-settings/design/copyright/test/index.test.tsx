@@ -8,14 +8,14 @@
  */
 
 /* WordPress Dependencies */
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 /* CodeInput は CodeMirror 依存で重いので軽量モック（textarea で代替） */
-jest.mock( '@aktk/components/code-input', () => ( {
+vi.mock( '@aktk/components/code-input', () => ( {
 	CodeInput: ( {
-		// eslint-disable-next-line react/prop-types
 		value,
-		// eslint-disable-next-line react/prop-types
+
 		onChange,
 	}: {
 		value: string;
@@ -30,7 +30,7 @@ jest.mock( '@aktk/components/code-input', () => ( {
 } ) );
 
 /* getAdminConfig はテスト用の固定値を返すモック */
-jest.mock( '@aktk/plugin-settings/utils/config', () => ( {
+vi.mock( '@aktk/plugin-settings/utils/config', () => ( {
 	getAdminConfig: ( name?: string ) => {
 		if ( 'copyrightDefault' === name ) {
 			return '&copy; {year} <a href="{url}" rel="home">{site}</a>';
@@ -41,9 +41,8 @@ jest.mock( '@aktk/plugin-settings/utils/config', () => ( {
 } ) );
 
 /* DesignContext を上書きするため、親モジュールから export されているコンテキストをモック。
-   factory 内で createContext を呼ぶことで jest.mock のホイストによる外部変数参照エラーを回避する */
-jest.mock( '../../index', () => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
+   factory 内で createContext を呼ぶことで vi.mock のホイストによる外部変数参照エラーを回避する */
+vi.mock( '../../index', () => {
 	const { createContext } = require( '@wordpress/element' );
 	return {
 		__esModule: true,
@@ -58,17 +57,17 @@ import { DesignContext } from '../../index';
 type ContextValue = {
 	settings: Record< string, unknown >;
 	getSettings: ( section: string ) => Record< string, unknown >;
-	updateSettings: jest.Mock;
+	updateSettings: Mock;
 };
 
 const renderPanel = ( {
 	tabName = 'copyright',
 	sectionSettings = {},
-	updateSettings = jest.fn(),
+	updateSettings = vi.fn(),
 }: {
 	tabName?: string;
 	sectionSettings?: Record< string, unknown >;
-	updateSettings?: jest.Mock;
+	updateSettings?: Mock;
 } = {} ) => {
 	const value: ContextValue = {
 		settings: { copyright: sectionSettings },
@@ -135,8 +134,7 @@ describe( 'Copyright — handleClearSettings', () => {
 			screen.getByRole( 'button', { name: '設定をデフォルトに戻す' } )
 		);
 		expect( updateSettings ).toHaveBeenCalledWith( 'copyright', {
-			copyright:
-				'&copy; {year} <a href="{url}" rel="home">{site}</a>',
+			copyright: '&copy; {year} <a href="{url}" rel="home">{site}</a>',
 			// disable_theme_info はクリア対象外（既存値が維持される）。
 			disable_theme_info: true,
 		} );
@@ -146,9 +144,7 @@ describe( 'Copyright — handleClearSettings', () => {
 describe( 'Copyright — タブ条件付きレンダリング', () => {
 	it( 'tab.name !== "copyright" のとき UI 要素がレンダリングされない', () => {
 		renderPanel( { tabName: 'header' } );
-		expect(
-			screen.queryByLabelText( 'copyright-input' )
-		).toBeNull();
+		expect( screen.queryByLabelText( 'copyright-input' ) ).toBeNull();
 		expect(
 			screen.queryByRole( 'button', { name: '削除する' } )
 		).toBeNull();

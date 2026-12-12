@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { updateNavigationStyle } from '../navigation-style';
 
 describe( 'updateNavigationStyle', () => {

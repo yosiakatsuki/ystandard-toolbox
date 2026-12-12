@@ -1,4 +1,5 @@
 /* Test Dependencies */
+import { expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 /* Plugin Dependencies */
@@ -7,7 +8,7 @@ import { ResponsiveSize } from '../inspector-controls/styles/responsive-size';
 import { getItemSizeVariables } from '../dimensions';
 import { getColumnWidthVariables } from '../../sticky-columns/widths';
 
-jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 	__esModule: true,
 	default: ( { 'aria-label': label, value, onChange } ) => (
 		<input
@@ -17,7 +18,7 @@ jest.mock( '@aktk/block-components/wp-controls/unit-control', () => ( {
 		/>
 	),
 } ) );
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( { children, label, resetAll } ) => (
 		<section>
 			{ children }
@@ -45,7 +46,7 @@ it( '端末別幅の更新と解除が通常寸法・他端末・最小高さを
 			},
 		},
 	};
-	const setAttributes = jest.fn();
+	const setAttributes = vi.fn();
 	const props = { attributes: { style }, setAttributes, clientId: 'column' };
 	render( <ResponsiveSize { ...props } /> );
 	expect(
@@ -97,7 +98,7 @@ it( 'ブロックが指定した寸法だけを表示し、各項目を端末別
 	const settings = Object.fromEntries(
 		Object.keys( labels ).map( ( key ) => [ key, true ] )
 	);
-	const onChange = jest.fn();
+	const onChange = vi.fn();
 	const props = {
 		panelId: 'sample',
 		title: 'レスポンシブサイズ',

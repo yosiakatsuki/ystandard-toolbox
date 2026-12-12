@@ -21,7 +21,7 @@ block-library 配下のすべてのブロックに適用される恒久ルール
 
 ### L1: fixture-based integration test（自動・全パターン網羅）
 
-- **手段**: Jest（`test/integration/fixtures/`）
+- **手段**: Vitest（`test/integration/fixtures/`）
 - **実行頻度**: CI 毎回
 - **検証対象**:
   - 属性 → HTML 出力（save 関数）の正当性

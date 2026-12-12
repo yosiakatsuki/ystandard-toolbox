@@ -8,8 +8,6 @@
 import { registerBlockType, getBlockType } from '@wordpress/blocks';
 
 // Slider.
-// block.json は babel-plugin-inline-json-import の制約でエイリアス解決できないため
-// 相対パスで読み込む.
 import sliderMetadata from '../../../src/blocks/block-library/slider/block.json';
 import sliderSave from '@aktk/blocks/block-library/slider/save';
 import sliderDeprecated from '@aktk/blocks/block-library/slider/deprecated';

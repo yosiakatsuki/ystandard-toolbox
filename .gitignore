@@ -5,7 +5,6 @@
 /build
 ystandard-toolbox/
 /vendor/
-.wp-content/
 /debug
 /temp
 phpunit/data/actual

@@ -1,12 +1,15 @@
+import { describe, expect, test, vi } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { CustomFontSizePicker, CustomSizeInputPanel } from './index';
 import useThemeFontSizes from '@aktk/block-components/hooks/useThemeFontSizes';
 
-jest.mock( '@aktk/block-components/hooks/useThemeFontSizes', () => jest.fn() );
+vi.mock( '@aktk/block-components/hooks/useThemeFontSizes', () => ( {
+	default: vi.fn(),
+} ) );
 
-jest.mock( '@aktk/block-components/components/icon-control', () => ( {
+vi.mock( '@aktk/block-components/components/icon-control', () => ( {
 	IconUnitControl: {
 		// @ts-ignore
 		Desktop: ( { value, onChange } ) => (
@@ -49,7 +52,7 @@ useThemeFontSizes.mockReturnValue( mockFontSizes );
 
 describe( 'CustomFontSizePicker', () => {
 	test( 'デフォルトのプロパティでレンダリングされる', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render( <CustomFontSizePicker onChange={ onChange } /> );
 
 		expect( screen.getByText( '標準' ) ).toBeInTheDocument();
@@ -57,7 +60,7 @@ describe( 'CustomFontSizePicker', () => {
 	} );
 
 	test( 'FontSizePicker が正しくレンダリングされ、変更が処理される', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render( <CustomFontSizePicker onChange={ onChange } /> );
 
 		fireEvent.click( screen.getByText( '標準' ) );
@@ -73,7 +76,7 @@ describe( 'CustomFontSizePicker', () => {
 	} );
 
 	test( 'CustomSizeInputPanel が正しくレンダリングされ、変更が処理される', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render( <CustomFontSizePicker onChange={ onChange } /> );
 
 		fireEvent.click( screen.getByText( 'デバイス別' ) );
@@ -92,7 +95,7 @@ describe( 'CustomFontSizePicker', () => {
 
 	test( 'デスクトップ入力済み、タブレットの入力がある場合', async () => {
 		let fontSize = { desktop: '5px' };
-		const onChange = jest.fn( ( newValue ) => {
+		const onChange = vi.fn( ( newValue ) => {
 			fontSize = newValue;
 		} );
 		render(
@@ -118,7 +121,7 @@ describe( 'CustomFontSizePicker', () => {
 	} );
 	test( 'デスクトップ入力済み、モバイルの入力がある場合', async () => {
 		let fontSize = { desktop: '5px' };
-		const onChange = jest.fn( ( newValue ) => {
+		const onChange = vi.fn( ( newValue ) => {
 			fontSize = newValue;
 		} );
 		render(
@@ -144,7 +147,7 @@ describe( 'CustomFontSizePicker', () => {
 	} );
 	test( 'タブレット入力済み、デスクトップの入力がある場合', async () => {
 		let fontSize = { tablet: '5px' };
-		const onChange = jest.fn( ( newValue ) => {
+		const onChange = vi.fn( ( newValue ) => {
 			fontSize = newValue;
 		} );
 		render(
@@ -170,7 +173,7 @@ describe( 'CustomFontSizePicker', () => {
 	} );
 	test( 'タブレット入力済み、モバイルの入力がある場合', async () => {
 		let fontSize = { tablet: '5px' };
-		const onChange = jest.fn( ( newValue ) => {
+		const onChange = vi.fn( ( newValue ) => {
 			fontSize = newValue;
 		} );
 		render(
@@ -196,7 +199,7 @@ describe( 'CustomFontSizePicker', () => {
 	} );
 	test( 'モバイル入力済み、デスクトップの入力がある場合', async () => {
 		let fontSize = { mobile: '5px' };
-		const onChange = jest.fn( ( newValue ) => {
+		const onChange = vi.fn( ( newValue ) => {
 			fontSize = newValue;
 		} );
 		render(
@@ -222,7 +225,7 @@ describe( 'CustomFontSizePicker', () => {
 	} );
 	test( 'モバイル入力済み、タブレットの入力がある場合', async () => {
 		let fontSize = { mobile: '5px' };
-		const onChange = jest.fn( ( newValue ) => {
+		const onChange = vi.fn( ( newValue ) => {
 			fontSize = newValue;
 		} );
 		render(
@@ -250,7 +253,7 @@ describe( 'CustomFontSizePicker', () => {
 
 describe( 'CustomSizeInputPanel', () => {
 	test( 'デスクトップサイズの変更が正しく処理される', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render( <CustomSizeInputPanel onChange={ onChange } /> );
 
 		fireEvent.change( screen.getByRole( 'textbox', { name: /desktop/i } ), {
@@ -261,7 +264,7 @@ describe( 'CustomSizeInputPanel', () => {
 		} );
 	} );
 	test( 'タブレットの入力がある場合', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render( <CustomSizeInputPanel onChange={ onChange } /> );
 
 		fireEvent.change( screen.getByRole( 'textbox', { name: /tablet/i } ), {
@@ -273,7 +276,7 @@ describe( 'CustomSizeInputPanel', () => {
 		} );
 	} );
 	test( 'モバイルの入力がある場合', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render( <CustomSizeInputPanel onChange={ onChange } /> );
 
 		fireEvent.change( screen.getByRole( 'textbox', { name: /mobile/i } ), {

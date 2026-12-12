@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	act,
 	cleanup,
@@ -48,7 +49,7 @@ function registerTestSetting() {
 	] );
 }
 
-jest.mock( '@aktk/block-components/wp-controls/plugin-more-menu-item', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/plugin-more-menu-item', () => ( {
 	__esModule: true,
 	default: ( {
 		children,
@@ -66,7 +67,7 @@ jest.mock( '@aktk/block-components/wp-controls/plugin-more-menu-item', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/editor-pinned-button', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/editor-pinned-button', () => ( {
 	__esModule: true,
 	default: ( {
 		icon,
@@ -88,7 +89,7 @@ jest.mock( '@aktk/block-components/wp-controls/editor-pinned-button', () => ( {
 	),
 } ) );
 
-jest.mock( '@aktk/block-components/wp-controls/modal', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/modal', () => ( {
 	__esModule: true,
 	default: ( {
 		title,
@@ -185,7 +186,7 @@ describe( 'PostSettingsModal', () => {
 	} );
 
 	it( '1つの設定で例外が発生してもほかの設定を表示する', () => {
-		const consoleError = jest
+		const consoleError = vi
 			.spyOn( console, 'error' )
 			.mockImplementation( () => undefined );
 		addFilter( SECTION_FILTER, SECTION_NAMESPACE, () => [
