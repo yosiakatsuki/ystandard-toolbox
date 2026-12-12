@@ -7,6 +7,7 @@
  *
  * - unfiltered_html の権限がある場合は、フォント設定（font_edit）も保存する
  * - unfiltered_html の権限がない場合は、フォント設定だけを保存の対象から外し、ほかの設定は保存する
+ * - 「theme_」で始まる項目は、許可したテーマ設定だけをテーマのオプションに保存する
  *
  * @package ystandard_toolbox
  */
@@ -96,5 +97,70 @@ class Settings_Plugin_Settings_Test extends WP_UnitTestCase {
 			\ystandard_toolbox\Option::get_option( \ystandard_toolbox\Font::OPTION_NAME, 'html' )
 		);
 		$this->assertSame( 'saved', \ystandard_toolbox\Option::get_option( 'test_section', 'value' ) );
+	}
+
+	/**
+	 * 許可したテーマ設定（一覧の表示形式）は、テーマのオプションに保存し、
+	 * プラグイン設定には残さないことを確認。
+	 */
+	public function test_update_plugin_settings_all_saves_allowed_theme_option() {
+		update_option( 'ys_archive_type', 'card' );
+
+		$instance = new \ystandard_toolbox\Plugin_Settings();
+		$instance->update_plugin_settings_all(
+			$this->create_request(
+				[
+					'archive' => [
+						'theme_ys_archive_type' => 'list',
+						'value'                 => 'saved',
+					],
+				]
+			)
+		);
+
+		$this->assertSame( 'list', get_option( 'ys_archive_type' ) );
+		$this->assertSame( [ 'value' => 'saved' ], \ystandard_toolbox\Option::get_option( 'archive' ) );
+	}
+
+	/**
+	 * 「theme_」を付けて送っても、許可していないオプションは書き換えられないことを確認。
+	 *
+	 * @dataProvider data_not_allowed_theme_options
+	 *
+	 * @param string $key         送信する項目名。
+	 * @param string $option_name 書き換えられてはいけないオプション名。
+	 */
+	public function test_update_plugin_settings_all_ignores_not_allowed_theme_option( $key, $option_name ) {
+		$before = get_option( $option_name );
+
+		$instance = new \ystandard_toolbox\Plugin_Settings();
+		$instance->update_plugin_settings_all(
+			$this->create_request(
+				[
+					'archive' => [
+						$key    => [ 'overwritten' => '<script>alert(1)</script>' ],
+						'value' => 'saved',
+					],
+				]
+			)
+		);
+
+		$this->assertSame( $before, get_option( $option_name ) );
+		$this->assertSame( [ 'value' => 'saved' ], \ystandard_toolbox\Option::get_option( 'archive' ) );
+	}
+
+	/**
+	 * 許可していないオプションの一覧。
+	 *
+	 * @return array
+	 */
+	public function data_not_allowed_theme_options() {
+		return [
+			'コード追加'       => [ 'theme_' . \ystandard_toolbox\Code::OPTION_NAME, \ystandard_toolbox\Code::OPTION_NAME ],
+			'カスタムCSS'      => [ 'theme_' . \ystandard_toolbox\Custom_Css::OPTION_NAME, \ystandard_toolbox\Custom_Css::OPTION_NAME ],
+			'WordPress本体' => [ 'theme_active_plugins', 'active_plugins' ],
+			// 「theme_」を重ねても、許可した名前として扱われないようにする.
+			'接頭辞の重複'      => [ 'theme_theme_ys_archive_type', 'ys_archive_type' ],
+		];
 	}
 }
