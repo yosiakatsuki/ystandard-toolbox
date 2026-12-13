@@ -4,7 +4,6 @@ module.exports = {
 	...defaultConfig,
 	entry: {
 		app: './src/js/app/app.js',
-		'app-ie': './src/js/app/app-ie.js',
 		overlay: './src/js/app/overlay.js',
 	},
 	output: {
