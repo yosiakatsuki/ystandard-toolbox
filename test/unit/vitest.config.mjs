@@ -18,6 +18,7 @@ export default defineConfig( {
 			'src/aktk-block-components/**/*.test.{js,jsx,ts,tsx}',
 			'src/post-settings/**/*.test.{js,jsx,ts,tsx}',
 			'src/plugin-settings/**/*.test.{js,jsx,ts,tsx}',
+			'src/blocks/components/**/*.test.{js,jsx,ts,tsx}',
 			'src/blocks/block-library/**/*.test.{js,jsx,ts,tsx}',
 		],
 	},

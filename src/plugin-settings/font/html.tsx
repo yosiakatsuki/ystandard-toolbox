@@ -38,6 +38,7 @@ export default function Html(): JSX.Element {
 			title={ __( 'フォント追加用HTML', 'ystandard-toolbox' ) }
 		>
 			<CodeInput
+				label={ __( 'フォント追加用HTML', 'ystandard-toolbox' ) }
 				minHeight={ '100px' }
 				maxHeight={ '100px' }
 				value={ settings?.html || '' }

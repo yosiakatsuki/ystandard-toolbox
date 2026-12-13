@@ -145,6 +145,7 @@ export default function Copyright( { tab }: CopyrightProps ): JSX.Element {
 					isFullWidth
 				>
 					<CodeInput
+						label={ __( 'Copyrightの編集', 'ystandard-toolbox' ) }
 						minHeight={ '63px' }
 						maxHeight={ '100px' }
 						value={ sectionSettings.copyright || '' }

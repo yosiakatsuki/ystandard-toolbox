@@ -1,4 +1,3 @@
-import { css } from '@codemirror/lang-css';
 /**
  * WordPress Dependencies
  */
@@ -98,13 +97,12 @@ export default function Code(): JSX.Element {
 								{ getHelp( cssTab.name ) }
 							</NoticeSecondaryText>
 							<CodeInput
+								label={ cssTab.title }
 								value={ getCode( cssTab.name ) }
 								onChange={ ( value: string ) => {
 									handleOnChange( cssTab.name, value );
 								} }
-								language="css"
 								minHeight="300px"
-								extensions={ [ css() ] }
 							/>
 						</div>
 					);
