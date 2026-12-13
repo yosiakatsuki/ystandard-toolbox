@@ -77,9 +77,9 @@ export default function EditorPanel( { tab }: EditorPanelProps ): JSX.Element {
 		<div className="aktk-settings-add-code__editor-panel">
 			<div className="space-y-4">
 				<CodeInput
+					label={ tab.title }
 					value={ code }
 					onChange={ handleCodeOnChange }
-					language="html"
 					minHeight="50vh"
 				/>
 				{ useAmp && (
@@ -102,9 +102,9 @@ export default function EditorPanel( { tab }: EditorPanelProps ): JSX.Element {
 						{ __( 'AMP用コード追加', 'ystandard-toolbox' ) }
 					</p>
 					<CodeInput
+						label={ __( 'AMP用コード追加', 'ystandard-toolbox' ) }
 						value={ codeAmp }
 						onChange={ handleCodeAmpOnChange }
-						language="html"
 						minHeight="200px"
 					/>
 				</div>

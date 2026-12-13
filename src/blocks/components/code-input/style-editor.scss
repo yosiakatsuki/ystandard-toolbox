@@ -1,7 +1,23 @@
 .aktk-code-input {
 	border: 1px solid #ddd;
 
-	.cm-focused {
-		outline: none !important;
+	> textarea {
+		display: block;
+		width: 100%;
+		height: var(--aktk-code-input--max-height);
+		min-height: var(--aktk-code-input--min-height);
+		border: 0;
+		font-family: monospace;
+	}
+
+	.CodeMirror {
+		height: auto;
+	}
+
+	.CodeMirror-scroll {
+		// BaseControl内ではborder-boxになり、標準の余白の分だけ低くなるのを防ぐ.
+		box-sizing: content-box;
+		min-height: var(--aktk-code-input--min-height);
+		max-height: var(--aktk-code-input--max-height);
 	}
 }

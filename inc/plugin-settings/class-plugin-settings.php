@@ -209,7 +209,7 @@ class Plugin_Settings {
 			wp_enqueue_script(
 				"ystdtb-plugin-settings-{$name}",
 				YSTDTB_URL . "/build/plugin-settings/{$name}.js",
-				$asset['dependencies'],
+				array_merge( $asset['dependencies'], self::enqueue_code_editor( $name ) ),
 				$asset['version'],
 				true
 			);
@@ -223,6 +223,35 @@ class Plugin_Settings {
 			}
 			do_action( 'ystdtb_enqueue_plugin_settings_page_scripts', $name );
 		}
+	}
+
+	/**
+	 * WordPress標準のコードエディターを使う画面で、必要なスクリプトを読み込む
+	 *
+	 * @param string $name 設定ページ名.
+	 *
+	 * @return array 設定ページのスクリプトに追加する依存関係.
+	 */
+	private static function enqueue_code_editor( $name ) {
+		$types = [
+			'custom-css' => 'text/css',
+			'add-code'   => 'text/html',
+			'font'       => 'text/html',
+			'design'     => 'text/html',
+		];
+		if ( ! isset( $types[ $name ] ) ) {
+			return [];
+		}
+		// 標準の構文チェックは:has()などの新しいCSSをエラーにするため、使わない.
+		$settings = wp_enqueue_code_editor(
+			[
+				'type'       => $types[ $name ],
+				'codemirror' => [ 'lint' => false ],
+			]
+		);
+
+		// プロフィールで構文のハイライトを無効にしている場合は読み込まれない.
+		return false === $settings ? [] : [ 'code-editor' ];
 	}
 
 	/**
