@@ -117,36 +117,26 @@ background: color-mix(in srgb, var(--ystdtb--color--blue-dark) 20%, transparent)
 
 ### ブレークポイント
 
-| 名前 | 値（px） | 値（rem） | Custom Media | 用途 |
-|---|---|---|---|---|
-| `mobile` | `640px` | `40rem` | `--ystdtb--bp--mobile` | モバイル／タブレットの境界 |
-| `pc` | `1024px` | `64rem` | `--ystdtb--bp--pc` | タブレット／PCの境界 |
+| 名前 | 値（px） | 値（rem） | 用途 |
+|---|---|---|---|
+| `mobile` | `640px` | `40rem` | モバイル／タブレットの境界 |
+| `pc` | `1024px` | `64rem` | タブレット／PCの境界 |
 
-#### 現行（SCSS / レガシーCSS）
+#### 書き方
 
-```css
-@media (max-width: 599px) { }
-@media (max-width: 1023px) { }
-```
-
-#### 移行後（CSS custom-media-queries + range syntax）
-
-PostCSS の `postcss-custom-media` と `postcss-media-minmax`（media-query-ranges）で処理する。
+`.scss`・`.css` のどちらでも、値を直接書く。range syntax はブラウザの標準機能のため、変換せずに出力される。
 
 ```css
-@custom-media --ystdtb--bp--mobile (width < 40rem);
-@custom-media --ystdtb--bp--pc (width < 64rem);
-
 /* モバイル（640px未満） */
-/* noinspection CssInvalidAtRule */
-@media (--ystdtb--bp--mobile) { }
+@media (width < 40rem) { }
 
 /* タブレット以下（1024px未満） */
-/* noinspection CssInvalidAtRule */
-@media (--ystdtb--bp--pc) { }
+@media (width < 64rem) { }
 ```
 
-`rem`単位を使用することで、ブラウザのフォントサイズ設定変更時にブレークポイントもそれに追従する。range syntax（`width < 40rem`）は PostCSS で `(max-width: 39.9375rem)` に展開される。
+`rem`単位を使用することで、ブラウザのフォントサイズ設定変更時にブレークポイントもそれに追従する。
+
+既存のスタイルには `px` 指定や `global.media-breakpoint` などの mixin が残っている。そのまま使ってよいが、新しい箇所では増やさない。
 
 ---
 
@@ -165,7 +155,7 @@ yStandard テーマの方針に準拠。ブラウザのフォントサイズ設�
 | `letter-spacing` | `em` | フォントサイズに比例させるため |
 | `padding` / `margin` / `gap` | `px` | フォントサイズ設定変更時に余白が膨らみ、可読性が低下するのを防ぐため |
 | `width` / `height`（固定値） | `px` | サイズを厳密に制御するため |
-| メディアクエリ | `rem`（新規）/ `px`（現行レガシー） | ブラウザのフォントサイズ設定に追従させるため。custom-media-queries で定義 |
+| メディアクエリ | `rem`（新規）/ `px`（既存） | ブラウザのフォントサイズ設定に追従させるため |
 | `border-width` | `px` | 拡大しても太くなる必要がないため |
 | `box-shadow` | `px` | 装飾的な値であり拡大に追従する必要がないため |
 
@@ -185,11 +175,6 @@ yStandard テーマの方針に準拠。ブラウザのフォントサイズ設�
 --ystdtb--{ブロック名}--{プロパティ}
 ```
 
-カスタムメディア:
-```
---ystdtb--bp--{名前}
-```
-
 例:
 ```css
 /* グローバルトークン（:root で定義） */
@@ -200,13 +185,9 @@ yStandard テーマの方針に準拠。ブラウザのフォントサイズ設�
 --ystdtb--box--padding-top
 --ystdtb--box--border-width
 --ystdtb--posts--list-gap
-
-/* カスタムメディア */
---ystdtb--bp--mobile
---ystdtb--bp--pc
 ```
 
-グローバルトークンとブロックローカル変数は、カテゴリ名（`color`, `bp`）vs ブロック名（`posts`, `box`）で区別する。役割プレフィックス（`--block--` 等）は付けない。
+グローバルトークンとブロックローカル変数は、カテゴリ名（`color`）vs ブロック名（`posts`, `box`）で区別する。役割プレフィックス（`--block--` 等）は付けない。
 
 #### CSSクラス
 
@@ -296,67 +277,64 @@ yStandard シリーズはカスタマイズのしやすさが売りのプロダ�
 ### ファイル構成
 
 ```
-src/sass/                              — レガシー（段階的にCSSへ移行）
+src/sass/                              — ブロック以外のスタイル
 ├── foundation/
 │   └── custom-property/               — CSSカスタムプロパティ（グローバルトークン）
 ├── global/                            — SCSSグローバルリソース（変数・mixin）
 └── ystandard-toolbox.scss             — フロントエンドメインCSS
 
 src/blocks/block-library/[ブロック名]/
-├── style.css（新規）/ style.scss（既存）  — フロントエンドCSS（ブロック個別）
-└── style-editor.css（新規）/ style-editor.scss（既存） — エディター専用CSS
+├── style.scss または style.css                — フロントエンドCSS（ブロック個別）
+└── style-editor.scss または style-editor.css  — エディター専用CSS
 ```
 
-- 各ブロックのCSSは `style.css`（新規）または `style.scss`（既存）に記述し、webpackがブロックごとにバンドル
+- 各ブロックのCSSは `style.scss` または `style.css` に記述し、webpackがブロックごとにバンドル
 - グローバルトークン（カラー等）は `foundation/custom-property/` に集約
 - ブロックCSSからグローバルトークンはCSSカスタムプロパティ経由で参照（SCSS変数のimportは不要）
 
-### SCSS → CSS 移行方針
+### SCSS の書き方
 
-段階的にSCSSを廃止し、素のCSS（PostCSSで処理）に移行する。
+`.scss` と `.css` のどちらを使ってもよい。WordPress 本体・Gutenberg も Sass を使っているため、廃止を前提にした移行は行わない。
+ただし、あとから拡張子を `.css` に変えるだけで移行できるように、Sass 独自の機能は極力使わない。
 
-#### 移行ルール
+- **変数（`$var`）**: CSSカスタムプロパティ（`var(--*)`）を使う
+- **mixin・関数・`@extend`**: 宣言をそのまま書くか、クラスの組み合わせで対応する
+- **色や数値の計算**: `color-mix()`・`calc()`・`clamp()` などの CSS 標準の関数を使う
+- **ネスト**: CSS Nesting でも通用する書き方にする。`&__item` のようなセレクターの連結は使わず、`.ystdtb-example__item` と書く
+- **コメント**: `//` ではなく `/* */` を使う
+- **`@use`**: 既存の変数・mixin が必要な場合だけ使う
 
-- **新規ブロック**: `.css` で作成する（`.scss` は使わない）
-- **既存ブロック**: 改修時に `.scss` → `.css` へ移行を検討（強制ではない）
-- **PostCSS機能の活用**: CSS Nesting、custom-media-queries は PostCSS プラグインで変換
+既存の mixin や関数は、このためだけに書き換えない。該当箇所を改修するときに、必要に応じて置き換える。
 
-#### SCSSで使用していた機能の代替
+`.css` のネストは、ビルド時に `postcss-nesting` で展開する。
 
-| SCSS機能 | CSS代替 |
-|---|---|
-| 変数（`$var`） | CSSカスタムプロパティ（`var(--*)`） |
-| ネスト（`& .child`） | CSS Nesting（`& .child`）— PostCSS で展開 |
-| `@use` / `@import` | 不要（CSSカスタムプロパティはグローバルに参照可能） |
-| mixin / extend | 必要な場合はクラスの組み合わせで対応 |
-| メディアクエリ変数 | `@custom-media` で定義 |
+#### スタイルの例
 
-#### 新規CSSファイルの例
-
-```css
-/* src/blocks/block-library/[ブロック名]/style.css */
-
-@custom-media --ystdtb--bp--mobile (width < 40rem);
-@custom-media --ystdtb--bp--pc (width < 64rem);
+```scss
+/* src/blocks/block-library/[ブロック名]/style.scss */
 
 .ystdtb-example {
 	color: var(--ystdtb--color--black);
 
-	& .ystdtb-example__meta {
+	.ystdtb-example__meta {
 		color: var(--ystdtb--color--gray-text);
 		font-size: 0.875rem;
 	}
 }
 
-@media (--ystdtb--bp--pc) {
+/* タブレット以下（1024px未満） */
+@media (width < 64rem) {
+
 	.ystdtb-example {
-		/* タブレット以下のスタイル */
+		font-size: 0.875rem;
 	}
 }
 
-@media (--ystdtb--bp--mobile) {
+/* モバイル（640px未満） */
+@media (width < 40rem) {
+
 	.ystdtb-example {
-		/* モバイルのスタイル */
+		font-size: 0.875rem;
 	}
 }
 ```
@@ -382,27 +360,23 @@ background-color: #f3f4f6;
 
 ### レスポンシブ
 
-PCをベースに、下位ブレークポイントで上書きする。新規CSSでは `@custom-media` + range syntax を使用する。
+PCをベースに、下位ブレークポイントで上書きする。新しいスタイルでは range syntax を使用する。
 
 ```css
-/* 新規CSS: custom-media-queries + range syntax */
-@custom-media --ystdtb--bp--mobile (width < 40rem);
-@custom-media --ystdtb--bp--pc (width < 64rem);
-
 /* PC（ベース） */
 .ystdtb-example__list {
     grid-template-columns: repeat(3, 1fr);
 }
 
 /* タブレット以下（1024px未満） */
-@media (--ystdtb--bp--pc) {
+@media (width < 64rem) {
     .ystdtb-example__list {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 /* モバイル（640px未満） */
-@media (--ystdtb--bp--mobile) {
+@media (width < 40rem) {
     .ystdtb-example__list {
         grid-template-columns: 1fr;
     }
@@ -410,7 +384,7 @@ PCをベースに、下位ブレークポイントで上書きする。新規CSS
 ```
 
 ```css
-/* 既存SCSS（レガシー）: px値を直接使用 */
+/* 既存のスタイル: px値を直接使用 */
 @media (max-width: 1023px) { }
 @media (max-width: 599px) { }
 ```
