@@ -46,8 +46,8 @@ const Cta = () => {
 	const [ ctaItems, setCtaItems ] = useState( {} );
 	// 選択されている投稿タイプ
 	const [ selectPostType, setSelectPostType ] = useState( '' );
-	// 選択されているタブ
-	const [ selectedTab, setSelectedTab ] = useState( '' );
+	// 選択されているタブ（最初に開くのはヘッダー）
+	const [ selectedTab, setSelectedTab ] = useState( 'header' );
 	// リセットモーダルの表示状態
 	const [ isResetModalOpen, setIsResetModalOpen ] = useState( false );
 
