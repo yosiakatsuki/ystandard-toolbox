@@ -1,67 +1,79 @@
-import {
-	ToastContainer as ReactToastifyContainer,
-	toast,
-	type ToastContainerProps,
-	type ToastOptions,
-} from 'react-toastify';
-// CSS
-import 'react-toastify/dist/ReactToastify.css';
+/**
+ * WordPress Dependencies
+ */
+import { SnackbarList } from '@wordpress/components';
+import { dispatch, useDispatch, useSelect } from '@wordpress/data';
+import { caution, Icon } from '@wordpress/icons';
+import { store as noticesStore } from '@wordpress/notices';
+
+// 他の画面の通知と混ざらないよう、専用の領域で管理する.
+const CONTEXT = 'aktk-components/toast-message';
+const ERROR_NOTICE_ID = 'aktk-components-toast-message-error';
 
 /**
  * トーストメッセージコンテナ
- *
- * @param props
  */
-export const ToastContainer = ( props: ToastContainerProps ) => {
+export const ToastContainer = () => {
+	const notices = useSelect(
+		( select ) => select( noticesStore ).getNotices( CONTEXT ),
+		[]
+	);
+	const { removeNotice } = useDispatch( noticesStore );
+
 	return (
-		<ReactToastifyContainer
-			position="bottom-right"
-			autoClose={ 3000 }
-			hideProgressBar={ false }
-			newestOnTop={ false }
-			closeOnClick
-			rtl={ false }
-			pauseOnFocusLoss
-			draggable
-			pauseOnHover
-			{ ...props }
+		<SnackbarList
+			className="aktk-component__toast-message"
+			notices={ notices.map( ( notice ) => ( {
+				...notice,
+				icon:
+					'success' === notice.status ? undefined : (
+						<Icon icon={ caution } />
+					),
+			} ) ) }
+			onRemove={ ( id ) => removeNotice( id, CONTEXT ) }
 		/>
 	);
 };
 
-const option = {
-	position: 'bottom-right',
-	autoClose: 3000,
-	hideProgressBar: false,
-	closeOnClick: true,
-	pauseOnHover: true,
-	draggable: true,
-	progress: undefined,
-} as ToastOptions;
-
 /**
- * @param props
- * @param message
+ * 成功メッセージを表示する。前回の失敗メッセージが残っていれば消す。
+ *
+ * @param message 表示するメッセージ。
  */
 export const notifySuccess = ( message: string | undefined = undefined ) => {
-	const showMessage = message ?? '更新しました。';
-	toast.success( showMessage, option );
+	const { createSuccessNotice, removeNotice } = dispatch( noticesStore );
+	removeNotice( ERROR_NOTICE_ID, CONTEXT );
+	createSuccessNotice( message ?? '更新しました。', {
+		context: CONTEXT,
+		type: 'snackbar',
+	} );
 };
 
 /**
- * @param props
- * @param message
+ * 警告メッセージを表示する。
+ *
+ * @param message 表示するメッセージ。
  */
 export const notifyWarning = ( message: string | undefined = undefined ) => {
-	const showMessage = message ?? '問題が発生しました。';
-	toast.warn( showMessage, option );
+	dispatch( noticesStore ).createWarningNotice(
+		message ?? '問題が発生しました。',
+		{ context: CONTEXT, type: 'snackbar' }
+	);
 };
 
 /**
- * @param props
- * @param message
+ * 失敗メッセージを表示する。見逃さないよう、閉じるまで残す。
+ *
+ * @param message 表示するメッセージ。
  */
 export const notifyError = ( message: string | undefined = undefined ) => {
-	const showMessage = message ?? '問題が発生しました。';
-	toast.error( showMessage, option );
+	dispatch( noticesStore ).createErrorNotice(
+		message ?? '問題が発生しました。',
+		{
+			id: ERROR_NOTICE_ID,
+			context: CONTEXT,
+			type: 'snackbar',
+			explicitDismiss: true,
+		}
+	);
 };

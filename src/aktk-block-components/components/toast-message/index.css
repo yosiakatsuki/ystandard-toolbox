@@ -1,0 +1,15 @@
+/* WordPress標準のスナックバーを画面右下に固定表示する */
+.aktk-component__toast-message.components-snackbar-list {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	left: auto;
+	z-index: 100000;
+	width: calc(100% - 32px);
+	max-width: 600px;
+
+	& .components-snackbar-list__notice-container {
+		display: flex;
+		justify-content: flex-end;
+	}
+}
