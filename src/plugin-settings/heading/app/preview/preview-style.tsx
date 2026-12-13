@@ -212,11 +212,13 @@ export function parseStylesPseudoElements(
 	}
 	// contentの調整.
 	if ( styles?.content ) {
-		let styleContent = styles.content.replace( /\\(.)/g, '$1' );
-		styleContent = styleContent.replace( /\'/g, '"' );
-		styles.content = styleContent;
+		let styleContent = styles.content;
 		// SVGアイコンの場合は content を空にして、mask-image として表示する.
 		if ( styleContent.includes( '<svg' ) ) {
+			// v1から引き継いだ設定に残っている可能性がある、不要なバックスラッシュを取り除く.
+			styleContent = styleContent
+				.replace( /\\(.)/g, '$1' )
+				.replace( /'/g, '"' );
 			styleContent = encodeURIComponent( styleContent );
 			// アイコン使用時の調整.
 			styles.content = '""';
@@ -248,8 +250,16 @@ export function parseStylesPseudoElements(
 			styles.verticalAlign = '-0.125em';
 			// 使わない値を削除.
 			delete styles.color;
-		} else if ( ! styleContent.includes( '"' ) ) {
-			// content の値がSVG以外、かつ、" が含まれていない場合は、全体を " で囲む.
+		} else {
+			// 公開ページの出力と同じく、前後の引用符をそろえて全体を " で囲む.
+			styleContent = styleContent
+				.replace( /'/g, '"' )
+				.replace( /^"+|"+$/g, '' );
+			// 閉じの引用符がエスケープされて後ろのCSSが崩れないように、末尾に余ったバックスラッシュを取り除く.
+			const lastBackslashes = styleContent.match( /\\+$/ )?.[ 0 ] ?? '';
+			if ( lastBackslashes.length % 2 ) {
+				styleContent = styleContent.slice( 0, -1 );
+			}
 			styles.content = `"${ styleContent }"`;
 		}
 		// 絶対に不要になる値を削除.
