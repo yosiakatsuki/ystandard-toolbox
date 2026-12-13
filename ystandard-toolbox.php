@@ -10,8 +10,8 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: ystandard-toolbox
  * Domain Path: /languages
- * Requires PHP: 7.4
- * Requires at least: 6.5
+ * Requires PHP: 8.3
+ * Requires at least: 7.0
  * Update URI : https://wp-ystandard.com/plugins/ystandard-toolbox/
  *
  * @package yStandard_toolbox

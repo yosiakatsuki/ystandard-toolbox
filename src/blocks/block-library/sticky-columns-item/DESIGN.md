@@ -53,7 +53,7 @@
 
 装飾Supportsは親と同じ宣言を加える。標準属性の保存と出力はuseBlockProps/useBlockProps.save()に任せ、独自のスタイル出力を重ねない。
 
-index.phpはSticky_Columns_Item_Blockクラス、BLOCK_NAMEはystdtb/sticky-columns-itemとする。WordPress 7.0未満では登録しない。互換入力は作らず、プラグイン全体の最低要件も変更しない。
+index.phpはSticky_Columns_Item_Blockクラス、BLOCK_NAMEはystdtb/sticky-columns-itemとする。WordPress 7.0未満では登録しない。互換入力は作らない。
 
 ## HTMLとエディター
 

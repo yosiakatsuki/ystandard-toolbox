@@ -38,7 +38,7 @@ yStandard シリーズ（yStandard テーマ、yStandard Blocks、yStandard Tool
 
 | パッケージ | バージョン | 役割 |
 |---|---|---|
-| `phpunit/phpunit` | `^9.6` | PHP 7.4〜8.3 対応。WP 本体と同系統 |
+| `phpunit/phpunit` | `^9.6` | WP 本体と同系統 |
 | `yoast/phpunit-polyfills` | `^1.1.0` | PHPUnit バージョン間の互換性。WP 本体と同じ |
 | `wp-phpunit/wp-phpunit` | `7.1.*` | WordPress 7.1のコアテストライブラリ |
 | `wp-coding-standards/wpcs` | `^3.0` | WordPress コーディング規約。WP 本体と同じ |
@@ -48,7 +48,7 @@ yStandard シリーズ（yStandard テーマ、yStandard Blocks、yStandard Tool
 
 #### 選定理由
 
-- **PHPUnit 9.6**（10 ではない）: PHP 7.4 をサポートするため。PHPUnit 10 は PHP 8.1+ が必要
+- **PHPUnit 9.6**（10 ではない）: WordPress 本体のテスト環境と同系統に揃えるため
 - **phpunit-polyfills ^1.1.0**（2.0 ではない）: WordPress 本体・Gutenberg と同じバージョンレンジ
 - **phpcompatibility-wp**（php-compatibility ではない）: WordPress 向けの追加ルールを含む。WP 本体と同じ
 
