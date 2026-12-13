@@ -1860,6 +1860,37 @@ describe( 'parseStylesPseudoElements', () => {
 		expect( result.desktop ).toContain( 'content: "test";' );
 	} );
 
+	it.each( [
+		[ '引用符あり', '"\\f101"', '"\\f101"' ],
+		[ 'シングルクォート', "'\\f101'", '"\\f101"' ],
+		[ '引用符なし', '\\f101', '"\\f101"' ],
+		[ '途中の引用符', '"a\\"b"', '"a\\"b"' ],
+		[ '末尾に余ったバックスラッシュ', '"01\\"', '"01"' ],
+		[ 'エスケープした末尾', '"01\\\\"', '"01\\\\"' ],
+		[ 'バックスラッシュだけ', '\\', '""' ],
+		[ '空の引用符', '""', '""' ],
+	] )(
+		'文字のcontentはバックスラッシュを残して出力される（%s）',
+		( _, content, expected ) => {
+			const result = parseStylesPseudoElements( {
+				enable: true,
+				content,
+			} as HeadingPseudoElementsStyle );
+			expect( result.desktop ).toContain( `content: ${ expected };` );
+		}
+	);
+
+	it( 'SVGアイコンに残ったバックスラッシュは取り除かれる', () => {
+		const svg = '<svg width="100" height="100"></svg>';
+		const result = parseStylesPseudoElements( {
+			enable: true,
+			content: svg.replace( /"/g, '\\"' ),
+		} as HeadingPseudoElementsStyle );
+		expect( result.desktop.join( '' ) ).toContain(
+			encodeURIComponent( svg )
+		);
+	} );
+
 	it( 'SVGアイコン + responsiveFontSize 指定時、font-size が各デバイスの CSS に出力される', () => {
 		const styles = {
 			enable: true,

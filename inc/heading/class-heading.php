@@ -420,7 +420,7 @@ class Heading {
 			get_option( self::OPTION_MAIN, [] )
 		);
 
-		return is_array( $option ) ? stripslashes_deep( $option ) : [];
+		return is_array( $option ) ? $option : [];
 	}
 
 	/**
@@ -434,7 +434,7 @@ class Heading {
 			get_option( self::OPTION_LEVEL, [] )
 		);
 
-		return is_array( $option ) ? stripslashes_deep( $option ) : [];
+		return is_array( $option ) ? $option : [];
 	}
 
 	/**

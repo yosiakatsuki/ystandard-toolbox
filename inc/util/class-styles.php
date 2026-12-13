@@ -227,10 +227,11 @@ class Styles {
 		if ( ! isset( $styles['content'] ) ) {
 			$styles['content'] = '""';
 		}
-		$content = stripslashes( $styles['content'] );
-		$content = str_replace( '\'', '"', $content );
+		$content = $styles['content'];
 		// SVGアイコンの処理.
 		if ( false !== strpos( $content, '<svg' ) ) {
+			// v1から引き継いだ設定に残っている可能性がある、不要なバックスラッシュを取り除く.
+			$content  = str_replace( '\'', '"', stripslashes( $content ) );
 			$svg_icon = rawurlencode( $content );
 			// 背景色を現在の文字色に設定.
 			$styles['backgroundColor'] = ! empty( $styles['iconColor'] ) ? $styles['iconColor'] : 'currentColor';
@@ -255,7 +256,9 @@ class Styles {
 			// contentは空に.
 			$content = '';
 		}
-		$content           = trim( $content, '"' );
+		$content = trim( str_replace( '\'', '"', $content ), '"' );
+		// 閉じの引用符がエスケープされて後ろのCSSが崩れないように、末尾に余ったバックスラッシュを取り除く.
+		$content           = preg_replace( '/(?<!\\\\)((?:\\\\{2})*)\\\\\z/', '$1', $content );
 		$styles['content'] = "\"{$content}\"";
 
 		unset( $styles['iconColor'] );

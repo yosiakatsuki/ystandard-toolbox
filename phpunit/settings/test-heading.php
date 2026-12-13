@@ -57,4 +57,40 @@ class Settings_Heading_Test extends WP_UnitTestCase {
 		$this->assertArrayHasKey( 'footer', $schema );
 		remove_filter( 'ystdtb_heading_level_additional', '__return_true' );
 	}
+
+	/**
+	 * 見出しを保存し直しても、ほかの見出しも含めてバックスラッシュが減らないことを確認.
+	 */
+	public function test_update_heading_style_keeps_backslashes() {
+		$instance = new \ystandard_toolbox\Heading();
+		$styles   = [];
+		foreach ( [ 'first', 'second' ] as $slug ) {
+			$styles[ $slug ] = [
+				'slug'   => $slug,
+				'before' => [
+					'enable'  => true,
+					'content' => '"\f101"',
+				],
+			];
+		}
+		update_option( \ystandard_toolbox\Heading::OPTION_MAIN, $styles );
+
+		// 設定画面と同じように、読み込んだ見出しをそのまま保存し直す.
+		for ( $i = 0; $i < 3; $i++ ) {
+			$current = \ystandard_toolbox\Heading::get_heading_design_options();
+			$request = new \WP_REST_Request( 'POST', '/ystdtb-api/v1/update_heading_style' );
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body(
+				wp_json_encode(
+					[
+						'type'  => 'update',
+						'style' => $current['first'],
+					]
+				)
+			);
+			$instance->update_heading_style( $request );
+		}
+
+		$this->assertSame( $styles, \ystandard_toolbox\Heading::get_heading_design_options() );
+	}
 }

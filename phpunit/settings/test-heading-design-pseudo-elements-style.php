@@ -200,4 +200,58 @@ class Settings_Heading_Design_Pseudo_Elements_Style_Test extends WP_UnitTestCase
 		$this->assertEquals( '1.8em', $result['tablet']['font-size'] );
 		$this->assertEquals( '1.5em', $result['mobile']['font-size'] );
 	}
+
+	/**
+	 * 文字の content は、バックスラッシュを残したまま " で囲んで出力されることを確認.
+	 *
+	 * @dataProvider data_content_with_backslash
+	 *
+	 * @param string $content  入力した content.
+	 * @param string $expected 出力される content.
+	 */
+	public function test_parse_styles_pseudo_elements_keeps_backslash( $content, $expected ) {
+		$result = \ystandard_toolbox\Util\Styles::parse_styles_pseudo_elements(
+			[
+				'enable'  => true,
+				'content' => $content,
+			],
+			'before'
+		);
+
+		$this->assertSame( $expected, $result['desktop']['content'] );
+	}
+
+	/**
+	 * バックスラッシュを含む content と出力結果.
+	 *
+	 * @return array
+	 */
+	public function data_content_with_backslash() {
+		return [
+			'引用符あり'          => [ '"\f101"', '"\f101"' ],
+			'シングルクォート'       => [ "'\\f101'", '"\f101"' ],
+			'引用符なし'          => [ '\f101', '"\f101"' ],
+			'途中の引用符'         => [ '"a\"b"', '"a\"b"' ],
+			'末尾に余ったバックスラッシュ' => [ '"01\\"', '"01"' ],
+			'エスケープした末尾'      => [ '"01\\\\\\\\"', '"01\\\\\\\\"' ],
+			'バックスラッシュだけ'     => [ '\\', '""' ],
+		];
+	}
+
+	/**
+	 * SVGアイコンに残ったバックスラッシュは、出力時に取り除かれることを確認.
+	 */
+	public function test_parse_styles_pseudo_elements_icon_removes_backslash() {
+		$svg    = '<svg width="100" height="100"></svg>';
+		$result = \ystandard_toolbox\Util\Styles::parse_styles_pseudo_elements(
+			[
+				'enable'  => true,
+				'content' => addslashes( $svg ),
+			],
+			'before'
+		);
+
+		$this->assertSame( '""', $result['desktop']['content'] );
+		$this->assertStringContainsString( rawurlencode( $svg ), $result['desktop']['mask-image'] );
+	}
 }
