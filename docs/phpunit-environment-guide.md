@@ -24,9 +24,7 @@ yStandard シリーズ（yStandard テーマ、yStandard Blocks、yStandard Tool
   "require-dev": {
     "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
     "squizlabs/php_codesniffer": "^3.5",
-    "phpcompatibility/phpcompatibility-wp": "^2.1.3",
     "wp-coding-standards/wpcs": "^3.0",
-    "sirbrillig/phpcs-variable-analysis": "^2.8",
     "wp-phpunit/wp-phpunit": "7.1.*",
     "phpunit/phpunit": "^9.6",
     "yoast/phpunit-polyfills": "^1.1.0"
@@ -42,15 +40,12 @@ yStandard シリーズ（yStandard テーマ、yStandard Blocks、yStandard Tool
 | `yoast/phpunit-polyfills` | `^1.1.0` | PHPUnit バージョン間の互換性。WP 本体と同じ |
 | `wp-phpunit/wp-phpunit` | `7.1.*` | WordPress 7.1のコアテストライブラリ |
 | `wp-coding-standards/wpcs` | `^3.0` | WordPress コーディング規約。WP 本体と同じ |
-| `phpcompatibility/phpcompatibility-wp` | `^2.1.3` | WordPress 向け PHP 互換性チェック |
 | `dealerdirect/phpcodesniffer-composer-installer` | `^1.0` | PHPCS スタンダードの自動インストーラ |
-| `sirbrillig/phpcs-variable-analysis` | `^2.8` | 未使用変数の検出 |
 
 #### 選定理由
 
 - **PHPUnit 9.6**（10 ではない）: WordPress 本体のテスト環境と同系統に揃えるため
 - **phpunit-polyfills ^1.1.0**（2.0 ではない）: WordPress 本体・Gutenberg と同じバージョンレンジ
-- **phpcompatibility-wp**（php-compatibility ではない）: WordPress 向けの追加ルールを含む。WP 本体と同じ
 
 ### phpunit.xml.dist
 
@@ -252,7 +247,6 @@ Playground CLIは実行ごとに一時的なWordPress環境を作成するため
 - [ ] `composer.json`: `wp-phpunit/wp-phpunit` を `7.1.*` に更新
 - [ ] `composer.json`: `wp-coding-standards/wpcs` を `^3.0` に更新
 - [ ] `composer.json`: `dealerdirect/phpcodesniffer-composer-installer` を `^1.0` に更新
-- [ ] `composer.json`: `phpcompatibility/php-compatibility` を `phpcompatibility/phpcompatibility-wp` `^2.1.3` に変更
 - [ ] `package.json`: `@wp-playground/cli`をdevDependenciesへ追加
 - [ ] `package.json`: ローカルのPHPUnitを`wp-playground-cli php --auto-mount`へ変更
 - [ ] `phpunit/bootstrap.php`: Playground用の`WP_PHPUNIT__TESTS_CONFIG`を設定

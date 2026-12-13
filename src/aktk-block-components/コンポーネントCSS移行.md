@@ -7,7 +7,7 @@ aktk-block-components内のコンポーネントCSSを、各ブロックへの�
 ### 実現した内容
 
 - 共有コンポーネントCSSの重複排除（最大19ブロック分の重複 → 1回のCSS読み込み）
-- SCSS → CSS への変換（CSS Nesting + postcss-preset-envで処理）
+- SCSS → CSS への変換（CSS Nesting + postcss-nestingで処理）
 - CSSクラスプレフィックスの `aktk-component__` 統一
 - コンポーネントライブラリ内でCSS変数を自己完結（`--aktk-component--*`）
 - コンポーネントにつき1CSSファイル（`index.css`）に統一
@@ -141,7 +141,7 @@ const plugins = defaultConfig.plugins.filter( ( plugin ) => {
 ## 新規コンポーネントCSS追加時の手順
 
 1. コンポーネントディレクトリに `index.css` を作成
-2. CSS Nesting構文で記述（postcss-preset-envがフラットCSSに展開）
+2. CSS Nesting構文で記述（postcss-nestingがフラットCSSに展開）
 3. クラスプレフィックスは `aktk-component__` を使用
 4. `src/aktk-block-components/index.css` に `@import` を追加
 5. TSXファイルからCSS importは**行わない**（共有CSSとして一括配信される）

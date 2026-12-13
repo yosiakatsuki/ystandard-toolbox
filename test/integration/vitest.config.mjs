@@ -5,11 +5,11 @@
  * parse / serialize して比較する fixture-based test を実行する。
  */
 import { defineConfig } from 'vitest/config';
-import { aktkAliases, reactPlugin, rootDir } from '../vitest.shared.mjs';
+import { aktkAliases, jsxPlugin, rootDir } from '../vitest.shared.mjs';
 
 export default defineConfig( {
 	root: rootDir,
-	plugins: [ reactPlugin ],
+	plugins: [ jsxPlugin ],
 	resolve: {
 		alias: aktkAliases,
 	},
