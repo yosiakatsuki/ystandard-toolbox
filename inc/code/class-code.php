@@ -89,7 +89,7 @@ class Code {
 			return '';
 		}
 
-		return wp_unslash( $option[ $name ] );
+		return $option[ $name ];
 	}
 
 	/**
@@ -99,15 +99,11 @@ class Code {
 	 */
 	public static function get_all_code() {
 		$option = get_option( self::OPTION_NAME, null );
-		$result = [];
 		if ( ! is_array( $option ) ) {
 			return false;
 		}
-		foreach ( array_keys( $option ) as $key ) {
-			$result[ $key ] = wp_unslash( $option[ $key ] );
-		}
 
-		return $result;
+		return $option;
 	}
 
 	/**

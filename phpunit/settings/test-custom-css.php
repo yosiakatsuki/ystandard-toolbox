@@ -4,7 +4,7 @@
  *
  * 設定値（Custom_Css::OPTION_NAME 配下）→ Custom_Css の各メソッド出力を検証する。
  *
- * - get_option(): デフォルト値返却・wp_unslash
+ * - get_option(): デフォルト値返却・保存値の取得
  * - 設定 → 出力先のマッピング検証（add_front_css / add_editor_css をセットで呼ぶ）:
  *   - all のみ      → フロント・エディタの両方に出力
  *   - front のみ    → フロントのみに出力（エディタには混入しない）
@@ -85,9 +85,9 @@ class Settings_Custom_Css_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * get_option() が保存値の all / front / editor を wp_unslash 済みで返すことを確認。
+	 * get_option() が、バックスラッシュを含む all / front / editor をそのまま返すことを確認。
 	 */
-	public function test_get_option_unslashes_css_fields() {
+	public function test_get_option_returns_saved_css_fields() {
 		$this->update_option(
 			[
 				'all'    => 'a\\\'b',
@@ -97,9 +97,9 @@ class Settings_Custom_Css_Test extends WP_UnitTestCase {
 		);
 		$option = \ystandard_toolbox\Custom_Css::get_option();
 
-		$this->assertStringNotContainsString( '\\\\', $option['all'] );
-		$this->assertStringNotContainsString( '\\\\', $option['front'] );
-		$this->assertStringNotContainsString( '\\\\', $option['editor'] );
+		$this->assertSame( 'a\\\'b', $option['all'] );
+		$this->assertSame( 'c\\\'d', $option['front'] );
+		$this->assertSame( 'e\\\'f', $option['editor'] );
 	}
 
 	/**
@@ -347,5 +347,39 @@ class Settings_Custom_Css_Test extends WP_UnitTestCase {
 		$this->assertSame( \ystandard_toolbox\Api::STATUS_ERROR, $response->get_data()['status'] );
 		$saved = get_option( \ystandard_toolbox\Custom_Css::OPTION_NAME );
 		$this->assertSame( '.before {}', $saved['all'] );
+	}
+
+	/**
+	 * 入力したバックスラッシュが、保存と読み込みを繰り返しても減らないことを確認。
+	 */
+	public function test_update_option_keeps_backslashes() {
+		// 保存には権限が必要なため、管理者として実行する.
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$instance = new \ystandard_toolbox\Custom_Css();
+		$input    = [
+			'all'    => '.icon::before { content: "\f101"; }',
+			'front'  => '.sm\:flex { display: flex; }',
+			'editor' => ".quote { content: '\\\\'; }",
+		];
+		$values   = $input;
+
+		// 設定画面と同じように、読み込んだ値をそのまま保存し直す.
+		for ( $i = 0; $i < 3; $i++ ) {
+			$request = new \WP_REST_Request( 'POST', '/ystdtb/v1/update_custom_css' );
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( wp_json_encode( $values ) );
+			$response = $instance->update_option( $request );
+			$this->assertSame( \ystandard_toolbox\Api::STATUS_SUCCESS, $response->get_data()['status'] );
+
+			$values = \ystandard_toolbox\Custom_Css::get_option();
+			foreach ( $input as $key => $value ) {
+				$this->assertSame( $value, $values[ $key ] );
+			}
+		}
+
+		// 公開ページにも、入力したとおりに出力される.
+		$this->register_css_handles();
+		$instance->add_front_css();
+		$this->assertStringContainsString( 'content:"\f101"', $this->get_inline_css( \ystandard_toolbox\Config::CSS_HANDLE ) );
 	}
 }
