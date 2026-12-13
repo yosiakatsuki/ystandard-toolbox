@@ -17,6 +17,12 @@
 		margin: 0;
 	}
 }
+
+/* Swiperのdisplay: blockで、カバーの文字の配置が効かなくなるのを防ぐ */
+:where(.ystdtb-slider__container) > .wp-block-cover.swiper-slide {
+	display: flex;
+}
+
 .ystdtb-slider__slider {
 	/* Swiper 初期化前に最初のスライド以外を非表示 */
 	&:not(:where(.swiper-initialized, .is-edit)) {
