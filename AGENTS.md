@@ -206,6 +206,7 @@ src/blocks/block-library/{block}/
 - 不透明度付きの色は、可能なら `color-mix()` を使う。
 - font-size は `rem` / `em`、line-height は単位なし、letter-spacing は `em` を基本にする。
 - padding / margin / gap / border-width / box-shadow は原則 `px` を使う。
+- スタイルは `.scss` と `.css` のどちらで書いてもよい。`.scss` でも、あとから `.css` に変えやすいように、Sass の変数・mixin・関数などの独自機能は極力使わない。詳細は `docs/design-system.md` の「SCSS の書き方」を参照する。
 - SCSS のメディアクエリを新規に増やす前に、PHP 側のブレークポイント一元管理が必要な箇所か確認する。
 
 ## パスエイリアス

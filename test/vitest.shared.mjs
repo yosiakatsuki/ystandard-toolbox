@@ -2,37 +2,37 @@
  * unit / integration テストで共通の Vitest 設定
  */
 import { fileURLToPath } from 'node:url';
-import react from '@vitejs/plugin-react-swc';
+import { transformWithOxc } from 'vite';
 
 export const rootDir = fileURLToPath( new URL( '../', import.meta.url ) );
 
 /**
- * React の変換プラグイン
+ * JSX の変換プラグイン
  *
  * src には JSX を含む .js ファイルがあり、webpack では問題なく扱えるため、
  * ファイル名は変えずにテスト側で JSX として読む。
+ * tsconfig.json の jsx が preserve のため、.tsx もここで変換する。
  */
-export const reactPlugin = react( {
-	parserConfig( id ) {
+export const jsxPlugin = {
+	name: 'aktk-jsx',
+	enforce: 'pre',
+	transform( code, id ) {
 		const path = id.split( '?' )[ 0 ];
-		// TypeScript は拡張子で JSX の有無を判断する.
-		if ( /\.m?ts$/.test( path ) ) {
-			return { syntax: 'typescript', tsx: false };
-		}
-		if ( path.endsWith( '.tsx' ) ) {
-			return { syntax: 'typescript', tsx: true };
-		}
-		// プロジェクト内の .js / .jsx は JSX を含む可能性があるものとして読む.
+		// node_modules 内のファイルはそのまま Vite に任せる.
 		if (
-			/\.(jsx?|mjs)$/.test( path ) &&
-			! path.includes( '/node_modules/' )
+			! /\.(jsx?|tsx)$/.test( path ) ||
+			path.includes( '/node_modules/' )
 		) {
-			return { syntax: 'ecmascript', jsx: true };
+			return undefined;
 		}
-		// node_modules 内の .js はそのまま Vite に任せる.
-		return undefined;
+		return transformWithOxc( code, path, {
+			lang: path.endsWith( '.tsx' ) ? 'tsx' : 'jsx',
+			jsx: { runtime: 'automatic' },
+			// 型としてだけ使う import は読み込まない.
+			typescript: { onlyRemoveTypeImports: false },
+		} );
 	},
-} );
+};
 
 /**
  * src 配下のパスの別名
