@@ -41,10 +41,10 @@
 
 ### バージョン
 
-- プラグイン本体の宣言はWordPress 6.5以上・PHP 7.4以上。AGENTS.mdのWordPress 6.1表記とは異なる。
+- プラグイン本体の宣言はWordPress 7.0以上・PHP 8.3以上。
 - apiVersion 3は6.3以降、metadataのallowedBlocksは6.5以降。
 - dimensions.widthはWordPress 7.0で標準Supportsに追加された。[公式変更説明](https://make.wordpress.org/core/2026/03/15/dimensions-support-enhancements-in-wordpress-7-0/)
-- この新規ブロックは将来の幅設定も見据えてWordPress 7.0以上を対象とする。プラグイン全体の最低要件は変更しない。
+- この新規ブロックは将来の幅設定も見据えてWordPress 7.0以上を対象とする。
 - npmのWordPressパッケージによるテスト成功と、実際のWordPress上での動作確認は区別する。
 
 ## 段階的な実装方針

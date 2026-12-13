@@ -11,8 +11,8 @@ Codex、Claude Code などのエージェントはこのファイルを優先し
 yStandard Toolbox は、無料 WordPress テーマ「yStandard」を拡張する商用プラグイン。
 Gutenberg ブロック、デザイン設定、管理画面、ユーティリティ機能を提供する。
 
-- WordPress: 6.5+
-- PHP: 7.4+
+- WordPress: 7.0+
+- PHP: 8.3+
 - yStandard テーマ: 4.36.0+
 - namespace: `ystandard_toolbox`
 - 現在の主な作業文脈: v2 リリース後の保守・改善

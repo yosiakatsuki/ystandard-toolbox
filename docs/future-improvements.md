@@ -100,7 +100,7 @@ v2 リリースのブロッカーではないものをここに集約する。
 ### 注意点
 
 - `aspect-ratio` プロパティ対応: Chrome 88+, Safari 15+, Firefox 89+
-- yStandard Toolbox の動作要件は WordPress 6.1+ のため、ブラウザ互換性の問題はない
+- yStandard Toolbox の動作要件は WordPress 7.0+ のため、ブラウザ互換性の問題はない
 - v1 のスライダーで `ystdtb-ratio__inner` が `position: absolute` 前提に組まれているため、`.ystdtb-ratio__inner` 側の `position` 削除が他の表示に影響しないか念のため確認
 
 ---
