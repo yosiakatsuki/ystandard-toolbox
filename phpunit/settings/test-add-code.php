@@ -4,8 +4,8 @@
  *
  * 設定値（Code::OPTION_NAME = 'ystdtb_code' 配下）→ Code クラスの各メソッド出力を検証する。
  *
- * - get_option(): 未保存時 ''／設定済みキーの wp_unslash／未定義キーで ''
- * - get_all_code(): 未保存時 false／保存時に全キーが wp_unslash 済みの配列で返る
+ * - get_option(): 未保存時 ''／設定済みキーの保存値／未定義キーで ''
+ * - get_all_code(): 未保存時 false／保存時に全キーが保存値のまま返る
  * - add_head() / add_body_open() / add_footer():
  *   - 通常時: 設定値 + PHP_EOL を出力
  *   - 空・空白のみ: 何も出力しない
@@ -47,10 +47,9 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * 保存値を持つキーを get_option() で取得した結果が wp_unslash 済みであることを確認。
-	 * リテラル `\'` はバックスラッシュ + シングルクオート。wp_unslash でバックスラッシュが剥がれる。
+	 * get_option() が、バックスラッシュを含む保存値をそのまま返すことを確認。
 	 */
-	public function test_get_option_returns_unslashed_value() {
+	public function test_get_option_returns_saved_value() {
 		$this->set_code_option(
 			[
 				'head' => "<meta name=\\'x\\' />",
@@ -58,7 +57,7 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 		);
 		$value = \ystandard_toolbox\Code::get_option( 'head' );
 
-		$this->assertSame( "<meta name='x' />", $value );
+		$this->assertSame( "<meta name=\\'x\\' />", $value );
 	}
 
 	/**
@@ -85,9 +84,9 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * 保存値の全キーを get_all_code() が wp_unslash 済みで返すことを確認。
+	 * 保存値の全キーを get_all_code() がそのまま返すことを確認。
 	 */
-	public function test_get_all_code_returns_all_keys_unslashed() {
+	public function test_get_all_code_returns_all_saved_values() {
 		$this->set_code_option(
 			[
 				'head'       => "A\\'a",
@@ -98,9 +97,9 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 		$all = \ystandard_toolbox\Code::get_all_code();
 
 		$this->assertIsArray( $all );
-		$this->assertSame( "A'a", $all['head'] );
-		$this->assertSame( "B'b", $all['body_open'] );
-		$this->assertSame( "C'c", $all['body_close'] );
+		$this->assertSame( "A\\'a", $all['head'] );
+		$this->assertSame( "B\\'b", $all['body_open'] );
+		$this->assertSame( "C\\'c", $all['body_close'] );
 	}
 
 	/**
@@ -249,7 +248,7 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 
 	/**
 	 * add_plugin_settings() が引数配列に code キーを追加し、
-	 * 値が get_all_code() 相当（保存値の wp_unslash 済み配列）になることを確認。
+	 * 値が get_all_code() 相当（保存値の配列）になることを確認。
 	 * 既存キー（foo）が破壊されないことも併せて確認する。
 	 */
 	public function test_add_plugin_settings_appends_code_key() {
@@ -299,5 +298,38 @@ class Settings_Add_Code_Test extends WP_UnitTestCase {
 		$this->assertSame( \ystandard_toolbox\Api::STATUS_ERROR, $response->get_data()['status'] );
 		$saved = get_option( \ystandard_toolbox\Code::OPTION_NAME );
 		$this->assertSame( '<meta name="before" />', $saved['head'] );
+	}
+
+	/**
+	 * 入力したバックスラッシュが、保存と読み込みを繰り返しても減らないことを確認。
+	 */
+	public function test_update_option_keeps_backslashes() {
+		// 保存には権限が必要なため、管理者として実行する.
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$instance = new \ystandard_toolbox\Code();
+		$input    = [
+			'head'      => '<script>var pattern = /\d+/;</script>',
+			'body_open' => '<script>var path = "a\\\\b";</script>',
+		];
+		$values   = $input;
+
+		// 設定画面と同じように、読み込んだ値をそのまま保存し直す.
+		for ( $i = 0; $i < 3; $i++ ) {
+			$request = new \WP_REST_Request( 'POST', '/ystdtb/v1/update_code' );
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( wp_json_encode( $values ) );
+			$response = $instance->update_option( $request );
+			$this->assertSame( \ystandard_toolbox\Api::STATUS_SUCCESS, $response->get_data()['status'] );
+
+			$values = \ystandard_toolbox\Code::get_all_code();
+			foreach ( $input as $key => $value ) {
+				$this->assertSame( $value, $values[ $key ] );
+			}
+		}
+
+		// 公開ページにも、入力したとおりに出力される.
+		ob_start();
+		$instance->add_head();
+		$this->assertSame( $input['head'] . PHP_EOL, ob_get_clean() );
 	}
 }

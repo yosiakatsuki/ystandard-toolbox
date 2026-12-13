@@ -235,6 +235,7 @@ class Option {
 			Heading::OPTION_LEVEL,
 			Custom_Css::OPTION_NAME,
 			Code::OPTION_NAME,
+			Settings_Migration::OPTION_NAME,
 		];
 
 		foreach ( $keys as $key ) {

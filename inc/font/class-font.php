@@ -65,7 +65,7 @@ class Font {
 	 * 設定値からは除去して出力する.
 	 */
 	public function output_font_html() {
-		$option = trim( wp_unslash( Option::get_option( self::OPTION_NAME, 'html' ) ) );
+		$option = trim( Option::get_option( self::OPTION_NAME, 'html' ) );
 		if ( empty( $option ) ) {
 			return;
 		}
@@ -123,7 +123,7 @@ class Font {
 	 * @return bool
 	 */
 	private static function has_google_fonts_stylesheet() {
-		$html = trim( wp_unslash( Option::get_option( self::OPTION_NAME, 'html' ) ) );
+		$html = trim( Option::get_option( self::OPTION_NAME, 'html' ) );
 		if ( empty( $html ) ) {
 			return false;
 		}
@@ -172,7 +172,7 @@ class Font {
 	 * @return string
 	 */
 	public static function get_font_family() {
-		$family = wp_unslash( Option::get_option( self::OPTION_NAME, 'family', '' ) );
+		$family = Option::get_option( self::OPTION_NAME, 'family', '' );
 
 		return rtrim( $family, ';' );
 	}
@@ -209,7 +209,7 @@ class Font {
 	 * wp_enqueue_style で登録することで iframe 内にも読み込む.
 	 */
 	private function enqueue_editor_font_url() {
-		$html = trim( wp_unslash( Option::get_option( self::OPTION_NAME, 'html' ) ) );
+		$html = trim( Option::get_option( self::OPTION_NAME, 'html' ) );
 		if ( empty( $html ) ) {
 			return;
 		}
@@ -289,9 +289,6 @@ class Font {
 			return $default;
 		}
 		$option                     = array_merge( $default, $option );
-		$option['html']             = wp_unslash( $option['html'] );
-		$option['family']           = wp_unslash( $option['family'] );
-		$option['customFonts']      = stripslashes_deep( $option['customFonts'] );
 		$option['themeFontSetting'] = self::get_theme_font();
 
 		return $option;

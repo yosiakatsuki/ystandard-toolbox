@@ -84,9 +84,6 @@ class Custom_Css {
 				'hideNotice' => false,
 			];
 		}
-		$option['all']    = wp_unslash( $option['all'] );
-		$option['front']  = wp_unslash( $option['front'] );
-		$option['editor'] = wp_unslash( $option['editor'] );
 
 		return $option;
 	}

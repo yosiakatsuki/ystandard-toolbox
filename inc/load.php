@@ -64,6 +64,7 @@ require_once __DIR__ . '/lp/class-lp.php';
 require_once __DIR__ . '/custom-css/class-custom-css.php';
 // Migration.
 require_once __DIR__ . '/migration/class-legacy-content-search.php';
+require_once __DIR__ . '/migration/class-settings-migration.php';
 // Polyfill.
 require_once __DIR__ . '/polyfill/class-polyfill.php';
 

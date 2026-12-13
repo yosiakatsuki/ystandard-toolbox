@@ -3,7 +3,7 @@
  * フォント設定（消費側）ロジックテスト
  *
  * 設定値（Font::OPTION_NAME 配下）→ Font クラスの各メソッド出力を検証する。
- * - get_option(): デフォルト値マージ・wp_unslash・themeFontSetting 付与
+ * - get_option(): デフォルト値マージ・themeFontSetting 付与
  * - get_font_family(): 末尾セミコロン除去
  * - output_font_html(): Google Fonts preconnect の除去
  * - add_resource_hints(): preconnect 判定と Google Fonts URL 追加
@@ -101,11 +101,9 @@ class Settings_Font_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * get_option() の html / family が wp_unslash 済みで返ることを確認。
-	 * （update_option() 経由の保存ではエスケープが残らない点を担保）
+	 * get_option() が、バックスラッシュを含む html / family をそのまま返すことを確認。
 	 */
-	public function test_get_option_unslashes_html_and_family() {
-		// wp_slash 相当でバックスラッシュを混ぜた値を保存。
+	public function test_get_option_returns_saved_html_and_family() {
 		$this->update_option(
 			[
 				'html'   => 'a\\\'b',
@@ -114,8 +112,8 @@ class Settings_Font_Test extends WP_UnitTestCase {
 		);
 		$option = \ystandard_toolbox\Font::get_option();
 
-		$this->assertStringNotContainsString( '\\\\', $option['html'] );
-		$this->assertStringNotContainsString( '\\\\', $option['family'] );
+		$this->assertSame( 'a\\\'b', $option['html'] );
+		$this->assertSame( 'c\\\'d', $option['family'] );
 	}
 
 	/**
@@ -355,5 +353,38 @@ class Settings_Font_Test extends WP_UnitTestCase {
 		$this->assertSame( \ystandard_toolbox\Api::STATUS_ERROR, $response->get_data()['status'] );
 		$saved = \ystandard_toolbox\Option::get_option( \ystandard_toolbox\Font::OPTION_NAME );
 		$this->assertSame( 'serif', $saved['family'] );
+	}
+
+	/**
+	 * 入力したバックスラッシュが、保存と読み込みを繰り返しても減らないことを確認。
+	 */
+	public function test_update_option_keeps_backslashes() {
+		// 保存には権限が必要なため、管理者として実行する.
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$instance = new \ystandard_toolbox\Font();
+		$input    = [
+			'html'   => '<style>.icon::before { content: "\f101"; }</style>',
+			'family' => '"My\-Font", sans-serif',
+		];
+		$values   = $input;
+
+		// 設定画面と同じように、読み込んだ値をそのまま保存し直す.
+		for ( $i = 0; $i < 3; $i++ ) {
+			$request = new \WP_REST_Request( 'POST', '/ystdtb/v1/update_font' );
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( wp_json_encode( $values ) );
+			$response = $instance->update_option( $request );
+			$this->assertSame( \ystandard_toolbox\Api::STATUS_SUCCESS, $response->get_data()['status'] );
+
+			$values = \ystandard_toolbox\Font::get_option();
+			foreach ( $input as $key => $value ) {
+				$this->assertSame( $value, $values[ $key ] );
+			}
+		}
+
+		// 公開ページにも、入力したとおりに出力される.
+		ob_start();
+		$instance->output_font_html();
+		$this->assertSame( $input['html'] . PHP_EOL, ob_get_clean() );
 	}
 }
