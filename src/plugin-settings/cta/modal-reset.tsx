@@ -65,7 +65,7 @@ export default function ModalReset( {
 
 	/**
 	 * リセットボタンクリック時の処理
-	 * 選択された投稿タイプのCTA設定をデフォルト値にリセットする
+	 * 選択された投稿タイプの、選択中のタブの設定だけをデフォルト値にリセットする
 	 */
 	const handleResetOnClick = () => {
 		// 選択された投稿タイプのデフォルトCTA設定を取得
@@ -74,7 +74,12 @@ export default function ModalReset( {
 		const newCtaItems = {
 			...ctaItems,
 			...{
-				[ selectPostType ]: defaultCta,
+				[ selectPostType ]: {
+					// 未保存の投稿タイプは、もう片方のタブもデフォルト値で補う
+					...defaultCta,
+					...ctaItems[ selectPostType ],
+					[ selectedTab ]: defaultCta[ selectedTab ],
+				},
 			},
 		};
 		// ローカル状態を更新
