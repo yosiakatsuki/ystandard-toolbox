@@ -36,7 +36,7 @@ export function PostName( props: PostsEditProps ) {
 				value={ postNameIn ?? '' }
 				onChange={ handleOnChange }
 			/>
-			<NoticeSecondaryText className="-mt-3">
+			<NoticeSecondaryText>
 				{ __(
 					'複数指定する場合はカンマ区切りで入力してください（例: slug-1,slug-2）',
 					'ystandard-toolbox'

@@ -1,0 +1,42 @@
+.aktk-component__media-upload {
+	display: flex;
+	flex-direction: column;
+}
+
+/* 画像が未設定のときのボタン */
+.aktk-component__media-upload__select {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: auto !important;
+	min-height: 100px;
+	border: 1px solid rgb(156 163 175);
+	background-color: rgb(209 213 219) !important;
+	color: rgb(0 0 0) !important;
+
+	&:not(:focus, :hover) {
+		box-shadow: none !important;
+	}
+}
+
+/* 設定済みの画像を表示するボタン */
+.aktk-component__media-upload__replace {
+	height: auto !important;
+	padding: 0 !important;
+}
+
+.aktk-component__media-upload__media {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.aktk-component__media-upload__actions {
+	display: flex;
+	justify-content: center;
+}
+
+.aktk-component__media-upload__clear {
+	font-size: 12px !important;
+}

@@ -66,7 +66,7 @@ export function ResponsiveSpacingEdit( props: {
 		} );
 	};
 	return (
-		<ResponsiveControlGrid customClassName={ { 'md:grid-cols-3': false } }>
+		<ResponsiveControlGrid customClassName={ { 'is-horizontal': false } }>
 			<div>
 				<CustomSpacingSelectControl.CustomValue
 					label={ __( 'デスクトップ', 'ystandard-toolbox' ) }

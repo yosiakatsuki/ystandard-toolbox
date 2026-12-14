@@ -72,11 +72,7 @@ export function CustomSelectControl( props: CustomSelectControlProps ) {
 	} );
 
 	return (
-		<div
-			className={
-				'aktk-component__custom-select-control [&_*:disabled]:bg-gray-100 [&_*:disabled]:text-gray-500'
-			}
-		>
+		<div className={ 'aktk-component__custom-select-control' }>
 			<WPCustomSelectControl
 				label={ label }
 				options={ selectOptions }

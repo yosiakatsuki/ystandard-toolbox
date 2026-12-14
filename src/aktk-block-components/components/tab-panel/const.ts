@@ -1,1 +1,1 @@
-export const TAB_CLASS = 'h-auto py-2 text-fz-xs';
+export const TAB_CLASS = 'aktk-component__responsive-select-tab__tab';

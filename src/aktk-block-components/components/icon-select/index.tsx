@@ -38,16 +38,16 @@ export function IconSelect( props: IconSelectProps ) {
 				{ label && <div>{ label }</div> }
 
 				<div
-					className={ 'flex items-center gap-4' }
+					className={ 'aktk-component__icon-select__control' }
 					// @ts-expect-error
 					ref={ setPopoverAnchor }
 				>
-					<div className="aktk-component__icon-preview flex aspect-square size-8 items-center justify-center bg-gray-300">
+					<div className="aktk-component__icon-preview">
 						<PreviewIcon icon={ icon } />
 					</div>
 					<Button
 						variant={ 'secondary' }
-						className="h-8"
+						className="aktk-component__icon-select__open"
 						onClick={ () => {
 							if ( isOpen ) {
 								return;
@@ -78,25 +78,23 @@ export function IconSelect( props: IconSelectProps ) {
 					<Popover
 						anchor={ popoverAnchor }
 						position={ 'top right' }
-						className={
-							'aktk-component__icon-select__popover min-w-[300px]'
-						}
+						className={ 'aktk-component__icon-select__popover' }
 						onClose={ () => {
 							setTimeout( () => {
 								setIsOpen( false );
 							}, 150 );
 						} }
 					>
-						<div className="px-2 pt-2">
-							<div className="mb-2 flex items-center justify-between">
-								<h3 className="m-0 text-fz-xs font-bold">
+						<div className="aktk-component__icon-select__head">
+							<div className="aktk-component__icon-select__title-row">
+								<h3 className="aktk-component__icon-select__title">
 									{ __(
 										'アイコン選択',
 										'ystandard-toolbox'
 									) }
 								</h3>
 								<Button
-									className="!p-0 text-current hover:text-current focus:text-current"
+									className="aktk-component__icon-select__close"
 									onClick={ () => {
 										setIsOpen( false );
 									} }
@@ -116,8 +114,8 @@ export function IconSelect( props: IconSelectProps ) {
 								) }
 							/>
 						</div>
-						<div className="max-h-[200px] overflow-y-scroll p-1">
-							<div className="m-1">
+						<div className="aktk-component__icon-select__body">
+							<div className="aktk-component__icon-select__body-inner">
 								<IconButtons
 									icon={ icon }
 									onChange={ onChange }
@@ -137,11 +135,7 @@ function PreviewIcon( { icon }: { icon: string } ) {
 		<SvgIcon
 			name={ icon }
 			fallback={
-				<div
-					className={
-						'flex aspect-[1/1] w-[24px] items-center justify-center'
-					}
-				>
+				<div className={ 'aktk-component__icon-preview__fallback' }>
 					...
 				</div>
 			}
@@ -170,7 +164,7 @@ function IconButtons( props: IconButtonsProps ) {
 
 	const Content = useMemo( () => {
 		return (
-			<div className="aktk-component__icon-select__icon-list grid grid-cols-5 gap-2">
+			<div className="aktk-component__icon-select__icon-list">
 				{ icons.map( ( item ) => {
 					const variant =
 						icon === item.name ? 'primary' : 'secondary';
@@ -179,7 +173,9 @@ function IconButtons( props: IconButtonsProps ) {
 							key={ item.name }
 							variant={ variant }
 							onClick={ () => handleOnChange( item.name ) }
-							className={ 'flex items-center justify-center' }
+							className={
+								'aktk-component__icon-select__icon-button'
+							}
 						>
 							<PreviewIcon icon={ item.name } />
 						</Button>

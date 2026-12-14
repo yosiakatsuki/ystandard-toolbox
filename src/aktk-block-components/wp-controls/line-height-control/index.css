@@ -1,0 +1,15 @@
+.aktk-component__line-height-control {
+	max-width: 150px;
+
+	& div {
+		width: auto;
+	}
+
+	& .components-input-control__input {
+		height: 40px !important;
+
+		&::placeholder {
+			color: transparent;
+		}
+	}
+}

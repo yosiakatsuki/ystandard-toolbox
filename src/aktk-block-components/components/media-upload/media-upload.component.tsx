@@ -74,9 +74,7 @@ function MediaUploadRender(
 	if ( ! id && ! url ) {
 		return (
 			<Button
-				className={
-					'flex !h-auto min-h-[100px] w-full items-center justify-center border border-solid border-gray-400 !bg-gray-300 !text-black [&:not(:focus,:hover)]:!shadow-none'
-				}
+				className={ 'aktk-component__media-upload__select' }
 				variant="secondary"
 				onClick={ open }
 			>
@@ -87,8 +85,11 @@ function MediaUploadRender(
 
 	// 画像が設定されている場合.
 	return (
-		<div className={ 'flex flex-col' }>
-			<Button onClick={ open } className={ '!h-auto !p-0' }>
+		<div className={ 'aktk-component__media-upload' }>
+			<Button
+				onClick={ open }
+				className={ 'aktk-component__media-upload__replace' }
+			>
 				<MediaPreview
 					type={ type }
 					url={ url }
@@ -96,10 +97,10 @@ function MediaUploadRender(
 					className={ props.previewClassName }
 				/>
 			</Button>
-			<div className={ 'flex justify-center' }>
+			<div className={ 'aktk-component__media-upload__actions' }>
 				<Button
 					onClick={ onClear }
-					className={ '!text-fz-xs' }
+					className={ 'aktk-component__media-upload__clear' }
 					isDestructive
 				>
 					{ clearLabel || DEFAULT_CLEAR_LABEL }
@@ -117,14 +118,14 @@ function MediaPreview( props: MediaObject & { className?: string } ) {
 		>
 			{ type === 'image' && (
 				<img
-					className={ 'block h-auto max-w-full' }
+					className={ 'aktk-component__media-upload__media' }
 					src={ url }
 					alt={ alt }
 				/>
 			) }
 			{ type === 'video' && (
 				<video
-					className={ 'block h-auto max-w-full' }
+					className={ 'aktk-component__media-upload__media' }
 					muted
 					controls={ true }
 					src={ url }

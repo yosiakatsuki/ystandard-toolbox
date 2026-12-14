@@ -89,7 +89,7 @@ export function ResponsiveSpacingSelect( props: ResponsiveSpacingSelectProps ) {
 									variant={ 'secondary' }
 									isDestructive
 									className={
-										'mt-2 w-full justify-center text-center'
+										'aktk-component__responsive-spacing-select__reset'
 									}
 								>
 									リセット
@@ -159,9 +159,12 @@ export function ResponsiveSpacingSelectControl(
 		} );
 	};
 
-	const gridClassName = classnames( 'grid grid-cols-1 gap-4', {
-		'gap-4 md:grid-cols-3': 'horizontal' === responsiveControlStyle,
-	} );
+	const gridClassName = classnames(
+		'aktk-component__responsive-spacing-select__grid',
+		{
+			'is-horizontal': 'horizontal' === responsiveControlStyle,
+		}
+	);
 
 	const labelClassName = classnames(
 		'aktk-component__responsive-spacing-select-label'
@@ -210,7 +213,9 @@ export function ResponsiveSpacingSelectControl(
 					size={ 'small' }
 					variant={ 'secondary' }
 					isDestructive
-					className={ 'mt-2 w-full justify-center text-center' }
+					className={
+						'aktk-component__responsive-spacing-select__reset'
+					}
 				>
 					リセット
 				</Button>

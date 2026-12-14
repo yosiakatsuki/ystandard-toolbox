@@ -45,3 +45,21 @@
 		}
 	}
 }
+
+.aktk-component__button-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.aktk-component__button-grid__button {
+	justify-content: center;
+	text-align: center;
+}
+
+/* アイコンと文字を並べるボタンの中身 */
+.aktk-component__button-content {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}

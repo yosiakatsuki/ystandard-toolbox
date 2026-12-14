@@ -55,7 +55,7 @@ export default function ColorDropdownWrapper( {
 					onClick: onToggle,
 					className: classnames(
 						'block-editor-panel-color-gradient-settings__dropdown',
-						'border border-solid border-gray-300',
+						'aktk-component__color-dropdown__toggle',
 						{ 'is-open': isOpen }
 					),
 					'aria-expanded': isOpen,
@@ -78,7 +78,7 @@ export default function ColorDropdownWrapper( {
 			renderToggle={ renderToggle( { colorValue, label } ) }
 			renderContent={ () => (
 				<DropdownContentWrapper paddingSize="none">
-					<div className="block-editor-color-gradient-control__panel w-[260px] p-4">
+					<div className="block-editor-color-gradient-control__panel aktk-component__color-dropdown__content">
 						{ children }
 					</div>
 				</DropdownContentWrapper>

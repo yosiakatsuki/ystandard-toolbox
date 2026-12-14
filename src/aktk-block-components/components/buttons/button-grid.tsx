@@ -20,12 +20,12 @@ export function ButtonGrid( props: ButtonGridProps ) {
 		onChange( value );
 	};
 	return (
-		<div className="grid grid-cols-2 gap-2">
+		<div className="aktk-component__button-grid">
 			{ buttons.map( ( button ) => {
 				const isActive = button.value === current;
 				return (
 					<Button
-						className={ 'justify-center text-center' }
+						className={ 'aktk-component__button-grid__button' }
 						key={ button.value }
 						onClick={ () => handleOnClick( button.value ) }
 						variant={ isActive ? 'primary' : 'secondary' }

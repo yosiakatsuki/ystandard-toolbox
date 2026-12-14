@@ -1,13 +1,18 @@
 /* コンポーネントCSS */
 @import "./components/alignment-control/index.css";
+@import "./components/box-shadow-control/index.css";
 @import "./components/buttons/index.css";
 @import "./components/color-pallet-control/index.css";
 @import "./components/custom-font-size-picker/index.css";
+@import "./components/custom-size-control/index.css";
 @import "./components/custom-spacing-select/index.css";
 @import "./components/custom-select-control/index.css";
 @import "./components/icon-control/index.css";
 @import "./components/icon-select/index.css";
 @import "./components/link-control/index.css";
+@import "./components/manual-link/index.css";
+@import "./components/media-upload/index.css";
+@import "./components/modal/index.css";
 @import "./components/notice/index.css";
 @import "./components/responsive-font-size-control/index.css";
 @import "./components/responsive-size-panel/index.css";
@@ -19,6 +24,11 @@
 @import "./components/text-control/stretch-text-control/index.css";
 @import "./components/toast-message/index.css";
 @import "./components/toggle-group/index.css";
+@import "./components/url-input/index.css";
+
+/* wp-controls CSS */
+@import "./wp-controls/input-control/index.css";
+@import "./wp-controls/line-height-control/index.css";
 
 /* コンポーネント共通CSS変数 */
 :root {

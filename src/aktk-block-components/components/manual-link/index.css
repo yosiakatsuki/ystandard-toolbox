@@ -1,0 +1,6 @@
+.aktk-component__manual-link {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-size: 12px;
+}

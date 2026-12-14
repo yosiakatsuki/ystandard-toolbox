@@ -105,7 +105,7 @@ export function Modal( props: ModalProps ) {
 					shouldCloseOnClickOutside={ false }
 				>
 					<div>{ children }</div>
-					<div className={ 'mt-4 flex justify-end gap-4' }>
+					<div className={ 'aktk-component__modal__actions' }>
 						{ actionButtons }
 					</div>
 				</WPModal>

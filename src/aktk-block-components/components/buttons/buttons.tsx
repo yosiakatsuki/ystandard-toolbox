@@ -144,7 +144,7 @@ export function AddButton( props: AktkButtonProps ) {
 	const buttonContent = children ? children : text;
 	return (
 		<PrimaryButton { ...buttonProps }>
-			<span className={ 'flex items-center gap-1' }>
+			<span className={ 'aktk-component__button-content' }>
 				<WPIcon icon={ plusCircle } size={ iconSize } />
 				<>{ buttonContent }</>
 			</span>
@@ -157,7 +157,7 @@ export function IconButton( props: AktkButtonProps ) {
 	const buttonContent = children ? children : text;
 	return (
 		<PrimaryButton { ...buttonProps }>
-			<span className={ 'flex items-center gap-1' }>
+			<span className={ 'aktk-component__button-content' }>
 				<WPIcon icon={ plusCircle } size={ iconSize } />
 				<>{ buttonContent }</>
 			</span>

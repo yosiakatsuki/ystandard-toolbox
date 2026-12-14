@@ -92,7 +92,7 @@ export default function ListContainer( {
 	};
 	return (
 		<>
-			<NoticeSecondaryText className="mb-4 mt-0">
+			<NoticeSecondaryText className="mb-4">
 				{ TAB_NOTE[ tabName ] }
 			</NoticeSecondaryText>
 			<DragDropContext onDragEnd={ handleOnDragEnd }>

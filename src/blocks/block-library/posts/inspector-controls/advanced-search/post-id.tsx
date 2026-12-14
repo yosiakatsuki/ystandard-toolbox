@@ -36,7 +36,7 @@ export function PostId( props: PostsEditProps ) {
 				value={ postIn ?? '' }
 				onChange={ handleOnChange }
 			/>
-			<NoticeSecondaryText className="-mt-3">
+			<NoticeSecondaryText>
 				{ __(
 					'複数指定する場合はカンマ区切りで入力してください（例: 1,2,3）',
 					'ystandard-toolbox'

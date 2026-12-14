@@ -20,6 +20,14 @@
 }
 
 .aktk-component__icon-preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	aspect-ratio: 1 / 1;
+	background-color: rgb(209 213 219);
+
 	& .ys-icon {
 		max-height: 100%;
 		max-width: 100%;
@@ -42,4 +50,75 @@
 	& .components-popover__content {
 		width: 100%;
 	}
+}
+
+.aktk-component__icon-select__control {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.aktk-component__icon-preview__fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	aspect-ratio: 1 / 1;
+}
+
+.aktk-component__icon-select__open {
+	height: 2rem;
+}
+
+.aktk-component__icon-select__popover {
+	min-width: 300px;
+}
+
+.aktk-component__icon-select__head {
+	padding: 0.5rem 0.5rem 0;
+}
+
+.aktk-component__icon-select__title-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 0.5rem;
+}
+
+.aktk-component__icon-select__title {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.aktk-component__icon-select__close {
+	padding: 0 !important;
+	color: currentcolor;
+
+	&:hover,
+	&:focus {
+		color: currentcolor;
+	}
+}
+
+.aktk-component__icon-select__body {
+	max-height: 200px;
+	padding: 0.25rem;
+	overflow-y: scroll;
+}
+
+.aktk-component__icon-select__body-inner {
+	margin: 0.25rem;
+}
+
+.aktk-component__icon-select__icon-list {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.aktk-component__icon-select__icon-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }

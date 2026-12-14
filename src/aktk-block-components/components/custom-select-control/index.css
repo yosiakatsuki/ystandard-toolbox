@@ -6,3 +6,8 @@
 		}
 	}
 }
+
+.aktk-component__custom-select-control *:disabled {
+	background-color: rgb(243 244 246);
+	color: rgb(107 114 128);
+}

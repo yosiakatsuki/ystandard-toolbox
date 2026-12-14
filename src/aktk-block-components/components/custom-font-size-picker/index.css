@@ -4,3 +4,26 @@
 		border-bottom: 1px solid rgb(243 244 246);
 	}
 }
+
+.aktk-component__custom-size-input-panel__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.5rem;
+
+	&:where(.is-horizontal) {
+		gap: 1rem;
+	}
+}
+
+.aktk-component__custom-size-input-panel__reset {
+	justify-content: center;
+	width: 100%;
+	margin-top: 0.5rem;
+	text-align: center;
+}
+
+@media (min-width: 768px) {
+	.aktk-component__custom-size-input-panel__grid:where(.is-horizontal) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}

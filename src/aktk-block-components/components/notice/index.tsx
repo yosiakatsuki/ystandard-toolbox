@@ -10,7 +10,7 @@ export function Notice( props: NoticeProps ) {
 	const baseClassName = 'aktk-notice';
 
 	const { children, className, style } = props;
-	const noticeClass = classNames( baseClassName, 'text-justify', className );
+	const noticeClass = classNames( baseClassName, className );
 	const noticeStyle = {
 		...style,
 	};
@@ -28,7 +28,7 @@ export function NoticeText( props: NoticeProps ) {
 	const baseClassName = 'aktk-notice--text';
 
 	const { children, className, style } = props;
-	const noticeClass = classNames( baseClassName, 'text-justify', className );
+	const noticeClass = classNames( baseClassName, className );
 	const noticeStyle = {
 		...style,
 	};
@@ -48,7 +48,7 @@ export function NoticeInfo( props: NoticeProps ) {
 		<Notice
 			{ ...otherProps }
 			className={ classNames(
-				'bg-aktk-bg-blue text-aktk-text-blue',
+				'aktk-component__notice--info',
 				className
 			) }
 		/>
@@ -61,7 +61,7 @@ export function NoticeWarning( props: NoticeProps ) {
 		<Notice
 			{ ...otherProps }
 			className={ classNames(
-				'mt-1 bg-aktk-bg-yellow text-fz-xxs text-aktk-text-yellow',
+				'aktk-component__notice--warning',
 				className
 			) }
 		/>
@@ -74,7 +74,7 @@ export function NoticeWarningText( props: NoticeProps ) {
 		<NoticeText
 			{ ...otherProps }
 			className={ classNames(
-				'mt-1 text-fz-xxs text-aktk-text-yellow',
+				'aktk-component__notice--warning-text',
 				className
 			) }
 		/>
@@ -87,7 +87,7 @@ export function NoticeSecondary( props: NoticeProps ) {
 		<Notice
 			{ ...otherProps }
 			className={ classNames(
-				'mt-1 bg-aktk-bg-gray text-fz-xxs text-aktk-text-gray',
+				'aktk-component__notice--secondary',
 				className
 			) }
 		/>
@@ -100,7 +100,7 @@ export function NoticeSecondaryText( props: NoticeProps ) {
 		<NoticeText
 			{ ...otherProps }
 			className={ classNames(
-				'mt-1 text-fz-xxs text-aktk-text-gray',
+				'aktk-component__notice--secondary-text',
 				className
 			) }
 		/>
