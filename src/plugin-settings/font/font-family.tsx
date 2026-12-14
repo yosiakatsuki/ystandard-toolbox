@@ -66,7 +66,7 @@ export default function FontFamily(): JSX.Element {
 						onChange={ handleOnChange }
 						placeholder={ placeholder }
 						id="font-family-input"
-						className="w-full !max-w-full"
+						className="ystdtb-settings-font__input"
 					/>
 					<NoticeSecondaryText>
 						{ __(
@@ -99,7 +99,7 @@ export default function FontFamily(): JSX.Element {
 								'ystandard-toolbox'
 							) }
 						</NoticeSecondaryText>
-						<div className="mt-4">
+						<div className="ystdtb-settings-font__copy">
 							<SecondaryButton
 								isSmall
 								onClick={ handleOnClickCopyFontFamily }

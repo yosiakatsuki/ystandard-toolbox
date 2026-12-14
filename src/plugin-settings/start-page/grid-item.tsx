@@ -45,9 +45,7 @@ export default function GridItem( {
 			) }
 			<h3>{ name }</h3>
 			{ icon && (
-				<div className="flex justify-center text-4xl text-aktk-blue">
-					{ icon() }
-				</div>
+				<div className="aktk-settings-start-page__icon">{ icon() }</div>
 			) }
 			<div className="aktk-settings-start-page__grid-text">
 				{ description.split( /<br\s*\/?>/ ).map( ( text, i, arr ) => (

@@ -62,7 +62,7 @@ export default function PostTypeSelector(): JSX.Element {
 	};
 
 	return (
-		<div className="mb-4">
+		<div className="ystdtb-settings-cta__post-type">
 			<CustomSelectControl
 				label={ '投稿タイプ' }
 				options={ postTypes }

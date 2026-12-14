@@ -92,7 +92,7 @@ export default function ListContainer( {
 	};
 	return (
 		<>
-			<NoticeSecondaryText className="mb-4">
+			<NoticeSecondaryText className="ystdtb-settings-cta__note">
 				{ TAB_NOTE[ tabName ] }
 			</NoticeSecondaryText>
 			<DragDropContext onDragEnd={ handleOnDragEnd }>

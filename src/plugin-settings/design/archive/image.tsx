@@ -97,7 +97,7 @@ export default function Image( {
 					) }
 					id={ 'default-image' }
 				>
-					<NoticeSecondaryText className="mb-1">
+					<NoticeSecondaryText className="ystdtb-settings-design__note">
 						{ __(
 							'投稿一覧でアイキャッチ画像がなかった場合に表示される画像の設定',
 							'ystandard-toolbox'
@@ -115,7 +115,7 @@ export default function Image( {
 					id={ 'ratio' }
 					isFullWidth
 				>
-					<NoticeSecondaryText className="mb-1">
+					<NoticeSecondaryText className="ystdtb-settings-design__note">
 						{ __(
 							'投稿一覧ページ画像の縦横比の設定',
 							'ystandard-toolbox'
@@ -126,7 +126,7 @@ export default function Image( {
 							'ystandard-toolbox'
 						) }
 					</NoticeSecondaryText>
-					<div className="mt-4 grid grid-cols-1 gap-4">
+					<div className="ystdtb-settings-design__image-ratio">
 						<PluginSettingsBaseControl>
 							<CustomSelectControl
 								label={ __(

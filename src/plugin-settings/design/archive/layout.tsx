@@ -79,7 +79,7 @@ export default function Layout( {
 					) }
 					id={ 'desktop-tablet' }
 				>
-					<div className="flex gap-2">
+					<div className="ystdtb-settings-design__layout-buttons">
 						{ LAYOUT_TYPES.map( ( item ) => {
 							return (
 								<div key={ item.name }>
@@ -108,7 +108,7 @@ export default function Layout( {
 					label={ __( 'モバイル', 'ystandard-toolbox' ) }
 					id={ 'mobile' }
 				>
-					<div className="flex gap-2">
+					<div className="ystdtb-settings-design__layout-buttons">
 						{ LAYOUT_TYPES.map( ( item ) => {
 							return (
 								<div key={ item.name }>
@@ -127,7 +127,7 @@ export default function Layout( {
 							);
 						} ) }
 					</div>
-					<div className="mt-2">
+					<div className="ystdtb-settings-design__layout-clear">
 						<DestructiveButton
 							onClick={ () => {
 								handleOnChangeMobileLayout( {

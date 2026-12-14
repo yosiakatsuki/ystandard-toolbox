@@ -37,7 +37,7 @@ export default function WPCustomCss(): JSX.Element | null {
 	};
 
 	return (
-		<NoticeWarning className="mb-6 pb-4">
+		<NoticeWarning className="ystdtb-settings-custom-css__notice">
 			<p>
 				<strong>
 					{ __(
@@ -58,7 +58,7 @@ export default function WPCustomCss(): JSX.Element | null {
 					'ystandard-toolbox'
 				) }
 			</p>
-			<div className="mt-4">
+			<div className="ystdtb-settings-custom-css__hide-notice">
 				<ToggleControl
 					className="ystdtb-settings-custom-css__hide-notice-toggle"
 					label={ __(

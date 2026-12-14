@@ -24,36 +24,38 @@ export default function AppContainer( props: AppContainerProps ) {
 		height: '100%',
 	};
 	return (
-		<div className="relative text-base">
-			<div className="bg-aktk-blue p-5">
-				<div className="ystdtb-app-container__title flex items-end justify-between text-white">
-					<h1 className="text-2xl text-white">
-						<span className="font-bold">{ title }</span>
+		<div className="ystdtb-app-container">
+			<div className="ystdtb-app-container__header">
+				<div className="ystdtb-app-container__title">
+					<h1 className="ystdtb-app-container__heading">
+						<span className="ystdtb-app-container__heading-text">
+							{ title }
+						</span>
 					</h1>
 					<div className="">
 						{ manual && <ManualLink path={ manual } /> }
-						<div className="font-orbitron text-sm">
+						<div className="ystdtb-app-container__brand">
 							yStandard Toolbox
 						</div>
 					</div>
 				</div>
 			</div>
-			<div className={ 'px-5 py-8' }>{ children }</div>
+			<div className={ 'ystdtb-app-container__content' }>
+				{ children }
+			</div>
 			{ loading && (
 				<div
-					className={
-						'absolute left-0 top-0 z-10 flex w-full items-center justify-center'
-					}
+					className={ 'ystdtb-app-container__loading' }
 					style={ loadingPanelStyle }
 				>
 					<div
-						className={
-							'absolute z-10 h-full w-full bg-white opacity-80'
-						}
+						className={ 'ystdtb-app-container__loading-overlay' }
 					/>
-					<div className={ 'relative z-20' }>
+					<div className={ 'ystdtb-app-container__loading-icon' }>
 						{ /* @ts-ignore */ }
-						<Spinner className={ 'scale-150' } />
+						<Spinner
+							className={ 'ystdtb-app-container__spinner' }
+						/>
 					</div>
 				</div>
 			) }

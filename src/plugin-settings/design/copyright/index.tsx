@@ -151,19 +151,18 @@ export default function Copyright( { tab }: CopyrightProps ): JSX.Element {
 						value={ sectionSettings.copyright || '' }
 						onChange={ handleCopyrightOnChange }
 					/>
-					<NoticeSecondaryText className="mt-2 text-sm">
+					<NoticeSecondaryText className="ystdtb-settings-design__copyright-note">
 						※次のHTMLタグが使用できます。<code>a</code>,
 						<code>strong</code>,<code>span</code>,<code>br</code>
 						<br />
 						※本文内に以下の文字を入力すると、表示時にそれぞれ変換されます。
-						<ul className="list-disc list-inside mt-1">
+						<ul className="ystdtb-settings-design__copyright-list">
 							<li>{ '{year}' } : 現在の年</li>
 							<li>{ '{site}' } : サイト名</li>
 							<li>{ '{url}' } : サイトURL</li>
 						</ul>
 					</NoticeSecondaryText>
 					<DestructiveButton
-						className="text-fz-xxs"
 						isSmall
 						onClick={ handleClearSettings }
 						text={ __(

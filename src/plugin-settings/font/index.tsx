@@ -26,6 +26,7 @@ import AppContainer from '@aktk/plugin-settings/components/app-container';
 import { getPluginSettings } from '@aktk/plugin-settings/utils/setting';
 import Html from './html';
 import FontFamily from './font-family';
+import './_index.scss';
 
 /**
  * フォント設定のコンテキスト型定義
@@ -114,7 +115,7 @@ export default function Font(): JSX.Element {
 				<Html />
 				<FontFamily />
 			</FontContext.Provider>
-			<div className="mt-4 flex justify-between">
+			<div className="ystdtb-app-container__actions">
 				<PrimaryButton
 					onClick={ handleOnClickUpdate }
 					disabled={ isUpdate }

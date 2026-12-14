@@ -92,7 +92,7 @@ export default function Code(): JSX.Element {
 				{ ( tab ) => {
 					const cssTab = tab as CssTab;
 					return (
-						<div className="space-y-4">
+						<div className="ystdtb-settings-custom-css__editor">
 							<NoticeSecondaryText>
 								{ getHelp( cssTab.name ) }
 							</NoticeSecondaryText>
