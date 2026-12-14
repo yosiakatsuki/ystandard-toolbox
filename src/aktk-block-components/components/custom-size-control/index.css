@@ -1,0 +1,36 @@
+.aktk-component__custom-size-control__normal {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.aktk-component__custom-size-control__input {
+	width: 100%;
+	margin-bottom: 0 !important;
+}
+
+.aktk-component__custom-size-control__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.5rem;
+}
+
+.aktk-component__custom-size-control__reset {
+	justify-content: center;
+	width: 100%;
+	margin-top: 0.5rem;
+	text-align: center;
+	white-space: nowrap;
+
+	&:where(.is-horizontal) {
+		width: auto;
+		margin-top: 0;
+	}
+}
+
+@media (min-width: 768px) {
+	.aktk-component__custom-size-control__grid:where(.is-horizontal) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+}

@@ -19,7 +19,7 @@ export function ManualLink( props: ManualLinkProps ) {
 
 	return (
 		<a
-			className={ 'flex items-center gap-1 text-fz-xs' }
+			className={ 'aktk-component__manual-link' }
 			href={ url }
 			target={ target }
 		>

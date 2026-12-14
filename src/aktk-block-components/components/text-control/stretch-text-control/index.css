@@ -29,3 +29,8 @@
 	z-index: -1;
 	white-space: nowrap !important;
 }
+
+.aktk-component-stretch-text-control__wrap {
+	position: relative;
+	display: inline-flex;
+}

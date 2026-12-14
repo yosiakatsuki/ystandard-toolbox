@@ -118,7 +118,7 @@ export function URLInput( props: URLInputProps ) {
 
 	return (
 		<WPURLInput
-			className="min-w-[100px]"
+			className="aktk-component__url-input"
 			value={ value }
 			onChange={ handleChange }
 			disableSuggestions={ disableSuggestions }

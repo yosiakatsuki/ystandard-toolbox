@@ -25,7 +25,7 @@ export function StretchTextControl( props: StretchTextControlProps ) {
 	);
 	const dummyText = value || placeholder || ' ';
 	return (
-		<div className="relative inline-flex">
+		<div className="aktk-component-stretch-text-control__wrap">
 			<div
 				className={ dummyTextClass }
 				style={ style }

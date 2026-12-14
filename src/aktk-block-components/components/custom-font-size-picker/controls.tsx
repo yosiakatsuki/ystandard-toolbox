@@ -181,9 +181,12 @@ export function CustomSizeInputPanel( props: {
 		} );
 	};
 
-	const gridClassName = classnames( 'grid grid-cols-1 gap-2', {
-		'gap-4 md:grid-cols-3': 'horizontal' === responsiveControlStyle,
-	} );
+	const gridClassName = classnames(
+		'aktk-component__custom-size-input-panel__grid',
+		{
+			'is-horizontal': 'horizontal' === responsiveControlStyle,
+		}
+	);
 
 	return (
 		<div>
@@ -231,7 +234,9 @@ export function CustomSizeInputPanel( props: {
 					size={ 'small' }
 					variant={ 'secondary' }
 					isDestructive
-					className={ 'mt-2 w-full justify-center text-center' }
+					className={
+						'aktk-component__custom-size-input-panel__reset'
+					}
 				>
 					リセット
 				</Button>

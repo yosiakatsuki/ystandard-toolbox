@@ -19,3 +19,26 @@
 		}
 	}
 }
+
+.aktk-component__responsive-select-tab__tab {
+	height: auto;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	font-size: 12px;
+}
+
+.aktk-component__responsive-select-tab__content {
+	padding-top: 1rem;
+}
+
+.aktk-component__responsive-control-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
+@media (min-width: 768px) {
+	.aktk-component__responsive-control-grid:where(.is-horizontal) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}

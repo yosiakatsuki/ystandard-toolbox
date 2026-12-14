@@ -1,3 +1,9 @@
+.aktk-responsive-font-size-control {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
 .aktk-responsive-font-size-control
 	.components-font-size-picker__header
 	> .components-base-control__label {

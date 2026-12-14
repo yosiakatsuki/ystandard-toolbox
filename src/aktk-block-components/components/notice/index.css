@@ -8,3 +8,35 @@
 	padding: 0.5em 1em;
 	border-radius: 0.5em;
 }
+
+.aktk-notice,
+.aktk-notice--text {
+	text-align: justify;
+}
+
+.aktk-component__notice--info {
+	background-color: rgb(183 215 253);
+	color: rgb(6 102 158);
+}
+
+.aktk-component__notice--warning,
+.aktk-component__notice--warning-text {
+	margin-top: 0.25rem;
+	color: rgb(225 151 14);
+	font-size: 10px;
+}
+
+.aktk-component__notice--warning {
+	background-color: rgb(255 244 194);
+}
+
+.aktk-component__notice--secondary,
+.aktk-component__notice--secondary-text {
+	margin-top: 0.25rem;
+	color: rgb(152 158 161);
+	font-size: 10px;
+}
+
+.aktk-component__notice--secondary {
+	background-color: rgb(236 237 240);
+}

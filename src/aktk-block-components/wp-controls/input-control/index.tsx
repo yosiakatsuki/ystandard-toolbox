@@ -30,7 +30,7 @@ export default function InputControl( props: InputControlProps ) {
 	} = props;
 
 	const classes = classNames( className, {
-		'[&_input]:!bg-gray-50': readOnly,
+		'aktk-component__input-control--readonly': readOnly,
 	} );
 
 	return (

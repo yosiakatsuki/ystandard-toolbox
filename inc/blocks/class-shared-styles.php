@@ -59,7 +59,8 @@ class Shared_Styles {
 		wp_register_style(
 			self::AKTK_COMPONENTS_EDITOR_HANDLE,
 			YSTDTB_URL . '/build/shared/aktk-components-editor.css',
-			[],
+			// WordPress標準の部品のスタイルを上書きできるように、wp-componentsより後に読み込む.
+			[ 'wp-components' ],
 			filemtime( $css_path )
 		);
 	}

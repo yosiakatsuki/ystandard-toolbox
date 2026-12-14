@@ -8,7 +8,7 @@ interface LineHeightControlProps {
 export default function LineHeightControl( props: LineHeightControlProps ) {
 	const { value, onChange } = props;
 	return (
-		<div className="max-w-[150px] [&_.components-input-control__input]:!h-[40px] [&_.components-input-control__input]:placeholder:text-transparent [&_div]:w-auto">
+		<div className="aktk-component__line-height-control">
 			<WPLineHeightControl
 				value={ value }
 				onChange={ onChange }

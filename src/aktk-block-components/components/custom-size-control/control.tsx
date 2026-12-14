@@ -123,10 +123,10 @@ export function NormalSizeEdit( props: {
 		onChange( newValue );
 	};
 	return (
-		<div className={ 'flex items-center gap-2' }>
+		<div className={ 'aktk-component__custom-size-control__normal' }>
 			<IconUnitControl
 				// @ts-ignore.
-				className={ '!mb-0 w-full' }
+				className={ 'aktk-component__custom-size-control__input' }
 				unitType={ 'size' }
 				value={ value }
 				onChange={ handleOnChange }
@@ -171,9 +171,12 @@ export function ResponsiveSizeEdit( props: ResponsiveSizeEditProps ) {
 		} );
 	};
 
-	const gridClasses = classnames( 'grid grid-cols-1 gap-2', {
-		'md:grid-cols-3 md:gap-4': 'horizontal' === responsiveControlStyle,
-	} );
+	const gridClasses = classnames(
+		'aktk-component__custom-size-control__grid',
+		{
+			'is-horizontal': 'horizontal' === responsiveControlStyle,
+		}
+	);
 
 	return (
 		<div>
@@ -242,10 +245,9 @@ function ResetButton( props: { onClick: () => void; isHorizontal?: boolean } ) {
 	const { onClick, isHorizontal = false } = props;
 
 	const buttonClass = classnames(
-		'justify-center whitespace-nowrap text-center',
+		'aktk-component__custom-size-control__reset',
 		{
-			'mt-2 w-full': ! isHorizontal,
-			'w-auto': isHorizontal,
+			'is-horizontal': isHorizontal,
 		}
 	);
 

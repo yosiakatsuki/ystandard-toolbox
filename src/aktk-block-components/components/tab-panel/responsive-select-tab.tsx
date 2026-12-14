@@ -49,7 +49,11 @@ export function ResponsiveSelectTab( props: ResponsiveSelectTabProps ) {
 		>
 			{ ( tab ) => {
 				return (
-					<div className={ 'pt-4' }>
+					<div
+						className={
+							'aktk-component__responsive-select-tab__content'
+						}
+					>
 						{ tab.name === 'responsive'
 							? responsiveTabContent
 							: defaultTabContent }
@@ -67,8 +71,11 @@ interface ResponsiveControlGridProps {
 
 export function ResponsiveControlGrid( props: ResponsiveControlGridProps ) {
 	const { children, customClassName = {} } = props;
-	const wrapClass = classnames( 'grid grid-cols-1 gap-4 md:grid-cols-3', {
-		...customClassName,
-	} );
+	const wrapClass = classnames(
+		'aktk-component__responsive-control-grid is-horizontal',
+		{
+			...customClassName,
+		}
+	);
 	return <div className={ wrapClass }>{ children }</div>;
 }

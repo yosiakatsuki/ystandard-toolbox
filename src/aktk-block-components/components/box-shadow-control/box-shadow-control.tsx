@@ -93,11 +93,15 @@ export function BoxShadowControl( props: BoxShadowControlProps ) {
 	};
 
 	return (
-		<div className="flex flex-col gap-4">
-			{ label && <div className="text-sm font-medium">{ label }</div> }
+		<div className="aktk-component__box-shadow-control">
+			{ label && (
+				<div className="aktk-component__box-shadow-control__label">
+					{ label }
+				</div>
+			) }
 
-			<div className="flex flex-col gap-2">
-				<div className="text-fz-label-component font-medium">
+			<div className="aktk-component__box-shadow-control__group">
+				<div className="aktk-component__box-shadow-control__group-label">
 					{ __( 'プリセット', 'aktk-block-components' ) }
 				</div>
 				<HorizonButtonSelect
@@ -107,8 +111,8 @@ export function BoxShadowControl( props: BoxShadowControlProps ) {
 				/>
 			</div>
 
-			<div className="flex flex-col gap-2">
-				<div className="text-fz-label-component font-medium">
+			<div className="aktk-component__box-shadow-control__group">
+				<div className="aktk-component__box-shadow-control__group-label">
 					{ __( '影の色', 'aktk-block-components' ) }
 				</div>
 				<ColorPalette
@@ -128,7 +132,7 @@ export function BoxShadowControl( props: BoxShadowControlProps ) {
 			/>
 
 			{ /* 位置・ぼかし設定 */ }
-			<div className="grid grid-cols-3 gap-2">
+			<div className="aktk-component__box-shadow-control__position">
 				<UnitControl
 					label={ __( 'X方向', 'aktk-block-components' ) }
 					value={ value?.offsetX }
@@ -152,7 +156,7 @@ export function BoxShadowControl( props: BoxShadowControlProps ) {
 			<DestructiveButton
 				onClick={ handleResetOnClick }
 				isSmall
-				className="justify-center text-center"
+				className="aktk-component__box-shadow-control__clear"
 			>
 				{ __( 'クリア', 'aktk-block-components' ) }
 			</DestructiveButton>
