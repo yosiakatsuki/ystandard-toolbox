@@ -30,6 +30,15 @@
 	font-size: 8px;
 }
 
+.ystdtb-settings-cta__list-item-show-state {
+	opacity: 0.6;
+
+	&.is-current {
+		font-weight: 700;
+		opacity: 1;
+	}
+}
+
 .ystdtb-settings-cta__list-item-show-toggle {
 
 	&,

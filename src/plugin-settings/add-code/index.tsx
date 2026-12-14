@@ -25,6 +25,7 @@ import { apiPost, getEndpoint } from '@aktk/api';
 import AppContainer from '@aktk/plugin-settings/components/app-container';
 import EditorTab from './editor-tab';
 import { getCodeSetting } from '../utils/setting';
+import './_index.scss';
 
 /**
  * コード追加設定のコンテキスト型定義
@@ -99,7 +100,7 @@ export default function AddCode(): JSX.Element {
 			<AddCodeContext.Provider value={ addCodeContextValue }>
 				<EditorTab />
 			</AddCodeContext.Provider>
-			<div className="mt-4 flex justify-between">
+			<div className="ystdtb-app-container__actions">
 				<PrimaryButton
 					onClick={ handleOnClickUpdate }
 					disabled={ isUpdate }

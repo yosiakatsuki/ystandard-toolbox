@@ -75,7 +75,7 @@ export default function EditorPanel( { tab }: EditorPanelProps ): JSX.Element {
 
 	return (
 		<div className="aktk-settings-add-code__editor-panel">
-			<div className="space-y-4">
+			<div className="aktk-settings-add-code__section">
 				<CodeInput
 					label={ tab.title }
 					value={ code }
@@ -97,8 +97,8 @@ export default function EditorPanel( { tab }: EditorPanelProps ): JSX.Element {
 				) }
 			</div>
 			{ useAmp && (
-				<div className="mt-4 space-y-4">
-					<p className="text-lg font-bold text-aktk-text-blue">
+				<div className="aktk-settings-add-code__section is-amp">
+					<p className="aktk-settings-add-code__amp-title">
 						{ __( 'AMP用コード追加', 'ystandard-toolbox' ) }
 					</p>
 					<CodeInput

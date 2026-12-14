@@ -94,7 +94,7 @@ export default function RichDrawerMenu( {
 							) }
 							id={ 'global-menu' }
 						>
-							<NoticeSecondaryText className="mb-1">
+							<NoticeSecondaryText className="ystdtb-settings-design__note">
 								{ __(
 									'ドロワーメニュー内のグローバルメニューの表示/非表示を設定します。',
 									'ystandard-toolbox'
@@ -131,7 +131,7 @@ export default function RichDrawerMenu( {
 							) }
 							id={ 'search' }
 						>
-							<NoticeSecondaryText className="mb-1">
+							<NoticeSecondaryText className="ystdtb-settings-design__note">
 								{ __(
 									'ドロワーメニュー内の検索フォームの表示/非表示を設定します。',
 									'ystandard-toolbox'

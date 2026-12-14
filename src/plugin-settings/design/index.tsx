@@ -40,6 +40,7 @@ import Copyright from './copyright';
 import Header from './header';
 import Menu from './menu';
 import Archive from './archive';
+import './_index.scss';
 
 /**
  * デザイン設定のコンテキスト

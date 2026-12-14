@@ -32,6 +32,7 @@ import { apiPost, getEndpoint } from '@aktk/api';
  */
 import Tab from './tab';
 import ModalReset from './modal-reset';
+import './_index.scss';
 
 export const CtaContext: object = createContext( {} );
 
@@ -137,7 +138,7 @@ const Cta = () => {
 					<ModalReset onClickUpdate={ handleOnClickUpdate } />
 				) }
 			</CtaContext.Provider>
-			<div className="mt-4 flex justify-between">
+			<div className="ystdtb-app-container__actions">
 				<PrimaryButton
 					onClick={ () => handleOnClickUpdate( ctaItems ) }
 					disabled={ isUpdate }

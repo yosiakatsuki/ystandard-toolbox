@@ -1,0 +1,17 @@
+.aktk-settings-add-code__section {
+
+	> * + * {
+		margin-top: 1rem;
+	}
+
+	&.is-amp {
+		margin-top: 1rem;
+	}
+}
+
+.aktk-settings-add-code__amp-title {
+	color: #06669e;
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 28px;
+}

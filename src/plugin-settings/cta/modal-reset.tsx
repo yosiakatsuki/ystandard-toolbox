@@ -103,7 +103,7 @@ export default function ModalReset( {
 			shouldCloseOnClickOutside={ true }
 			isDismissible={ false }
 		>
-			<div className="flex flex-col gap-8">
+			<div className="ystdtb-settings-cta__reset">
 				<p>
 					{ sprintf(
 						/* translators: %1$s post type, %2$s section. */
@@ -116,7 +116,7 @@ export default function ModalReset( {
 					) }
 				</p>
 				<div>
-					<div className="ystdtb-settings-cta__reset-buttons flex justify-between gap-4">
+					<div className="ystdtb-settings-cta__reset-buttons">
 						<DestructiveButton
 							text={ __( 'リセット', 'ystandard-toolbox' ) }
 							onClick={ handleResetOnClick }

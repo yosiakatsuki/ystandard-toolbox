@@ -1,0 +1,33 @@
+.ystdtb-settings-design__note {
+	margin-bottom: 0.25rem;
+}
+
+/* アーカイブ: 一覧ページレイアウト */
+.ystdtb-settings-design__layout-buttons {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.ystdtb-settings-design__layout-clear {
+	margin-top: 0.5rem;
+}
+
+/* アーカイブ: 画像縦横比 */
+.ystdtb-settings-design__image-ratio {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+/* Copyright */
+.ystdtb-settings-design__copyright-note {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	line-height: 20px;
+}
+
+.ystdtb-settings-design__copyright-list {
+	margin-top: 0.25rem;
+	list-style: disc inside;
+}

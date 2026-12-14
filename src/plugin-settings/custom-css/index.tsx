@@ -115,7 +115,7 @@ export default function CustomCss(): JSX.Element {
 				<WPCustomCss />
 				<Code />
 			</CustomCssContext.Provider>
-			<div className="mt-4 flex justify-between">
+			<div className="ystdtb-app-container__actions">
 				<PrimaryButton
 					onClick={ handleOnClickUpdate }
 					disabled={ isUpdate }

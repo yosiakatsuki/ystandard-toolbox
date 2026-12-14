@@ -1,3 +1,19 @@
+.ystdtb-settings-custom-css__editor {
+
+	> * + * {
+		margin-top: 1rem;
+	}
+}
+
+.ystdtb-settings-custom-css__notice {
+	margin-bottom: 1.5rem;
+	padding-bottom: 1rem;
+}
+
+.ystdtb-settings-custom-css__hide-notice {
+	margin-top: 1rem;
+}
+
 .ystdtb-settings-custom-css__hide-notice-toggle {
 
 	.components-form-toggle {

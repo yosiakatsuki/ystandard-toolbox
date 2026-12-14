@@ -1,3 +1,4 @@
+import classnames from 'classnames';
 import { Draggable } from '@hello-pangea/dnd';
 /**
  * WordPress Dependencies
@@ -44,6 +45,15 @@ interface ListItemProps {
 	index: number;
 	onChange: ( value: { enable: boolean }, index: number ) => void;
 }
+
+/**
+ * 表示/非表示のラベルのクラス名を取得
+ * @param isCurrent 現在の状態を表すラベルか
+ */
+const getStateClass = ( isCurrent: boolean ): string =>
+	classnames( 'ystdtb-settings-cta__list-item-show-state', {
+		'is-current': isCurrent,
+	} );
 
 /**
  * CTAリストアイテムコンポーネント
@@ -96,19 +106,11 @@ export default function ListItem( {
 									'ystdtb-settings-cta__list-item-show-toggle-label'
 								}
 							>
-								<span
-									className={
-										enable ? 'font-bold' : 'opacity-60'
-									}
-								>
+								<span className={ getStateClass( enable ) }>
 									{ __( '表示', 'ystandard-toolbox' ) }
 								</span>
 								{ ' / ' }
-								<span
-									className={
-										! enable ? 'font-bold' : 'opacity-60'
-									}
-								>
+								<span className={ getStateClass( ! enable ) }>
 									{ __( '非表示', 'ystandard-toolbox' ) }
 								</span>
 							</div>
