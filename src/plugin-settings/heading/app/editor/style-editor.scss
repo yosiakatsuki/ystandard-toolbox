@@ -1,0 +1,115 @@
+.ystdtb-heading-editor {
+	position: relative;
+	min-height: 300px;
+	margin-top: 1.25rem;
+	padding: 2rem 1rem;
+	border: 1px solid #d7dadd;
+}
+
+.ystdtb-heading-editor__title,
+.ystdtb-heading-editor__preview-title {
+	margin-top: 0;
+	margin-bottom: 0.75rem;
+	color: #989ea1;
+	font-weight: 700;
+}
+
+.ystdtb-heading-editor__message {
+	color: #989ea1;
+	font-size: 0.75rem;
+	line-height: 16px;
+}
+
+.ystdtb-heading-editor__body {
+	margin-top: 1rem;
+}
+
+/* スタイル切り替え中の表示 */
+.ystdtb-heading-editor__switching {
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgb(255 255 255 / 0.9);
+}
+
+.ystdtb-heading-editor__spinner {
+	animation: ystdtb-heading-editor-spin 1s linear infinite;
+}
+
+@keyframes ystdtb-heading-editor-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* 設定とプレビューの列 */
+.ystdtb-heading-editor__columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+}
+
+.ystdtb-heading-editor__settings,
+.ystdtb-heading-editor__preview {
+	position: relative;
+	width: 100%;
+}
+
+.ystdtb-heading-editor__preview-inner {
+	position: sticky;
+	top: 3.5rem;
+	width: 100%;
+	padding-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+
+	.ystdtb-heading-editor__columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ystdtb-heading-editor__preview {
+		padding-left: 1.25rem;
+		border-left: 1px solid rgb(229 231 235);
+	}
+}
+
+/* 割り当て設定 */
+.ystdtb-heading-level__table {
+	margin-top: 1rem;
+}
+
+.ystdtb-heading-level__row > * {
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.ystdtb-heading-level__label {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	font-size: 14px;
+	font-weight: 400;
+
+	/* 見出しレベルと選択欄をつなぐ線 */
+	&::after {
+		flex-grow: 1;
+		min-width: 1.25rem;
+		height: 1px;
+		background-color: rgb(229 231 235);
+		content: "";
+	}
+}
+
+.ystdtb-heading-level__select {
+	padding-left: 0.5rem;
+}
+
+.ystdtb-heading-level__actions {
+	margin-top: 1rem;
+}

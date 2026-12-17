@@ -61,7 +61,6 @@ export default function FontWeight( props: FontWeightControlProps ) {
 			id={ 'font-weight' }
 			label={ __( '文字太さ', 'ystandard-toolbox' ) }
 			isFullWidth={ true }
-			className={ '[&_.components-custom-select-control__label]:hidden' }
 		>
 			<ResponsiveSelectTab
 				isResponsive={ isResponsiveValue( responsiveValue ) }

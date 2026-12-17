@@ -1,12 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-
-	a {
-
-		@apply text-blue-900;
-		@apply underline;
-	}
+/* 設定部分のリンク。ボタンなどの指定に勝たないように、:where()で詳細度を上げない */
+:where(.ystdtb-app-container) a {
+	color: rgb(30 58 138);
+	text-decoration-line: underline;
 }

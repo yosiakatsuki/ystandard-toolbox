@@ -39,7 +39,7 @@ export default function ConfirmSelectModal( props: ConfirmSelectProps ) {
 						'ystandard-toolbox'
 					) }
 				</p>
-				<p className={ 'mt-1 text-xs text-gray-400' }>
+				<p className={ 'ystdtb-heading-confirm__note' }>
 					{ __(
 						'※編集中のデータは破棄されます。',
 						'ystandard-toolbox'

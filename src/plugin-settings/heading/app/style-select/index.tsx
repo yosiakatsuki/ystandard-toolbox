@@ -22,6 +22,11 @@ import { getStyleSelectOptions } from '@aktk/plugin-settings/heading/util/settin
 import ConfirmSelectModal from './confirm-select-modal';
 import AddStyle from './add-style';
 
+/**
+ * CSS
+ */
+import './style-editor.scss';
+
 export default function LevelSelect() {
 	const [ levelSelect, setLevelSelect ] = useState( [] );
 	const [ isConfirmModalOpen, setIsConfirmModalOpen ] = useState( false );
@@ -86,20 +91,22 @@ export default function LevelSelect() {
 	return (
 		<>
 			<div className={ '' }>
-				<div className={ 'flex justify-between' }>
-					<div className={ 'flex items-end justify-between gap-3' }>
+				<div className={ 'ystdtb-heading-style-select' }>
+					<div className={ 'ystdtb-heading-style-select__controls' }>
 						<CustomSelectControl
 							value={ selectedStyle || '' }
 							options={
 								levelSelect as CustomSelectControlOption[]
 							}
 							onChange={ handleOnChange }
-							className={ 'min-w-[170px] whitespace-nowrap' }
+							className={ 'ystdtb-heading-style-select__select' }
 							disabled={ isEdit }
 						/>
 						{ ! selectedStyle ? (
 							<AddButton
-								className={ 'mb-1' }
+								className={
+									'ystdtb-heading-style-select__button'
+								}
 								onClick={ handleOnAddButtonClick }
 								isSmall={ true }
 							>
@@ -112,7 +119,9 @@ export default function LevelSelect() {
 							</AddButton>
 						) : (
 							<DestructiveButton
-								className={ 'mb-1' }
+								className={
+									'ystdtb-heading-style-select__button'
+								}
 								onClick={ handleOnCancel }
 								isSmall={ true }
 							>

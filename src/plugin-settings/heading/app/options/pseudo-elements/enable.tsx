@@ -31,7 +31,7 @@ export function EnablePseudoElements(
 			isFullWidth={ true }
 		>
 			<ToggleControl
-				className="mb-2"
+				className="ystdtb-heading-pseudo-elements__enable"
 				label={ `${ type }${ __(
 					'を有効化する',
 					'ystandard-toolbox'

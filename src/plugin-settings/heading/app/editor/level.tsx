@@ -65,12 +65,8 @@ export function LevelEditContainer() {
 	};
 
 	return (
-		<div
-			className={
-				'relative mt-5 min-h-[300px] border border-solid border-aktk-border-gray px-4 py-8'
-			}
-		>
-			<h2 className={ 'mb-3 mt-0 font-bold text-aktk-text-gray' }>
+		<div className={ 'ystdtb-heading-editor' }>
+			<h2 className={ 'ystdtb-heading-editor__title' }>
 				{ __( '見出しレベル割り当て', 'ystandard-toolbox' ) }
 			</h2>
 			{ ! getAdminConfig( 'isYStandard' ) && (
@@ -81,7 +77,7 @@ export function LevelEditContainer() {
 					) }
 				</NoticeSecondaryText>
 			) }
-			<table className="mt-4">
+			<table className="ystdtb-heading-level__table">
 				<tbody>
 					{ Object.keys( levelKeys ).map( ( key ) => {
 						// @ts-ignore
@@ -89,13 +85,16 @@ export function LevelEditContainer() {
 						// @ts-ignore
 						const value = editLevelList[ key ];
 						return (
-							<tr key={ key } className="[&>*]:py-2">
+							<tr
+								key={ key }
+								className="ystdtb-heading-level__row"
+							>
 								<th>
-									<span className="flex w-full items-center gap-2 text-fz-s font-normal after:h-px after:min-w-5 after:grow after:bg-gray-200 after:content-['']">
+									<span className="ystdtb-heading-level__label">
 										{ label }
 									</span>
 								</th>
-								<td className="pl-2">
+								<td className="ystdtb-heading-level__select">
 									<LevelSelect
 										value={ value }
 										level={ key }
@@ -108,7 +107,7 @@ export function LevelEditContainer() {
 					} ) }
 				</tbody>
 			</table>
-			<div className="mt-4">
+			<div className="ystdtb-heading-level__actions">
 				<PrimaryButton icon={ 'cloud-upload' } onClick={ handleOnSave }>
 					{ __( '割り当て設定を更新', 'ystandard-toolbox' ) }
 				</PrimaryButton>

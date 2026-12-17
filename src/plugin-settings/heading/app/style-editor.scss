@@ -1,0 +1,36 @@
+.ystdtb-heading-app {
+	padding-bottom: 1.25rem;
+}
+
+/* スタイル編集・割り当て設定の切り替え */
+.ystdtb-heading-app__mode {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.ystdtb-heading-app__mode-button {
+	justify-content: center;
+	gap: 0.5rem;
+	font-weight: 700;
+}
+
+.ystdtb-heading-app__content {
+	margin-top: 1rem;
+}
+
+/* 編集内容を破棄するときの確認画面 */
+.ystdtb-heading-confirm__lead {
+	margin-bottom: 0;
+}
+
+.ystdtb-heading-confirm__text {
+	margin-top: 0;
+}
+
+.ystdtb-heading-confirm__note {
+	margin-top: 0.25rem;
+	color: rgb(156 163 175);
+	font-size: 0.75rem;
+	line-height: 16px;
+}

@@ -105,7 +105,7 @@ export default function BackgroundPosition( props: BackgroundPositionProps ) {
 				emptyLabel={ __( '--指定なし--', 'ystandard-toolbox' ) }
 			/>
 			{ isCustom && (
-				<div className={ 'mt-4' }>
+				<div className={ 'ystdtb-heading-background__custom' }>
 					<InputControl
 						value={ customPosition }
 						onChange={ handleOnInputChange }

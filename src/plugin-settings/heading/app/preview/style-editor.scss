@@ -1,0 +1,5 @@
+/* 見出しの余白が外側とまとまらないようにする */
+.ystdtb-heading-preview__inner {
+	margin: -1px;
+	padding: 1px;
+}

@@ -5,6 +5,11 @@ import { useContext } from '@wordpress/element';
 import { HeadingContext } from '../index';
 import PreviewStyle from '@aktk/plugin-settings/heading/app/preview/preview-style';
 
+/**
+ * CSS
+ */
+import './style-editor.scss';
+
 const PREVIEW_ELEMENT_ID = 'ystdtb-setting-heading__preview-text';
 
 export default function Preview() {
@@ -25,7 +30,7 @@ export default function Preview() {
 				before={ { ...headingOption?.before } }
 				after={ { ...headingOption?.after } }
 			/>
-			<div className={ '-m-px p-px' }>
+			<div className={ 'ystdtb-heading-preview__inner' }>
 				<div id={ PREVIEW_ELEMENT_ID } className={ PREVIEW_ELEMENT_ID }>
 					{ previewText }
 				</div>

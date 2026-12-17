@@ -31,7 +31,6 @@ export default function FontStyle( props: FontStyleControlProps ) {
 			id={ 'font-style' }
 			label={ __( '文字スタイル', 'ystandard-toolbox' ) }
 			isFullWidth={ true }
-			className={ '[&_.components-custom-select-control__label]:hidden' }
 		>
 			<FontStyleControl
 				value={ value || '' }

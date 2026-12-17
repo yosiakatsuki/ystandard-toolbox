@@ -27,7 +27,7 @@ function LoadingSpinner() {
 			height={ 36 }
 			viewBox="0 0 24 24"
 			fill="none"
-			className={ 'animate-spin' }
+			className={ 'ystdtb-heading-editor__spinner' }
 		>
 			<path
 				opacity="0.2"
@@ -64,20 +64,20 @@ export function StyleEditContainer() {
 		<>
 			<div
 				className={
-					'aktk-responsive-select-tab-for-setting-page relative mt-5 min-h-[300px] border border-solid border-aktk-border-gray px-4 py-8'
+					'ystdtb-heading-editor aktk-responsive-select-tab-for-setting-page'
 				}
 			>
-				<h2 className={ 'mb-3 mt-0 font-bold text-aktk-text-gray' }>
+				<h2 className={ 'ystdtb-heading-editor__title' }>
 					{ __( 'スタイル編集', 'ystandard-toolbox' ) }
 				</h2>
 				<LevelSelect />
 				<>
 					{ selectedStyle ? (
-						<div className={ 'mt-4' }>
+						<div className={ 'ystdtb-heading-editor__body' }>
 							{ isLoading && (
 								<div
 									className={
-										'absolute inset-0 z-10 flex items-center justify-center bg-white/90'
+										'ystdtb-heading-editor__switching'
 									}
 								>
 									<LoadingSpinner />
@@ -86,10 +86,14 @@ export function StyleEditContainer() {
 							{ showEditor && (
 								<div
 									className={
-										'grid grid-cols-1 gap-5 md:grid-cols-2'
+										'ystdtb-heading-editor__columns'
 									}
 								>
-									<div className={ 'relative w-full' }>
+									<div
+										className={
+											'ystdtb-heading-editor__settings'
+										}
+									>
 										<StylePanel />
 										<BeforePanel />
 										<AfterPanel />
@@ -97,17 +101,17 @@ export function StyleEditContainer() {
 									</div>
 									<div
 										className={
-											'relative w-full md:border-0 md:border-l md:border-solid md:border-l-gray-200 md:pl-5'
+											'ystdtb-heading-editor__preview'
 										}
 									>
 										<div
 											className={
-												'sticky top-14 w-full pb-5'
+												'ystdtb-heading-editor__preview-inner'
 											}
 										>
 											<div
 												className={
-													'mb-3 font-bold text-aktk-text-gray'
+													'ystdtb-heading-editor__preview-title'
 												}
 											>
 												プレビュー
@@ -119,7 +123,7 @@ export function StyleEditContainer() {
 							) }
 						</div>
 					) : (
-						<p className={ 'text-xs text-aktk-text-gray' }>
+						<p className={ 'ystdtb-heading-editor__message' }>
 							{ __(
 								'スタイルを選択してください。',
 								'ystandard-toolbox'

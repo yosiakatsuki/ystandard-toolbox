@@ -49,7 +49,6 @@ export default function LetterSpacing( props: LetterSpacingControlProps ) {
 			id={ 'letter-spacing' }
 			label={ __( '文字間隔', 'ystandard-toolbox' ) }
 			isFullWidth={ true }
-			className={ '[&_.components-custom-select-control__label]:hidden' }
 		>
 			<UnitControl
 				value={ value || '' }

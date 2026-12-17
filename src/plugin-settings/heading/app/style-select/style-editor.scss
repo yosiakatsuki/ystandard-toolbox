@@ -1,0 +1,35 @@
+.ystdtb-heading-style-select {
+	display: flex;
+	justify-content: space-between;
+}
+
+.ystdtb-heading-style-select__controls {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.ystdtb-heading-style-select__select {
+	min-width: 170px;
+	white-space: nowrap;
+}
+
+.ystdtb-heading-style-select__button {
+	margin-bottom: 0.25rem;
+}
+
+/* スタイルの追加 */
+.ystdtb-heading-add-style {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	width: 100%;
+}
+
+.ystdtb-heading-add-style__error {
+	margin-top: 0.25rem;
+	color: #ae3b43;
+	font-size: 0.75rem;
+	line-height: 16px;
+}

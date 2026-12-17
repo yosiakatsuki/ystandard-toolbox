@@ -1,4 +1,3 @@
-import classnames from 'classnames';
 import type { Context } from 'react';
 /**
  * WordPress
@@ -35,6 +34,11 @@ import {
  * Plugin-Setting dependencies.
  */
 import { registerEditorSettingFilters } from '@aktk/plugin-settings/utils';
+
+/**
+ * CSS
+ */
+import './style-editor.scss';
 
 interface HeadingAppProps {
 	setIsLoading: ( value: boolean ) => void;
@@ -233,12 +237,12 @@ export default function HeadingApp( props: HeadingAppProps ) {
 					setShowEditor,
 				} }
 			>
-				<div className={ 'pb-5' }>
+				<div className={ 'ystdtb-heading-app' }>
 					<ModeSelect
 						selectedType={ appTab }
 						onChange={ setAppTab }
 					/>
-					<div className="mt-4">
+					<div className="ystdtb-heading-app__content">
 						{ appTab === 'level' ? (
 							<LevelEditContainer />
 						) : (
@@ -279,7 +283,7 @@ function ModeSelect( props: ModeSelectProps ) {
 		onChange( value );
 	};
 
-	const buttonClass = classnames( 'justify-center gap-2 font-bold' );
+	const buttonClass = 'ystdtb-heading-app__mode-button';
 
 	type TabButtonProps = {
 		selected: boolean;
@@ -322,7 +326,7 @@ function ModeSelect( props: ModeSelectProps ) {
 
 	return (
 		<>
-			<div className="grid grid-cols-2 gap-4">
+			<div className="ystdtb-heading-app__mode">
 				<TabButton
 					selected={ 'style' === selectedType }
 					onClick={ () => handleOnClick( 'style' ) }
@@ -357,16 +361,16 @@ function ModeSelect( props: ModeSelectProps ) {
 				okVariant={ 'secondary' }
 				cancelVariant={ 'primary' }
 			>
-				<p className="mb-0">
+				<p className="ystdtb-heading-confirm__lead">
 					{ __( '編集中のデータがあります。', 'ystandard-toolbox' ) }
 				</p>
-				<p className="mt-0">
+				<p className="ystdtb-heading-confirm__text">
 					{ __(
 						'切り替えると、保存していない編集内容は破棄されます。',
 						'ystandard-toolbox'
 					) }
 				</p>
-				<p className={ 'mt-1 text-xs text-gray-400' }>
+				<p className={ 'ystdtb-heading-confirm__note' }>
 					{ __(
 						'編集を続ける場合は「設定の編集に戻る」を選択してください。',
 						'ystandard-toolbox'
