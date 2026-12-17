@@ -30,3 +30,17 @@
 		}
 	}
 }
+
+/* 設定パネル: リストアイコンの選択 */
+.ystdtb-icon-list-edit__icon-select {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+
+	.ystdtb-icon-list-edit__icon-select {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+}

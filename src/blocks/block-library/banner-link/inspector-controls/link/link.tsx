@@ -24,7 +24,7 @@ const Link = ( props ) => {
 	return (
 		<BaseControl id="link-url">
 			<URLInput
-				className="min-w-[100px]"
+				className="ystdtb-banner-link-inspector-controls__url"
 				value={ link?.url ?? '' }
 				onChange={ handleOnChange }
 			/>

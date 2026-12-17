@@ -100,3 +100,34 @@
 		}
 	}
 }
+
+/* 設定パネル: スライド */
+.ystdtb-slider-edit__reset-button {
+	justify-content: center;
+	width: 100%;
+}
+
+.ystdtb-slider-edit__responsive {
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+}
+
+.ystdtb-slider-edit__device-label {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.25rem;
+	background-color: #ecedf0;
+}
+
+.ystdtb-slider-edit__slides-per-view {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+
+	> * {
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+	}
+}

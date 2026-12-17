@@ -85,7 +85,7 @@ function DefaultTab( props: SliderEditProps ): JSX.Element {
 				onChange={ handleOnChange }
 			/>
 			<DestructiveButton
-				className="w-full justify-center"
+				className="ystdtb-slider-edit__reset-button"
 				isSmall
 				onClick={ () => {
 					setAttributes( {
@@ -150,13 +150,13 @@ function ResponsiveTab( props: SliderEditProps ): JSX.Element {
 	}: {
 		children: React.ReactNode;
 	} ) => (
-		<span className="flex items-center gap-1 bg-aktk-bg-gray p-1">
+		<span className="ystdtb-slider-edit__device-label">
 			{ children }
 		</span>
 	);
 
 	return (
-		<div className="flex flex-col gap-10">
+		<div className="ystdtb-slider-edit__responsive">
 			<BaseControl
 				id={ 'responsive-slide-options--mobile' }
 				label={
@@ -250,7 +250,7 @@ function ResponsiveTab( props: SliderEditProps ): JSX.Element {
 			</BaseControl>
 			<BaseControl>
 				<DestructiveButton
-					className="w-full justify-center"
+					className="ystdtb-slider-edit__reset-button"
 					isSmall
 					onClick={ () => {
 						setAttributes( {

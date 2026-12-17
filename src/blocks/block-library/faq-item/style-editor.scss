@@ -47,3 +47,35 @@
 		}
 	}
 }
+
+/* 設定パネル: デザインサンプル、画面サイズ別の長さ */
+.ystdtb-faq-item-edit__design-list,
+.ystdtb-faq-item-edit__length-controls {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
+.ystdtb-faq-item-edit__design-button {
+	height: auto !important;
+	box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.ystdtb-faq-item-edit__design-sample {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.ystdtb-faq-item-edit__design-label {
+	margin-right: 1rem;
+	text-transform: uppercase;
+}
+
+.ystdtb-faq-item-edit__design-text {
+	flex-grow: 1;
+	color: #222;
+	text-align: left;
+}

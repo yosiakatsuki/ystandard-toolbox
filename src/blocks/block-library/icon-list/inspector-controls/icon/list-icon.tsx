@@ -71,7 +71,7 @@ export function ListIcon( props: IconListEditProps ): JSX.Element {
 			id={ 'list-icon' }
 			label={ __( 'リストアイコン', 'ystandard-toolbox' ) }
 		>
-			<div className=" grid grid-cols-3 gap-2 md:grid-cols-5">
+			<div className="ystdtb-icon-list-edit__icon-select">
 				{ options.map( ( option: IconOption ) => {
 					const handleOnClick = () => {
 						setAttributes( {

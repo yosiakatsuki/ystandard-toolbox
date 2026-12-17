@@ -299,28 +299,28 @@ export function Design( props ): JSX.Element {
 	return (
 		<Panel title={ __( 'デザインサンプル', 'ystandard-toolbox' ) }>
 			<BaseControl>
-				<div className="grid grid-cols-1 gap-4">
+				<div className="ystdtb-faq-item-edit__design-list">
 					{ designPreset.map( ( item ) => (
 						<Button
 							key={ item.name }
-							className="!h-auto shadow"
+							className="ystdtb-faq-item-edit__design-button"
 							onClick={ () => applyPreset( item ) }
 						>
 							<span
-								className="flex w-full items-center py-2"
+								className="ystdtb-faq-item-edit__design-sample"
 								style={ {
 									...item.itemStyles,
 								} }
 							>
 								<span
-									className="mr-4 uppercase"
+									className="ystdtb-faq-item-edit__design-label"
 									style={ {
 										...item.labelStyles,
 									} }
 								>
 									{ faqType }
 								</span>
-								<span className="grow text-left text-[#222]">
+								<span className="ystdtb-faq-item-edit__design-text">
 									FAQ FAQ FAQ...
 								</span>
 							</span>
