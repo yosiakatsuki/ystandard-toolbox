@@ -22,3 +22,11 @@
 		--ystdtb--block-hook-hidden-by-size--position: 0;
 	}
 }
+
+/* 設定パネルのマニュアルリンク */
+.ystdtb-block-hook-hidden-by-size__manual {
+	display: flex;
+	justify-content: flex-end;
+	width: 100%;
+	margin-bottom: 0.5rem;
+}

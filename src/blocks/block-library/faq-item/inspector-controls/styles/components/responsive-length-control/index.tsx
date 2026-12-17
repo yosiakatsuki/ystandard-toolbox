@@ -29,7 +29,7 @@ export function ResponsiveLengthControl( props: {
 	const units = useCustomUnits( { availableUnits: [ 'px', 'em', 'rem' ] } );
 	return (
 		<BaseControl id={ String( id ) } label={ label }>
-			<div className="grid grid-cols-1 gap-4">
+			<div className="ystdtb-faq-item-edit__length-controls">
 				{ (
 					[
 						[

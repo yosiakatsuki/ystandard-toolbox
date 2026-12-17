@@ -4,7 +4,7 @@
 - `@aktk/components/box-shadow-control`を移行して作成する
   - 移行対象ファイル @src/blocks/components/box-shadow-control/index.js
 - @src/aktk-block-components 内のコンポーネントを使用して作成する
-- スタイリングはTailwindCSSを使用する。
+- スタイリングは同じフォルダの`index.css`に書き、クラス名は`aktk-component__box-shadow-control`で始める
 - RangeControlは使用しない。数値入力のみのコントロールを使用する
 - i18n対応のテキストドメインは`aktk-block-components`とする
 - `getComponentConfig`で取得している値はコンポーネント内に保持する
@@ -99,11 +99,11 @@ const BOX_SHADOW_PRESETS = [
 
 ### レイアウト・スタイリング
 
-TailwindCSSクラスを使用：
-- `flex`, `flex-col`, `gap-4` - メインレイアウト
-- `flex`, `justify-between`, `items-center` - ヘッダー部分
-- `text-sm`, `font-medium` - ラベルスタイル
-- `grid`, `grid-cols-3`, `gap-2` - 数値入力のグリッドレイアウト
+`index.css`のクラスを使用：
+- `aktk-component__box-shadow-control` - メインレイアウト
+- `aktk-component__box-shadow-control__label` - ラベルスタイル
+- `aktk-component__box-shadow-control__group` - 項目のまとまり
+- `aktk-component__box-shadow-control__position` - 数値入力のグリッドレイアウト
 
 ### ユーティリティ関数
 

@@ -34,7 +34,7 @@ export function SlidesPerView( props: SlideOptionEditProps ) {
 			id={ `slide-${ type }-SlidesPerView` }
 			label={ __( '1画面に表示するスライド数', 'ystandard-toolbox' ) }
 		>
-			<div className="flex items-center gap-2 [&>*]:!my-0">
+			<div className="ystdtb-slider-edit__slides-per-view">
 				<NumberControl
 					value={
 						'auto' === slidesPerView ? '' : slidesPerView || ''

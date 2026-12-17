@@ -211,7 +211,7 @@ const addBlockControl = createHigherOrderComponent( ( BlockEdit ) => {
 						className={ HOOK_NAME }
 						isEnabled={ isAnyHidden }
 					>
-						<div className="flex justify-end mb-2 w-full">
+						<div className="ystdtb-block-hook-hidden-by-size__manual">
 							<ManualLink
 								url={
 									'https://wp-ystandard.com/manual/ystdtb-block-option-hidden-by-size/'
