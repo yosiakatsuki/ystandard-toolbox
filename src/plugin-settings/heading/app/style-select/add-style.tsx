@@ -209,7 +209,7 @@ export default function AddStyle( props: AddStyleProps ) {
 				onCancel={ handleOnCancel }
 				onOk={ handleOnOk }
 			>
-				<div className={ 'flex w-full flex-col gap-5' }>
+				<div className={ 'ystdtb-heading-add-style' }>
 					<div>
 						<InputControl
 							label={ __( 'スタイルID', 'ystandard-toolbox' ) }
@@ -217,7 +217,7 @@ export default function AddStyle( props: AddStyleProps ) {
 							onChange={ handleIDOnChange }
 						/>
 						{ isIdErrorMessage && (
-							<p className={ 'mt-1 text-xs text-notice-error' }>
+							<p className={ 'ystdtb-heading-add-style__error' }>
 								{ isIdErrorMessage }
 							</p>
 						) }
@@ -229,7 +229,7 @@ export default function AddStyle( props: AddStyleProps ) {
 							onChange={ handleLabelOnChange }
 						/>
 						{ isLabelErrorMessage && (
-							<p className={ 'mt-1 text-xs text-notice-error' }>
+							<p className={ 'ystdtb-heading-add-style__error' }>
 								{ isLabelErrorMessage }
 							</p>
 						) }

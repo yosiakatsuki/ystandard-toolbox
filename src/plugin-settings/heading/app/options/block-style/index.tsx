@@ -16,6 +16,11 @@ import type { HeadingOption } from '@aktk/plugin-settings/heading/types';
 
 import { HeadingContext } from '../../index';
 
+/**
+ * CSS
+ */
+import './style-editor.scss';
+
 export default function BlockStyle() {
 	// @ts-ignore
 	const { headingOption, setHeadingOption, setIsEdit } =
@@ -49,7 +54,7 @@ export default function BlockStyle() {
 		>
 			<div>
 				<ToggleControl
-					className="mb-2"
+					className="ystdtb-heading-block-style__heading"
 					label={ __(
 						'見出しブロックのスタイルとして使う',
 						'ystandard-toolbox'
@@ -65,7 +70,7 @@ export default function BlockStyle() {
 					) }
 					checked={ isUseParagraphStyle }
 					onChange={ handleOnParagraphStyleChange }
-					className={ '!mb-0' }
+					className={ 'ystdtb-heading-block-style__paragraph' }
 					__nextHasNoMarginBottom
 				/>
 			</div>

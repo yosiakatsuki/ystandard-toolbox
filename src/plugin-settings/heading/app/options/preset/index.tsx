@@ -30,6 +30,11 @@ import { HeadingContext } from '../../index';
 import { mergePreset } from './utils';
 
 /**
+ * CSS
+ */
+import './style-editor.scss';
+
+/**
  * プリセット.
  */
 export default function Preset() {
@@ -121,18 +126,14 @@ function PresetList( props: PresetListProps ) {
 
 	return (
 		<>
-			<div
-				className={
-					'border-b-1 mb-4 border-0 border-b border-dotted border-b-aktk-border-gray pb-4'
-				}
-			>
+			<div className={ 'ystdtb-heading-preset__header' }>
 				<div>
 					{ __(
 						'使用する見出しデザインを選択してください。',
 						'ystandard-toolbox'
 					) }
 				</div>
-				<div className={ 'text-fz-xs' }>
+				<div className={ 'ystdtb-heading-preset__note' }>
 					{ __(
 						'※プリセット選択後に各設定のカスタマイズも可能です。',
 						'ystandard-toolbox'
@@ -146,11 +147,7 @@ function PresetList( props: PresetListProps ) {
 				</NoticeWarning>
 			</div>
 
-			<div
-				className={
-					'grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-4 lg:grid-cols-4'
-				}
-			>
+			<div className={ 'ystdtb-heading-preset__list' }>
 				{ presetList &&
 					presetList.map( ( preset ) => {
 						const selectPreset = createSelectPreset( preset );
@@ -160,7 +157,7 @@ function PresetList( props: PresetListProps ) {
 							<div key={ preset.slug }>
 								<HasElementButton
 									className={
-										'block w-full !h-full rounded-2xl border border-solid border-aktk-border-light-gray p-4 text-left text-fz-s'
+										'ystdtb-heading-preset__button'
 									}
 									onClick={ () =>
 										handleOnClick( selectPreset )
@@ -172,7 +169,10 @@ function PresetList( props: PresetListProps ) {
 										after={ previewPreset?.after }
 										selector={ selector }
 									/>
-									<div id={ selector } className="text-fz-xs">
+									<div
+										id={ selector }
+										className="ystdtb-heading-preset__preview"
+									>
 										{ preset.label }
 									</div>
 								</HasElementButton>

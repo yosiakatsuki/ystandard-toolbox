@@ -29,7 +29,6 @@ export default function LineHeight(
 			id={ 'line-height' }
 			label={ __( 'Line Height', 'ystandard-toolbox' ) }
 			isFullWidth={ true }
-			className={ '[&_.components-custom-select-control__label]:hidden' }
 		>
 			<LineHeightControl
 				value={ value || '' }
