@@ -12,16 +12,13 @@ import { IconSelectControl } from '@aktk/block-components/components/icon-contro
  * Block dependencies.
  */
 import type { PostsEditProps, ListType } from '../../types';
-
-const listTypes = [
-	{ name: __( 'カード', 'ystandard-toolbox' ), key: 'card' },
-	{ name: __( 'リスト', 'ystandard-toolbox' ), key: 'list' },
-	{ name: __( 'シンプル', 'ystandard-toolbox' ), key: 'simple' },
-];
+import { getListTypes } from '../../utils';
 
 export function LayoutDesign( props: PostsEditProps ) {
 	const { attributes, setAttributes } = props;
 	const { listType, listTypeMobile } = attributes;
+	// フックの登録順に影響されないよう、表示時に選択肢を取得する.
+	const listTypes = getListTypes();
 
 	return (
 		<BaseControl
