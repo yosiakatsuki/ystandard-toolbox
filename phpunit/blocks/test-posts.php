@@ -169,6 +169,41 @@ class Posts_Block_Test extends WP_UnitTestCase {
 		];
 	}
 
+	/**
+	 * 外部プラグインで追加したデザインでも、タイトルが出力される.
+	 */
+	public function test_custom_list_type_outputs_class_and_titles() {
+		$html  = $this->render( [ 'listType' => 'rich' ] );
+		$xpath = $this->load_dom( $html );
+
+		$this->assertSame(
+			1,
+			$xpath->query( "//div[{$this->has_class( 'ystdtb-posts' )} and {$this->has_class( 'is-rich' )}]" )->length
+		);
+		$this->assertSame(
+			[ 'テスト投稿 12', 'テスト投稿 11', 'テスト投稿 10' ],
+			$this->get_titles( $xpath )
+		);
+	}
+
+	/**
+	 * テンプレート差し替えフックで、追加したデザインを判定できる.
+	 */
+	public function test_custom_list_type_is_passed_to_template_path_filter() {
+		$list_type = null;
+		$callback  = function ( $template_path, $template_name, $args ) use ( &$list_type ) {
+			$list_type = $args['list_type'];
+
+			return $template_path;
+		};
+
+		add_filter( 'ystdtb_blocks_posts_template_path', $callback, 10, 3 );
+		$this->render( [ 'listType' => 'rich' ] );
+		remove_filter( 'ystdtb_blocks_posts_template_path', $callback, 10 );
+
+		$this->assertSame( 'rich', $list_type );
+	}
+
 	// ============================================================
 	// count
 	// ============================================================
