@@ -8,6 +8,14 @@
 export type ListType = 'card' | 'list' | 'simple';
 
 /**
+ * デザインの選択肢
+ */
+export interface ListTypeOption {
+	name: string;
+	key: string;
+}
+
+/**
  * 並び順フィールド
  */
 export type OrderBy = 'date' | 'modified' | 'title' | 'rand';

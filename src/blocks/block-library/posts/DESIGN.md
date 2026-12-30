@@ -285,6 +285,41 @@ if ( ! $template ) {
 }
 ```
 
+### デザインの追加・調整（外部プラグイン向け）
+
+#### 選択肢の調整
+
+JavaScriptフック`yStandardToolbox.blocks.posts.listTypes`で、「デザイン」の選択肢を追加・削除・並べ替えできる。デスクトップ用・モバイル用の両方に反映される。
+
+```js
+wp.hooks.addFilter(
+	'yStandardToolbox.blocks.posts.listTypes',
+	'my-plugin/posts-list-types',
+	( listTypes ) => [ ...listTypes, { name: 'リッチ', key: 'rich' } ]
+);
+```
+
+- 選択肢は`{ name, key }`の配列で返す。`key`が`listType`・`listTypeMobile`属性に保存される
+- 配列以外を返した場合は標準の選択肢を使う
+- `name`・`key`が文字列でない項目は除外する
+
+#### テンプレートの差し替え
+
+PHPフック`ystdtb_blocks_posts_template_path`で、`$args['list_type']`に応じてテンプレートを差し替える。
+
+```php
+add_filter(
+    'ystdtb_blocks_posts_template_path',
+    function ( $template_path, $template_name, $args ) {
+        return 'rich' === $args['list_type'] ? __DIR__ . '/templates/posts-rich.php' : $template_path;
+    },
+    10,
+    3
+);
+```
+
+差し替えない場合は`posts.php`を使い、カードと同じ順番で出力する。ラッパー要素には`is-{list_type}`クラスが付く。追加したデザインのスタイルは、追加する側で用意する。
+
 ### テンプレートに渡す変数
 
 テンプレートには `$args` 配列が渡される。テンプレートファイルの先頭にコメントで変数の参考を記載する。

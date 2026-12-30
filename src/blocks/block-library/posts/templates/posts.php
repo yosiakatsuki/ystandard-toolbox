@@ -8,7 +8,7 @@
  * 利用可能な変数（$args）:
  *
  * @var WP_Query $query 投稿クエリ
- * @var string $list_type 表示タイプ（'card' | 'list'）
+ * @var string $list_type 表示タイプ（'card' | 'list' | 外部プラグインで追加した値）
  * @var bool $show_img 画像表示
  * @var string $thumbnail_size 画像サイズ（'thumbnail' | 'medium' | 'large' | 'full'）
  * @var string $thumbnail_ratio アスペクト比（'16-9' | '4-3' | '1-1' 等）
@@ -98,7 +98,7 @@ $taxonomy_icon   = $args['taxonomy_icon'];
 							</div>
 						<?php endif; ?>
 
-						<?php if ( 'card' === $list_type ) : ?>
+						<?php if ( 'list' !== $list_type ) : ?>
 							<p class="ystdtb-posts__title"><?php the_title(); ?></p>
 						<?php endif; ?>
 
