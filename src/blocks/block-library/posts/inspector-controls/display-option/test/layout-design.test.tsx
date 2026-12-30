@@ -1,7 +1,7 @@
 /**
  * WordPress Dependencies
  */
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { addFilter, removeFilter } from '@wordpress/hooks';
 
